@@ -1,6 +1,6 @@
 # Usage: python kokoro_voice.py <dir with kokoro-v1.0.onnx + voices-v1.0.bin> <SCRIPT.md with a "## Script" section> <out dir>
 # Needs: pip install kokoro-onnx soundfile numpy. Model files: github.com/thewh1teagle/kokoro-onnx/releases (model-files-v1.0).
-# GAP below adds extra pauses after specific sentence-final words; edit it per script.
+# GAP below adds extra pauses after specific sentence-final words; override per script with KOKORO_GAP='{"word.": secs}'.
 # Full narration with Kokoro (bm_fable), one sentence at a time, plus word timings for words.json.
 # Within a sentence, commas are matched to the longest internal silences; words share each stretch by phoneme count.
 import sys, re, json, numpy as np, soundfile as sf
@@ -11,7 +11,8 @@ src = open(SCRIPT, encoding="utf-8").read().split("## Script", 1)[1].split("\n",
 text = " ".join(l.strip() for l in src.splitlines() if l.strip())
 sents = re.findall(r"[^.?!]+[.?!]", text)
 VOICE, SPEED = "bm_fable", 1.3
-GAP = {"died.": 0.8, "could.": 0.35, "hour.": 0.45}
+import os
+GAP = json.loads(os.environ["KOKORO_GAP"]) if os.environ.get("KOKORO_GAP") else {"died.": 0.8, "could.": 0.35, "hour.": 0.45}
 SR = 24000
 def phon_len(w):
     try: return max(1, len(k.tokenizer.phonemize(re.sub(r"[^A-Za-z0-9' -]", "", w) or w, "en-gb")))
