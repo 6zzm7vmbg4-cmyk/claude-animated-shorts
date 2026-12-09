@@ -11,7 +11,8 @@ src = open(SCRIPT, encoding="utf-8").read().split("## Script", 1)[1].split("\n",
 text = " ".join(l.strip() for l in src.splitlines() if l.strip())
 sents = re.findall(r"[^.?!]+[.?!]", text)
 VOICE, SPEED = "bm_fable", 1.3
-GAP = {"died.": 0.8, "could.": 0.35, "hour.": 0.45}
+GAP = {"survived.": 0.5, "flame.": 0.55, "sinks.": 0.4, "lived.": 0.65, "burns.": 0.4}
+DEFGAP = 0.24  # pause after other sentences (molasses used 0.27)
 SR = 24000
 def phon_len(w):
     try: return max(1, len(k.tokenizer.phonemize(re.sub(r"[^A-Za-z0-9' -]", "", w) or w, "en-gb")))
@@ -28,47 +29,33 @@ for s in sents:
     thr = max(1e-4, 0.06 * np.percentile(r, 95))
     on = np.where(r > thr)[0]
     a = a[max(0, on[0] * hop - 240): min(len(a), (on[-1] + 1) * hop + 480)]
+    # words share the VOICED time of the sentence by phoneme count: map each word boundary through the cumulative
+    # voiced-time curve, so pauses (commas, colons) fall between words instead of being smeared across them.
     r, hop = rms_frames(a)
-    quiet = r < thr
-    gaps, i = [], 0
-    while i < len(quiet):
-        if quiet[i]:
+    voiced = (r > thr).astype(float)
+    # close tiny dropouts (< 50 ms) inside words
+    i = 0
+    while i < len(voiced):
+        if voiced[i] == 0:
             j = i
-            while j < len(quiet) and quiet[j]: j += 1
-            if j - i >= 7 and i > 3 and j < len(quiet) - 3: gaps.append((i * hop / SR, j * hop / SR))
+            while j < len(voiced) and voiced[j] == 0: j += 1
+            if j - i < 5 and i > 0 and j < len(voiced): voiced[i:j] = 1
             i = j
         else: i += 1
+    cum = np.concatenate([[0], np.cumsum(voiced)])
     toks = s.split()
-    ncomma = sum(1 for w in toks[:-1] if w.endswith((",", ":", ";")))
-    # each comma takes the silence nearest to where its share of the phonemes says it should be (in order)
-    dur0 = len(a) / SR
-    L0 = [phon_len(w) + 1.5 for w in toks]; tot0 = sum(L0); acc0 = 0; cut = []
-    for wi, w in enumerate(toks[:-1]):
-        acc0 += L0[wi]
-        if not w.endswith((",", ":", ";")): continue
-        exp = acc0 / tot0 * dur0
-        cand = [g for g in gaps if (not cut or g[0] > cut[-1][1])]
-        if not cand: continue
-        g = min(cand, key=lambda g: abs((g[0] + g[1]) / 2 - exp) - 0.6 * (g[1] - g[0]))
-        if abs((g[0] + g[1]) / 2 - exp) < 0.35 * dur0: cut.append(g)
-    # split words into runs at commas; each run spans [start, end] of speech
-    runs, cur = [], []
-    for w in toks:
-        cur.append(w)
-        if w.endswith((",", ":", ";")) and len(runs) < len(cut) and len(cur) > 0: runs.append(cur); cur = []
-    runs.append(cur)
+    L = [phon_len(w) + 1.5 + (4 if w.endswith((",", ":", ";")) else 0) * 0 for w in toks]
+    tot = sum(L); acc = 0
+    fr = hop / SR
+    for w, l in zip(toks, L):
+        v0, v1 = acc / tot * cum[-1], (acc + l) / tot * cum[-1]
+        i0 = int(np.searchsorted(cum, v0, side="right")) - 1  # last frame where cum <= v0 (end of a pause)
+        i1 = int(np.searchsorted(cum, v1, side="left"))      # first frame reaching v1
+        words.append({"w": w, "s": round(t + i0 * fr, 3), "e": round(t + max(i0 + 1, i1) * fr, 3)})
+        acc += l
     dur = len(a) / SR
-    bounds = [0.0] + [x for g in cut for x in g] + [dur]
-    for ri, run in enumerate(runs):
-        s0, s1 = bounds[2 * ri], bounds[2 * ri + 1]
-        L = [phon_len(w) + 1.5 for w in run]
-        tot = sum(L); acc = s0
-        for w, l in zip(run, L):
-            d = (s1 - s0) * l / tot
-            words.append({"w": w, "s": round(t + acc, 3), "e": round(t + acc + d * 0.92, 3)})
-            acc += d
     out.append(a); t += dur
-    g = GAP.get(toks[-1], 0.27)
+    g = GAP.get(toks[-1], DEFGAP)
     out.append(np.zeros(int(g * SR))); t += g
 audio = np.concatenate(out)
 sf.write(f"{OUT}/voice.wav", audio, SR)
