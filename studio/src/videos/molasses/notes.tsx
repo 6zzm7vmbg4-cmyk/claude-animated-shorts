@@ -59,7 +59,7 @@ const NOTES: Note[] = [
   { scene: "memorial", a: on(174), b: end("memorial") - 1, title: "21 dead", sub: "≈ 150 injured", x: 540, y: 360, tilt: -2, big: true },
   { scene: "company", a: on(178), b: end("company") - 1, title: "U.S. Industrial Alcohol", sub: "owner of the tank", x: 560, y: 360, tilt: -3, anchor: [-21.2, 2.05, -17.2] },
   { scene: "court", a: on(182), b: end("court") - 1, title: "1925 ruling", sub: "company pays ≈ $628,000", x: 540, y: 360, tilt: 3 },
-  { scene: "stamp", a: on(193), b: end("stamp") - 1, title: "ENGINEER'S SEAL", sub: "signed + stamped plans", x: 560, y: 360, tilt: -3, anchor: [TABLE[0] + 0.12, 1.0, TABLE[2] - 0.05] },
+  { scene: "stamp", a: on(193), b: end("stamp") - 1, title: "ENGINEER'S SEAL", sub: "signed + stamped plans", x: 420, y: 1560, tilt: -3, anchor: [TABLE[0] + 0.12, 1.0, TABLE[2] - 0.05] },
   { scene: "summer", a: on(201), b: on(207) - 1, title: "decades later", x: 360, y: 320, tilt: -3 },
   { scene: "summer", a: WF(212) + 20, b: TOTAL, title: "The Great Molasses Flood", sub: "Boston · 15 January 1919", x: 540, y: 330, tilt: -2, big: true },
 ];
