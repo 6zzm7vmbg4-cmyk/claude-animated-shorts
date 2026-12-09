@@ -13,7 +13,7 @@ import { NOINK } from "./ink";
 import { Pool, Actor, Fx, stage } from "./cast";
 import {
   FPS, SHOTS, camAt, V3, FOREGROUND, ShotDef, TANK, TANK_R, TANK_H, WHARF_Z, WATER_Y, EL_Y, SHED, TABLE, SILL, SID,
-  floodH, settled, staveFall, elBend, shedHit, sAt, brownAt, groanAt, smooth,
+  floodH, Rf, Hf, settled, staveFall, elBend, shedHit, sAt, brownAt, groanAt, smooth,
 } from "./story";
 
 // ---------------- assets ----------------
@@ -58,12 +58,23 @@ const plateTex = (kind: "bare" | "leak" | "brown") => ctex("tank_" + kind, 512, 
   }
 });
 const molassesTex = () => ctex("molasses", 512, 512, (g, r) => {
+  // liquid, not wood: a soft base, wide blurred swirls and a few thin glossy ribbons
   g.fillStyle = "#4a210d"; g.fillRect(0, 0, 512, 512);
-  for (let i = 0; i < 160; i++) {
-    const y = r() * 512, x = r() * 512, l = 40 + r() * 160;
-    g.strokeStyle = r() > 0.5 ? "rgba(120,62,26,0.55)" : "rgba(30,12,5,0.5)"; g.lineWidth = 2 + r() * 5;
-    g.beginPath(); g.moveTo(x, y); g.bezierCurveTo(x + l * 0.3, y + 10 * (r() - 0.5), x + l * 0.7, y + 10 * (r() - 0.5), x + l, y + 6 * (r() - 0.5)); g.stroke();
+  g.filter = "blur(10px)";
+  for (let i = 0; i < 26; i++) {
+    const y = r() * 512, x = r() * 512, l = 120 + r() * 260;
+    g.strokeStyle = r() > 0.5 ? "rgba(122,60,24,0.45)" : "rgba(30,12,5,0.4)"; g.lineWidth = 18 + r() * 30;
+    const a = 50 * (r() - 0.5), b = 50 * (r() - 0.5), c = 20 * (r() - 0.5);
+    for (const ox of [-512, 0, 512]) for (const oy of [-512, 0, 512]) { g.beginPath(); g.moveTo(x - l / 2 + ox, y + oy); g.bezierCurveTo(x - l / 6 + ox, y + a + oy, x + l / 6 + ox, y + b + oy, x + l / 2 + ox, y + c + oy); g.stroke(); }
   }
+  g.filter = "blur(2px)";
+  for (let i = 0; i < 14; i++) {
+    const y = r() * 512, x = r() * 512, l = 60 + r() * 140;
+    g.strokeStyle = "rgba(170,96,44,0.35)"; g.lineWidth = 2 + r() * 3;
+    const a = 16 * (r() - 0.5), b = 16 * (r() - 0.5), c = 8 * (r() - 0.5);
+    for (const ox of [-512, 0, 512]) for (const oy of [-512, 0, 512]) { g.beginPath(); g.moveTo(x + ox, y + oy); g.bezierCurveTo(x + l * 0.3 + ox, y + a + oy, x + l * 0.7 + ox, y + b + oy, x + l + ox, y + c + oy); g.stroke(); }
+  }
+  g.filter = "none";
 });
 const latticeTex = () => ctex("lattice", 512, 128, (g) => {
   g.clearRect(0, 0, 512, 128);
@@ -108,6 +119,7 @@ const quadUp = (x0: number, x1: number, z0: number, z1: number, u: number, v: nu
 // tank staves, flood grid, el railway
 const NST = 36;
 const FX0 = -110, FX1 = 110, FZ0 = WHARF_Z, FZ1 = 7.6, FD = 1.0;
+const CNT = 220, CNP = 26; // curl: samples around the front, samples along the lip profile
 const FNX = Math.round((FX1 - FX0) / FD) + 1, FNZ = Math.round((FZ1 - FZ0) / FD) + 1;
 const ELX = Array.from({ length: 121 }, (_, k) => -150 + k * 2.5);
 const COLX = Array.from({ length: 31 }, (_, k) => -150 + k * 10);
@@ -137,6 +149,7 @@ export class World {
   private deck: THREE.InstancedMesh; private girders: THREE.InstancedMesh; private cols: THREE.InstancedMesh; private caps: THREE.InstancedMesh;
   private shed = new THREE.Group();
   private flood: THREE.Mesh; private fGeo: THREE.BufferGeometry;
+  private curl: THREE.Mesh; private cGeo: THREE.BufferGeometry;
   private under: THREE.Mesh;
   private table = new THREE.Group(); private sill: THREE.Mesh;
   private smoke: { m: THREE.Mesh; mat: THREE.MeshLambertMaterial; top: V3; k: number }[] = [];
@@ -303,6 +316,22 @@ export class World {
     const molM = twoTone(new THREE.MeshPhongMaterial({ map: rep(molassesTex(), 1, 1), color: "#ffffff", vertexColors: true, specular: "#e0a060", shininess: 70, side: THREE.DoubleSide }), 0.15);
     this.flood = new THREE.Mesh(this.fGeo, molM); this.flood.frustumCulled = false; this.flood.receiveShadow = true; this.flood.castShadow = false;
     R.add(this.flood);
+    // ---- the breaking crest: a tube-like lip riding on the front, curling forward over the wave face ----
+    {
+      const nc = CNT * CNP, ci: number[] = [];
+      for (let a = 0; a < CNT; a++) for (let b = 0; b < CNP - 1; b++) {
+        const a2 = (a + 1) % CNT, p0 = a * CNP + b, p1 = a * CNP + b + 1, p2 = a2 * CNP + b, p3 = a2 * CNP + b + 1;
+        ci.push(p0, p2, p1, p1, p2, p3);
+      }
+      this.cGeo = new THREE.BufferGeometry();
+      this.cGeo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(nc * 3), 3));
+      this.cGeo.setAttribute("normal", new THREE.BufferAttribute(new Float32Array(nc * 3), 3));
+      this.cGeo.setAttribute("color", new THREE.BufferAttribute(new Float32Array(nc * 3), 3));
+      this.cGeo.setAttribute("uv", new THREE.BufferAttribute(new Float32Array(nc * 2), 2));
+      this.cGeo.setIndex(ci);
+      this.curl = new THREE.Mesh(this.cGeo, molM); this.curl.frustumCulled = false; this.curl.castShadow = true; this.curl.receiveShadow = true;
+      R.add(this.curl);
+    }
     this.under = new THREE.Mesh(new THREE.SphereGeometry(0.5, 16, 8), new THREE.MeshBasicMaterial({ color: "#2c1206", side: THREE.BackSide, depthTest: false, fog: false }));
     this.under.renderOrder = 10; this.under.layers.set(NOINK); this.under.frustumCulled = false; R.add(this.under);
 
@@ -504,7 +533,37 @@ export class World {
     for (const im of [this.deck, this.girders, this.cols, this.caps]) im.instanceMatrix.needsUpdate = true;
   }
 
+  /** the curling lip on top of the front: a spiral cross-section (back slope -> over the top -> forward -> tucked under)
+   *  swept around the tank centre at the front radius; it grows with the front height and melts into the crest as the
+   *  wave flattens out, wobbles along its length and its texture flows over the top. */
+  private poseCurl(on: boolean, sB: number, t: number) {
+    const H = Hf(sB), R = Rf(sB), amp = on ? smooth((H - 2.4) / 2.6) * smooth(sB / 0.45) : 0;
+    this.curl.visible = amp > 0.01;
+    if (!this.curl.visible) return;
+    const p = this.cGeo.attributes.position.array as Float32Array, col = this.cGeo.attributes.color.array as Float32Array;
+    const uv = this.cGeo.attributes.uv.array as Float32Array;
+    const PH0 = (165 * Math.PI) / 180, PH1 = (-135 * Math.PI) / 180;
+    for (let a = 0; a < CNT; a++) {
+      const th = (a / CNT) * Math.PI * 2, dx = Math.sin(th), dz = Math.cos(th);
+      const wob = 1 + 0.16 * Math.sin(5 * th + 1.7 * t) + 0.09 * Math.sin(13 * th - 2.3 * t) + 0.05 * Math.sin(29 * th + 3.1 * t);
+      const zc = TANK[2] + dz * R, keep = smooth((zc - WHARF_Z - 2) / 4);
+      const rho = 0.4 * H * amp * wob * keep, cx = R + 0.25 * rho, cy = (1.12 * H - rho) * keep;
+      for (let b = 0; b < CNP; b++) {
+        const u = b / (CNP - 1), ph = PH0 + (PH1 - PH0) * u, rr = rho * (1 - 0.5 * u);
+        const along = cx + rr * Math.cos(ph), y = cy + rr * Math.sin(ph), k = a * CNP + b;
+        p[k * 3] = TANK[0] + dx * along; p[k * 3 + 1] = y; p[k * 3 + 2] = TANK[2] + dz * along;
+        // dark glossy back, amber where the lip thins out and light shines through it, darker again deep in the tube
+        const thin = Math.max(0, Math.min(1, u * 1.8 - 0.35)) * (1 - 0.55 * Math.max(0, (u - 0.75) / 0.25));
+        col[k * 3] = 0.5 + 1.15 * thin; col[k * 3 + 1] = 0.42 + 0.68 * thin; col[k * 3 + 2] = 0.38 + 0.2 * thin;
+        uv[k * 2] = (th * R) / 7; uv[k * 2 + 1] = u * 2.2 - t * 0.9;
+      }
+    }
+    this.cGeo.attributes.position.needsUpdate = true; this.cGeo.attributes.color.needsUpdate = true; this.cGeo.attributes.uv.needsUpdate = true;
+    this.cGeo.computeVertexNormals(); this.cGeo.computeBoundingSphere();
+  }
+
   private poseFlood(mode: "none" | "live" | "stain", sB: number, t: number) {
+    this.poseCurl(mode === "live", sB, t);
     this.flood.visible = mode !== "none";
     if (mode === "none") return;
     const p = this.fGeo.attributes.position.array as Float32Array, nrm = this.fGeo.attributes.normal.array as Float32Array;

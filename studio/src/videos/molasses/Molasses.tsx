@@ -18,6 +18,7 @@ import { InkPass, noInkFallback } from "./ink";
 import { LensBlur, GrainEffect } from "./lensblur";
 import { GradeEffect, GRADES, GRADE_STRENGTH, gradeFor } from "./grade";
 import { Kit } from "./build";
+import { Notes } from "./notes";
 import { TOTAL, FLASH_AT, SHOTS, layersAt, dofAt } from "./story";
 
 export const MOLASSES_FRAMES = TOTAL;
@@ -114,6 +115,7 @@ export const MolassesShort: React.FC = () => {
     <AbsoluteFill style={{ background: "#cfe3f2" }}>
       {layersAt(f).map((l, i) => <ShotView key={i ? "over" : "base"} id={l.id} kit={kit} alpha={l.alpha} />)}
       {flash > 0 && <AbsoluteFill style={{ background: "#ffffff", opacity: flash }} />}
+      <Notes />
     </AbsoluteFill>
   );
 };
