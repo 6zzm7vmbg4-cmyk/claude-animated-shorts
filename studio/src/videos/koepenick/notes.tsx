@@ -5,9 +5,7 @@
 import React, { useEffect, useState } from "react";
 import * as THREE from "three";
 import { AbsoluteFill, continueRender, delayRender, staticFile, useCurrentFrame } from "remotion";
-import {
-  FPS, SID, SHOTS, Scene, TOTAL, V3, WF, camAt, sAt, streetFront, Hf, CLOCK, SHED, SILL, TABLE, EL_Y,
-} from "./story";
+import { FPS, SID, SHOTS, Scene, TOTAL, V3, WF, camAt, hookCaptX, JUNK, DOOR, TABLE, PLAT_Y, WAX, W } from "./story";
 
 const INK = "#241726", PAPER = "#fff3d6", ACCENT = "#c0392b";
 const FONT = "MolassesHand";
@@ -22,46 +20,33 @@ type Note = {
 
 const end = (s: Scene) => SHOTS[SID[s] - 1].b;
 const on = (i: number) => WF(i) - 2;
+const vx = (t: number) => 100.2 + 0.8 * Math.max(0, t - W(140));
 
 const NOTES: Note[] = [
-  // hook
-  { scene: "hook", a: on(1), b: on(6) - 1, title: "BOSTON, 1919", sub: "15 January", x: 330, y: 300, tilt: -4, big: true },
-  { scene: "hook", a: on(6), b: on(14) - 1, title: "≈ 25 ft (8 m) high", x: 690, y: 330, tilt: 3,
-    anchor: (t) => [streetFront(sAt(SID.hook, t)) - 0.4, Hf(sAt(SID.hook, t)) * 1.1, 0] },
-  { scene: "hook", a: on(14), b: end("hook") - 1, title: "35 mph", sub: "≈ 56 km/h", x: 330, y: 330, tilt: -3, big: true },
-  // establishing
-  { scene: "est", a: on(22), b: on(30) - 3, title: "NORTH END", sub: "Commercial Street", x: 320, y: 300, tilt: -3 },
-  { scene: "est", a: on(31), b: on(36) - 1, title: "MOLASSES TANK", sub: "50 ft high · 90 ft wide", x: 560, y: 330, tilt: 2, anchor: [0, 10, -28] },
-  { scene: "est", a: on(36), b: end("est") - 1, title: "2.3 million gallons", sub: "≈ 8.7 million litres", x: 540, y: 330, tilt: -2 },
-  // built in a hurry
-  { scene: "build", a: on(42), b: on(49) - 1, title: "1915", sub: "built in a hurry", x: 300, y: 300, tilt: -4, big: true },
-  { scene: "build", a: on(49), b: end("build") - 1, title: "Water test:", sub: "only 6 inches filled", x: 560, y: 330, tilt: 3 },
-  // leaks, brown paint
-  { scene: "paint", a: on(57), b: on(65) - 4, title: "LEAK", sub: "molasses seeping out", x: 640, y: 420, tilt: 3, anchor: [0.6, 2.7, -14.1] },
-  { scene: "paint", a: on(68), b: end("paint") - 1, title: "BROWN PAINT", sub: "hides the leaks", x: 560, y: 330, tilt: -3 },
-  // the weather
-  { scene: "cold", a: on(71) + 4, b: end("cold") - 4, title: "14 Jan: 2 °F", sub: "(−17 °C)", x: 330, y: 300, tilt: -3, big: true },
-  { scene: "mild", a: on(76) + 4, b: end("mild") - 1, title: "15 Jan: ≈ 40 °F", sub: "(+4 °C)", x: 360, y: 300, tilt: 3, big: true },
-  // groan, rivets, the clock
-  { scene: "groan", a: on(90), b: end("groan") - 1, title: "RIVETS", sub: "popping out", x: 700, y: 360, tilt: 3, anchor: [0.2, 3.9, -14.2] },
-  { scene: "burst", a: on(97), b: on(100) - 4, title: "12:40 pm", x: 330, y: 320, tilt: -3, big: true, anchor: [CLOCK[0], CLOCK[1], CLOCK[2] + 0.1] },
-  // outrunning it
-  { scene: "run", a: on(107), b: end("run") - 1, title: "wave ≈ 35 mph", sub: "a running person ≈ 15 mph", x: 560, y: 330, tilt: -2 },
-  // heavy as a wall
-  { scene: "shed", a: on(114), b: on(124) - 1, title: "MOLASSES", sub: "≈ 1.4 × as heavy as water", x: 540, y: 320, tilt: 2 },
-  { scene: "shed", a: on(124), b: end("shed") - 1, title: "city paving shed", x: 640, y: 380, tilt: -3, anchor: [SHED[0] - 1, 3.0, SHED[2] + 2] },
-  { scene: "el", a: on(131), b: end("el") - 1, title: "ATLANTIC AVE. ELEVATED", sub: "steel railway, bent", x: 540, y: 1180, tilt: 2, anchor: [9, EL_Y + 0.2, 0] },
-  // cold syrup
-  { scene: "frost", a: on(146), b: on(150) - 1, title: "honey", sub: "cold = thick", x: 620, y: 420, tilt: 3, anchor: [SILL[0], SILL[1] + 0.32, SILL[2]] },
-  { scene: "frost", a: on(150), b: end("frost") - 1, title: "COLD SYRUP", sub: "≈ 4 × thicker", x: 560, y: 330, tilt: -3 },
-  { scene: "stuck", a: on(170), b: end("stuck") - 1, title: "cleanup: weeks", sub: "87,000 work hours", x: 560, y: 330, tilt: 2 },
-  // aftermath
-  { scene: "memorial", a: on(174), b: end("memorial") - 1, title: "21 dead", sub: "≈ 150 injured", x: 540, y: 360, tilt: -2, big: true },
-  { scene: "company", a: on(178), b: end("company") - 1, title: "U.S. Industrial Alcohol", sub: "owner of the tank", x: 560, y: 360, tilt: -3, anchor: [-21.2, 2.05, -17.2] },
-  { scene: "court", a: on(182), b: end("court") - 1, title: "1925 ruling", sub: "company pays ≈ $628,000", x: 540, y: 360, tilt: 3 },
-  { scene: "stamp", a: on(193), b: end("stamp") - 1, title: "ENGINEER'S SEAL", sub: "signed + stamped plans", x: 420, y: 1560, tilt: -3, anchor: [TABLE[0] + 0.12, 1.0, TABLE[2] - 0.05] },
-  { scene: "summer", a: on(201), b: on(207) - 1, title: "decades later", x: 360, y: 320, tilt: -3 },
-  { scene: "summer", a: WF(212) + 20, b: TOTAL, title: "The Great Molasses Flood", sub: "Boston · 15 January 1919", x: 540, y: 330, tilt: -2, big: true },
+  { scene: "hook", a: on(1), b: on(9) - 4, title: "KÖPENICK, 1906", sub: "16 October", x: 360, y: 300, tilt: -4, big: true },
+  { scene: "hook", a: on(14), b: end("hook") - 1, title: "second-hand", sub: "captain's uniform", x: 330, y: 380, tilt: -3, anchor: (t) => [hookCaptX(t) - 0.05, 1.15, 1.0] },
+  { scene: "voigt", a: on(16), b: on(25) - 1, title: "WILHELM VOIGT", sub: "shoemaker, aged 57", x: 540, y: 300, tilt: 3, big: true },
+  { scene: "voigt", a: on(25), b: end("voigt") - 1, title: "no papers", sub: "→ no work", x: 330, y: 330, tilt: -3 },
+  { scene: "junk", a: on(35), b: on(39) - 1, title: "CAPTAIN'S UNIFORM", sub: "1st Foot Guards", x: 560, y: 330, tilt: 2, anchor: [JUNK[0] + 1.0, 1.75, JUNK[2] - 0.32] },
+  { scene: "junk", a: on(39), b: end("junk") - 1, title: "second-hand dealer", x: 640, y: 380, tilt: -3, anchor: [JUNK[0] + 1.95, 2.05, JUNK[2] - 0.75] },
+  { scene: "squad", a: on(45), b: on(51) - 4, title: "≈ 10 grenadiers", sub: "stopped in the street", x: 560, y: 330, tilt: -2 },
+  { scene: "train", a: on(60), b: on(63) - 1, title: "→ KÖPENICK", sub: "by train, east of Berlin", x: 540, y: 320, tilt: -3 },
+  { scene: "train", a: on(64), b: end("train") - 1, title: "beer + Bockwurst", sub: "on the captain", x: 560, y: 330, tilt: 3 },
+  { scene: "hall", a: on(70), b: on(77) - 4, title: "TOWN HALL", sub: "brand new, 1904", x: 330, y: 330, tilt: -3, big: true },
+  { scene: "hall", a: on(78), b: end("hall") - 1, title: "the mayor", sub: "under arrest", x: 560, y: 340, tilt: 2, anchor: [DOOR[0], 2.05, -7.6] },
+  { scene: "cash", a: on(86), b: on(93) - 4, title: "4,002 marks", sub: "and 37 pfennigs", x: 540, y: 320, tilt: -2, big: true },
+  { scene: "cash", a: on(93) + 6, b: end("cash") - 1, title: "RECEIPT", sub: "signed, false name", x: 540, y: 380, tilt: 3, anchor: [TABLE[0] + 0.28, 0.99, TABLE[2] + 0.22] },
+  { scene: "nopass", a: on(110), b: end("nopass") - 1, title: "PASSPORT OFFICE", sub: "not in this building", x: 560, y: 330, tilt: -3 },
+  { scene: "prussia", a: on(128), b: end("prussia") - 1, title: "PRUSSIA, 1906", sub: "uniform = authority", x: 540, y: 320, tilt: 2, big: true },
+  { scene: "station", a: on(140) + 4, b: on(143), title: "4,002 marks", sub: "in the bag", x: 400, y: 380, tilt: -3, anchor: (t) => [vx(t) + 0.15, PLAT_Y + 0.95, -8.2] },
+  { scene: "caught", a: on(144), b: on(149) - 1, title: "26 October 1906", x: 540, y: 300, tilt: -3, big: true },
+  { scene: "caught", a: on(149), b: end("caught") - 1, title: "old cellmate", sub: "wanted the reward", x: 330, y: 380, tilt: 3, anchor: [-71.25, 2.15, -0.6] },
+  { scene: "prison", a: on(158), b: end("prison") - 1, title: "4 YEARS", sub: "sentenced 1 Dec 1906", x: 540, y: 320, tilt: -2, big: true },
+  { scene: "laugh", a: on(166), b: end("laugh") - 1, title: "KAISER WILHELM II", sub: "pardon: 16 Aug 1908", x: 540, y: 320, tilt: 2 },
+  { scene: "wax", a: on(175), b: on(178) - 1, title: "WAX FIGURE", sub: "Berlin, days after release", x: 420, y: 360, tilt: -3, anchor: [WAX[0] - 0.1, 2.55, WAX[2]] },
+  { scene: "wax", a: on(179), b: end("wax") - 1, title: "signed photos", sub: "sold as souvenirs", x: 560, y: 360, tilt: 3 },
+  { scene: "lux", a: on(187), b: on(193) - 1, title: "1910", sub: "passport from Luxembourg", x: 400, y: 320, tilt: -3, big: true },
+  { scene: "lux", a: WF(194) + 24, b: TOTAL, title: "The Captain of Köpenick", sub: "Wilhelm Voigt · 16 October 1906", x: 540, y: 330, tilt: -2, big: true },
 ];
 
 // ---------------- projection ----------------

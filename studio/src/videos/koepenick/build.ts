@@ -3,7 +3,7 @@
 // hills and CC0 Kenney props (trees, lanterns, stalls, hedges).
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
-import { D0 } from "./story";
+import { D0, HALL_Z, DOOR, TOWER_X, TABLE, OFFICE, JUNK, PLAT_Y, PLAT_Z0, PLAT_Z1, TRACK_Z, PRISON, WAX, WHARF_Z } from "./story";
 import { brick, rng, ctex, rep, facadeHD, roofHD, stoneHD } from "./paint";
 import { twoTone } from "./shade";
 
@@ -725,18 +725,18 @@ const clock1240 = () => ctex("clock1240", 256, 256, (g) => {
   g.fillStyle = "#241726"; g.beginPath(); g.arc(128, 128, 10, 0, 6.3); g.fill();
 });
 /** a plain brick block (warehouse / firehouse) with a gabled or flat roof, front facing local +z */
-const block = (b: Batch, x: number, z: number, yaw: number, w: number, d: number, h: number, key: string, gable = true) => {
+const block = (b: Batch, x: number, z: number, yaw: number, w: number, d: number, h: number, key: string, gable = true,
+  st: { wall: string; shutter: string; brick?: boolean; door?: boolean } = { wall: "#b5543c", shutter: "#3b3f52", brick: true, door: true }, cull = true) => {
   const across = Math.abs(Math.sin(yaw)) > 0.5, hx = (across ? d : w) / 2 + 0.6, hz = (across ? w : d) / 2 + 0.6;
-  if (inTheWay(x - hx, x + hx, 0, h + 3, z - hz, z + hz)) return;
+  if (cull && inTheWay(x - hx, x + hx, 0, h + 3, z - hz, z + hz)) return;
   const m = new THREE.Matrix4().makeRotationY(yaw).setPosition(x, D0, z);
-  const st = { wall: "#b5543c", shutter: "#3b3f52", brick: true, door: true };
   const fr = lam("blk" + key, () => ({ map: facadeHD("blk" + key, w, h, st) })), sd = lam("blks" + key, () => ({ map: facadeHD("blks" + key, d, h, { ...st, door: false }) }));
   const hw = w / 2, hd = d / 2;
   b.add(quad(V(-hw, 0, hd), V(hw, 0, hd), V(hw, h, hd), V(-hw, h, hd)), fr, m);
   b.add(quad(V(hw, 0, -hd), V(-hw, 0, -hd), V(-hw, h, -hd), V(hw, h, -hd)), fr, m);
   b.add(quad(V(-hw, 0, -hd), V(-hw, 0, hd), V(-hw, h, hd), V(-hw, h, -hd)), sd, m);
   b.add(quad(V(hw, 0, hd), V(hw, 0, -hd), V(hw, h, -hd), V(hw, h, hd)), sd, m);
-  const rm = roofMat("#8f97a8"), wall = lam("wall#c8643f", () => ({ color: "#c8643f" }));
+  const rm = roofMat("#8f97a8"), wall = lam("wall" + (st.brick ? "#c8643f" : st.wall), () => ({ color: st.brick ? "#c8643f" : st.wall }));
   if (gable) {
     const rh = d * 0.35, o = 0.4, ru = (w + 2 * o) / 4, rv = Math.hypot(hd + o, rh) / 4;
     b.add(quad(V(-hw - o, h - 0.2, hd + o), V(hw + o, h - 0.2, hd + o), V(hw + o, h + rh, 0), V(-hw - o, h + rh, 0), ru, rv), rm, m);
@@ -822,3 +822,154 @@ export const buildBoston = (root: THREE.Object3D, kit: Kit, rays: Ray[], snow: B
 const FIRE: [number, number, number] = [-34, 0, -17];
 const HOUSE1: [number, number, number] = [36, 0, -11];
 const WHARF = -50;
+
+// ---------------- Köpenick, 16 October 1906 (captain short) ----------------
+/** painted sign with big serif capitals (station name, office plates) */
+const signTex = (key: string, text: string, bg: string, fg: string, w = 1024, h = 192) => ctex("sign" + key, w, h, (g) => {
+  g.fillStyle = bg; g.fillRect(0, 0, w, h);
+  g.strokeStyle = fg; g.lineWidth = h * 0.06; g.strokeRect(h * 0.08, h * 0.08, w - h * 0.16, h * 0.16 > 0 ? h - h * 0.16 : h);
+  g.fillStyle = fg; g.font = `bold ${Math.round(h * 0.56)}px Georgia, "DejaVu Serif", serif`; g.textAlign = "center"; g.textBaseline = "middle";
+  g.fillText(text, w / 2, h * 0.54);
+});
+const signM = (key: string, text: string, bg: string, fg: string, w?: number, h?: number) => {
+  const m = new THREE.MeshBasicMaterial({ map: signTex(key, text, bg, fg, w, h) }); // unlit: readable whatever the sun does
+  return m;
+};
+/** town hall tower clock face (no hands needed to read; hands at about 11:30) */
+const hallClock = () => ctex("hallClock", 256, 256, (g) => {
+  g.fillStyle = "#f3ecd8"; g.beginPath(); g.arc(128, 128, 120, 0, 6.3); g.fill();
+  g.lineWidth = 10; g.strokeStyle = "#241726"; g.stroke();
+  for (let i = 0; i < 12; i++) { const a = (i / 12) * Math.PI * 2; g.lineWidth = 7; g.beginPath(); g.moveTo(128 + 92 * Math.sin(a), 128 - 92 * Math.cos(a)); g.lineTo(128 + 108 * Math.sin(a), 128 - 108 * Math.cos(a)); g.stroke(); }
+  g.lineCap = "round"; g.lineWidth = 12; g.beginPath(); g.moveTo(128, 128); g.lineTo(128 + 50 * Math.sin(-0.26), 128 - 50 * Math.cos(-0.26)); g.stroke();
+  g.lineWidth = 7; g.beginPath(); g.moveTo(128, 128); g.lineTo(128, 128 + 90); g.stroke();
+});
+const HALL_ST = { wall: "#b5543c", shutter: "#3b3f52", brick: true };
+export const buildKoepenick = (root: THREE.Object3D, kit: Kit, rays: Ray[]) => {
+  const b = new Batch(), r = rng(1906);
+  sight = rays;
+  const pick = <T,>(a: T[]) => a[Math.floor(r() * a.length) % a.length];
+  const styles = [0, 1, 4, 6, 3, 5, 0, 1, 2, 7];
+  // south row: 3-4 storey houses, fronts at z = 8 facing the street
+  let x = -160;
+  while (x < 160) {
+    const w = pick([7, 8, 9]), h = pick([9.8, 11.2, 12.6, 11.2]);
+    house(b, x + w / 2, 14, Math.PI, w, 12, h, pick(styles));
+    x += w + (r() < 0.12 ? 0.3 : 0.05);
+  }
+  // north row (fronts at z = -10): west of the town hall and between the town hall and the station
+  const skip = (cx: number) => Math.abs(cx - OFFICE[0]) < 7 || Math.abs(cx - PRISON[0]) < 8;
+  for (const [x0, x1] of [[-170, -17], [17.5, 54]] as const) {
+    let xx = x0;
+    while (xx < x1 - 6) {
+      const w = pick([7, 8, 9]), h = pick([9.8, 11.2, 12.6]), cx = xx + w / 2;
+      if (!skip(cx)) house(b, cx, HALL_Z - 6, 0, w, 12, h, pick(styles));
+      xx += w + 0.05;
+    }
+  }
+  // Berlin police office (brick) and the prison (grey stone), both on the north row
+  block(b, OFFICE[0], HALL_Z - 6, 0, 12, 12, 11.2, "police", true, { wall: "#b5543c", shutter: "#3b3f52", brick: true, door: true });
+  block(b, PRISON[0], HALL_Z - 6, 0, 14, 12, 11.2, "prison", false, { wall: "#9a96a0", shutter: "#4a4652", door: false });
+  b.add(quad(V(PRISON[0] - 1.0, 0.35, HALL_Z + 0.03), V(PRISON[0] + 1.0, 0.35, HALL_Z + 0.03), V(PRISON[0] + 1.0, 2.55, HALL_Z + 0.03), V(PRISON[0] - 1.0, 2.55, HALL_Z + 0.03)), lam("cellDark", () => ({ color: "#2a2630" })));
+  b.add(quad(V(OFFICE[0] - 1.6, 3.0, HALL_Z + 0.04), V(OFFICE[0] + 1.6, 3.0, HALL_Z + 0.04), V(OFFICE[0] + 1.6, 3.6, HALL_Z + 0.04), V(OFFICE[0] - 1.6, 3.6, HALL_Z + 0.04)), signM("polizei", "POLIZEI", "#f2efe6", "#1f2f5a"));
+  // the town hall: red brick, 30 m front, slate roof, portal at DOOR, tower at TOWER_X
+  {
+    const w = 30, d = 16, h = 12, zc = HALL_Z - d / 2, m = new THREE.Matrix4().setPosition(0, D0, zc);
+    const fr = lam("hallFront", () => ({ map: facadeHD("hallFront", w, h, { ...HALL_ST, door: false }) }));
+    const sd = lam("hallSide", () => ({ map: facadeHD("hallSide", d, h, { ...HALL_ST, door: false }) }));
+    const hw = w / 2, hd = d / 2;
+    b.add(quad(V(-hw, 0, hd), V(hw, 0, hd), V(hw, h, hd), V(-hw, h, hd)), fr, m);
+    b.add(quad(V(hw, 0, -hd), V(-hw, 0, -hd), V(-hw, h, -hd), V(hw, h, -hd)), fr, m);
+    b.add(quad(V(-hw, 0, -hd), V(-hw, 0, hd), V(-hw, h, hd), V(-hw, h, -hd)), sd, m);
+    b.add(quad(V(hw, 0, hd), V(hw, 0, -hd), V(hw, h, -hd), V(hw, h, hd)), sd, m);
+    const rm = roofMat("#8f97a8"), brk = lam("wall#c8643f", () => ({ color: "#c8643f" })), rh = 5, o = 0.4, ru = (w + 2 * o) / 4, rv = Math.hypot(hd + o, rh) / 4;
+    b.add(quad(V(-hw - o, h - 0.2, hd + o), V(hw + o, h - 0.2, hd + o), V(hw + o, h + rh, 0), V(-hw - o, h + rh, 0), ru, rv), rm, m);
+    b.add(quad(V(hw + o, h - 0.2, -hd - o), V(-hw - o, h - 0.2, -hd - o), V(-hw - o, h + rh, 0), V(hw + o, h + rh, 0), ru, rv), rm, m);
+    b.add(tri(V(-hw, h, -hd), V(-hw, h, hd), V(-hw, h + rh, 0)), brk, m);
+    b.add(tri(V(hw, h, hd), V(hw, h, -hd), V(hw, h + rh, 0)), brk, m);
+    // stepped brick gable over the portal
+    const gx = DOOR[0], gz = HALL_Z;
+    b.add(boxGeo(V(gx - 4, h - 0.3, gz - 0.6), V(gx + 4, h + 2.2, gz + 0.35)), lam("hallGable", () => ({ map: facadeHD("hallGable", 8, 2.5, { ...HALL_ST, door: false }) })));
+    b.add(boxGeo(V(gx - 2.6, h + 2.2, gz - 0.6), V(gx + 2.6, h + 3.6, gz + 0.35)), lam("hallGable", () => ({ map: facadeHD("hallGable", 8, 2.5, { ...HALL_ST, door: false }) })));
+    b.add(boxGeo(V(gx - 1.2, h + 3.6, gz - 0.6), V(gx + 1.2, h + 4.8, gz + 0.35)), lam("hallGable", () => ({ map: facadeHD("hallGable", 8, 2.5, { ...HALL_ST, door: false }) })));
+    // portal: sandstone frame, dark arched door, steps
+    const sand = lam("sandstone", () => ({ color: "#e6d3ad" })), dark = lam("portalDark", () => ({ color: "#3a2a24" }));
+    b.add(boxGeo(V(gx - 1.9, 0, gz), V(gx + 1.9, 4.2, gz + 0.3)), sand);
+    b.add(quad(V(gx - 1.3, 0.15, gz + 0.32), V(gx + 1.3, 0.15, gz + 0.32), V(gx + 1.3, 3.4, gz + 0.32), V(gx - 1.3, 3.4, gz + 0.32)), dark);
+    b.add(boxGeo(V(gx - 2.4, 0, gz + 0.3), V(gx + 2.4, 0.16, gz + 0.9)), plinthM());
+    // tower: brick shaft, clock, slate spire
+    const tx = TOWER_X, tz = HALL_Z - 2.4, ts = 3.0, th = 26;
+    const tw = lam("towerBrick", () => ({ map: facadeHD("towerBrick", 6, th, { ...HALL_ST, door: false }) }));
+    for (const [a2, b2, n] of [[V(tx - ts, 0, tz + ts), V(tx + ts, 0, tz + ts), 0], [V(tx + ts, 0, tz - ts), V(tx - ts, 0, tz - ts), 0], [V(tx - ts, 0, tz - ts), V(tx - ts, 0, tz + ts), 0], [V(tx + ts, 0, tz + ts), V(tx + ts, 0, tz - ts), 0]] as const) {
+      void n; b.add(quad(a2, b2, V(b2.x, th, b2.z), V(a2.x, th, a2.z)), tw);
+    }
+    b.add(boxGeo(V(tx - ts - 0.3, th, tz - ts - 0.3), V(tx + ts + 0.3, th + 0.7, tz + ts + 0.3)), sand);
+    const spire = new THREE.ConeGeometry(ts * 1.45, 11, 4, 1); spire.rotateY(Math.PI / 4);
+    b.add(spire, roofMat("#5f7a72"), new THREE.Matrix4().makeTranslation(tx, th + 0.7 + 5.5, tz));
+    b.add(new THREE.CircleGeometry(1.5, 32), lam("hallClock", () => ({ map: hallClock() })), new THREE.Matrix4().makeTranslation(tx, th - 3, tz + ts + 0.04));
+  }
+  // the treasury table in the forecourt
+  {
+    const wood = lam("deskWood", () => ({ color: "#8a5a3a" })), [tx2, , tz2] = TABLE;
+    b.add(boxGeo(V(tx2 - 0.85, 0.9, tz2 - 0.5), V(tx2 + 0.85, 0.96, tz2 + 0.5)), wood);
+    for (const [dx, dz] of [[-0.78, -0.43], [0.78, -0.43], [-0.78, 0.43], [0.78, 0.43]]) b.add(boxGeo(V(tx2 + dx - 0.04, 0, tz2 + dz - 0.04), V(tx2 + dx + 0.04, 0.9, tz2 + dz + 0.04)), wood);
+  }
+  // the station: platform, track, canopy, station building, sign, train
+  {
+    const stoneP = lam("platform", () => ({ map: stoneHD("platHD", ["#cfc6b8", "#c6bcad", "#d6cdc0", "#bfb5a6"], "#9f9586") }));
+    b.add(boxGeo(V(56, 0, PLAT_Z0), V(126, PLAT_Y, PLAT_Z1), 2), stoneP);
+    b.add(boxGeo(V(56, PLAT_Y - 0.01, PLAT_Z0), V(126, PLAT_Y + 0.005, PLAT_Z0 + 0.25)), lam("platEdge", () => ({ color: "#efe3c8" })));
+    const iron = lam("railIron", () => ({ color: "#4a4650" })), sleeper = lam("sleeper", () => ({ color: "#6a4a34" })), ballast = lam("ballast", () => ({ color: "#9a8e84" }));
+    b.add(boxGeo(V(40, 0, TRACK_Z - 1.8), V(150, 0.12, TRACK_Z + 1.8)), ballast);
+    for (const dz of [-0.72, 0.72]) b.add(boxGeo(V(40, 0.12, TRACK_Z + dz - 0.05), V(150, 0.28, TRACK_Z + dz + 0.05)), iron);
+    for (let sx = 40; sx < 150; sx += 0.9) b.add(boxGeo(V(sx, 0.1, TRACK_Z - 1.2), V(sx + 0.25, 0.18, TRACK_Z + 1.2)), sleeper);
+    // canopy over the platform: cast-iron posts, flat roof
+    const post = lam("canopyPost", () => ({ color: "#3f5a4a" })), croof = lam("canopyRoof", () => ({ color: "#6a7a74" }));
+    for (let px = 66; px <= 114; px += 8) b.add(new THREE.CylinderGeometry(0.1, 0.12, 3.6, 8).translate(px, PLAT_Y + 1.8, PLAT_Z0 + 1.0), post);
+    b.add(boxGeo(V(62, PLAT_Y + 3.6, PLAT_Z0 - 0.4), V(118, PLAT_Y + 3.85, PLAT_Z1 - 0.4)), croof);
+    b.add(quad(V(84.5, PLAT_Y + 2.6, PLAT_Z0 + 1.12), V(89.5, PLAT_Y + 2.6, PLAT_Z0 + 1.12), V(89.5, PLAT_Y + 3.45, PLAT_Z0 + 1.12), V(84.5, PLAT_Y + 3.45, PLAT_Z0 + 1.12)), signM("koepenick", "KÖPENICK", "#f2efe6", "#1f2f5a"));
+    block(b, 92, -26, 0, 30, 10, 8, "station", true, { wall: "#e2c49a", shutter: "#3f5a4a", door: true }, false);
+    // the train: locomotive (boiler, cab, chimney, dome) + three green carriages, standing at the platform
+    const loco = lam("loco", () => ({ color: "#2a2a30" })), red = lam("locoRed", () => ({ color: "#a8323a" })), brass = lam("brass", () => ({ color: "#d9b44a" }));
+    const car = lam("carriage", () => ({ map: facadeHD("carriage", 13, 2.6, { wall: "#3f6a4a", shutter: "#2a3a30", door: false }) })), croof2 = lam("carRoof", () => ({ color: "#5a5a60" }));
+    const ty = 0.3;
+    b.add(new THREE.CylinderGeometry(1.05, 1.05, 7.5, 18).rotateZ(Math.PI / 2).translate(113.5, ty + 2.0, TRACK_Z), loco);
+    b.add(boxGeo(V(106, ty + 0.6, TRACK_Z - 1.4), V(109.8, ty + 3.9, TRACK_Z + 1.4)), loco);
+    b.add(boxGeo(V(105.6, ty + 3.9, TRACK_Z - 1.6), V(110.2, ty + 4.15, TRACK_Z + 1.6)), red);
+    b.add(new THREE.CylinderGeometry(0.42, 0.3, 1.5, 12).translate(116.3, ty + 3.6, TRACK_Z), loco);
+    b.add(new THREE.SphereGeometry(0.5, 12, 8).translate(112.4, ty + 3.05, TRACK_Z), brass);
+    b.add(boxGeo(V(106, ty, TRACK_Z - 1.3), V(118, ty + 0.9, TRACK_Z + 1.3)), red);
+    for (const wx of [107.5, 110.5, 113.5, 116.5]) b.add(new THREE.CylinderGeometry(0.75, 0.75, 2.9, 16).rotateX(Math.PI / 2).translate(wx, ty + 0.75, TRACK_Z), lam("wheel", () => ({ color: "#3a3640" })));
+    for (let k = 0; k < 3; k++) {
+      const x0 = 104.5 - (k + 1) * 14, mm = new THREE.Matrix4().setPosition(x0 + 6.5, ty + 0.9, TRACK_Z);
+      b.add(quad(V(-6.5, 0, 1.4), V(6.5, 0, 1.4), V(6.5, 2.6, 1.4), V(-6.5, 2.6, 1.4)), car, mm);
+      b.add(quad(V(6.5, 0, -1.4), V(-6.5, 0, -1.4), V(-6.5, 2.6, -1.4), V(6.5, 2.6, -1.4)), car, mm);
+      b.add(boxGeo(V(-6.5, 0, -1.4), V(-6.45, 2.6, 1.4)), lam("carEnd", () => ({ color: "#3f6a4a" })), mm);
+      b.add(boxGeo(V(6.45, 0, -1.4), V(6.5, 2.6, 1.4)), lam("carEnd", () => ({ color: "#3f6a4a" })), mm);
+      b.add(new THREE.CylinderGeometry(1.6, 1.6, 13.2, 16, 1, false, -Math.PI / 2, Math.PI).rotateZ(Math.PI / 2).scale(1, 0.25, 1).translate(0, 2.6, 0), croof2, mm);
+      b.add(boxGeo(V(-6.2, -0.6, -1.2), V(6.2, 0, 1.2)), loco, mm);
+    }
+  }
+  // the junk dealer's stall and its clothes rail
+  prop(b, kit, "stall-red", JUNK[0], 0, JUNK[2] + 0.8, 3.2, Math.PI);
+  {
+    const wood = lam("railWood", () => ({ color: "#7a5236" }));
+    for (const dx of [0.2, 2.4]) b.add(new THREE.CylinderGeometry(0.04, 0.05, 2.1, 8).translate(JUNK[0] + dx, 1.05, JUNK[2] - 0.3), wood);
+    b.add(new THREE.CylinderGeometry(0.03, 0.03, 2.3, 8).rotateZ(Math.PI / 2).translate(JUNK[0] + 1.3, 2.05, JUNK[2] - 0.3), wood);
+  }
+  // the wax museum: a plinth for the figure, a sign over the door behind
+  b.add(boxGeo(V(WAX[0] - 0.55, 0, WAX[2] - 0.45), V(WAX[0] + 0.55, 0.4, WAX[2] + 0.45)), lam("plinthLight", () => ({ color: "#e6dcc6" })));
+  b.add(quad(V(WAX[0] + 2.4, 3.1, 7.96), V(WAX[0] - 2.4, 3.1, 7.96), V(WAX[0] - 2.4, 3.75, 7.96), V(WAX[0] + 2.4, 3.75, 7.96)), signM("wachs", "WACHSFIGUREN", "#3a2a3a", "#f0d89a"));
+  // street trees and lamps
+  for (let lx = -150; lx <= 150; lx += 16) prop(b, kit, "lantern", lx + 4, 0, 6.8, 3.2);
+  // hills and far shore beyond the river
+  const hill = new THREE.SphereGeometry(1, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2);
+  b.add(hill, lam("hillGreen", () => ({ color: "#7aa060" })), new THREE.Matrix4().compose(V(-40, -2, -260), new THREE.Quaternion(), V(260, 34, 80)));
+  b.add(hill, lam("hillGreen2", () => ({ color: "#86a86a" })), new THREE.Matrix4().compose(V(60, -2, 220), new THREE.Quaternion(), V(300, 40, 90)));
+  for (let i = 0; i < 30; i++) {
+    const fx = -300 + i * 22 + r() * 6, fh = 6 + r() * 8;
+    b.add(boxGeo(V(fx, WATER_Y0, WHARF_Z - 90 - r() * 20), V(fx + 12 + r() * 6, WATER_Y0 + fh, WHARF_Z - 78)), lam("farShore" + (i % 3), () => ({ color: ["#b9a7a0", "#a99a9c", "#c4b4a2"][i % 3] })));
+  }
+  b.build(root);
+  sight = [];
+};
+const WATER_Y0 = -1.2;

@@ -17,7 +17,7 @@ export type Build = "adult" | "stout" | "kid";
 export type Outfit = {
   jacket: string; pants: string; boots: string; hat?: string | null; belt?: string | null; buttons?: string; rifle?: boolean;
   sash?: string; sword?: boolean; moustache?: string; skin?: string; head?: number; cap?: string; hair?: string; dress?: string;
-  build?: Build;
+  build?: Build; hivis?: boolean;
 };
 type P2 = [number, number];
 
@@ -437,6 +437,44 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
         p.poly([[fx - 12 * u, fy - 14 * u], [fx + 12 * u, fy - 14 * u], [fx + 9 * u, fy + 8 * u], [fx, fy + 13 * u], [fx - 9 * u, fy + 8 * u]], "#e2c15a", 2 * u);
       } else p.ell(...R([[cx, yb + 1 * u]])[0], 0.5 * W, 0.055 * HH, "#2a2220", ow, 0, 360, deg);
     }
+  } else if (o.hat === "pickel") { // Prussian spiked helmet: black leather dome, front peak, brass plate and spike
+    const deg = (a * 180) / Math.PI, col = "#1f1d25", brass = o.cap ?? "#d9b44a";
+    const yb = crown + 0.26 * HH, ht = 0.42 * HH, wb = 0.39 * W;
+    const dome: P2[] = [];
+    for (let i = 0; i <= 16; i++) { const t = Math.PI * (i / 16); dome.push([cx - wb * Math.cos(t), yb - ht * Math.sin(t) ** 0.75]); }
+    const body = R([...sag(yb, wb).reverse().slice(1, -1), ...dome]);
+    p.shadedFill(body, col, mul("#3a3644", SH_FELT), light, wb, 0.45);
+    p.poly(body, null, ow);
+    const [sx, sy] = R([[cx + (side ? -4 * u : 0), yb - ht + 1 * u]])[0];
+    p.poly(rotPts([[sx - 9 * u, sy + 3 * u], [sx + 9 * u, sy + 3 * u], [sx + 6 * u, sy - 5 * u], [sx - 6 * u, sy - 5 * u]], a, sx, sy), brass, 2 * u);
+    p.poly(rotPts([[sx - 5 * u, sy - 5 * u], [sx, sy - 30 * u], [sx + 5 * u, sy - 5 * u]], a, sx, sy), brass, 2 * u);
+    if (side) {
+      p.poly(R([[cx + 30 * u, yb - 2 * u], [cx + 58 * u, yb + 7 * u], [cx + 30 * u, yb + 5 * u]]), "#16151b", 2.5 * u);
+      p.poly(R([[cx - 34 * u, yb - 3 * u], [cx - 52 * u, yb + 6 * u], [cx - 34 * u, yb + 4 * u]]), "#16151b", 2.5 * u);
+    } else {
+      const [px, py] = R([[cx, yb + 2 * u]])[0];
+      p.ell(px, py, 0.36 * W, 0.05 * HH, "#16151b", 2.5 * u, 0, 180, deg);
+      const [bx, by] = R([[cx, yb - 0.48 * ht]])[0];
+      p.poly(rotPts([[bx, by - 13 * u], [bx + 11 * u, by - 4 * u], [bx + 8 * u, by + 10 * u], [bx, by + 14 * u], [bx - 8 * u, by + 10 * u], [bx - 11 * u, by - 4 * u]], a, bx, by), brass, 2 * u);
+      p.ell(bx, by, 3.5 * u, 3.5 * u, shade(brass, 0.7), 0);
+    }
+  } else if (o.hat === "peaked") { // officer's peaked cap: dark blue crown, red band, black peak
+    const deg = (a * 180) / Math.PI, cc = o.cap ?? "#26315a", band = "#c4363c";
+    const yb = crown + 0.3 * HH, bh = 0.11 * HH, wb = 0.43 * W, wt = 0.6 * W, top = yb - bh - 0.2 * HH;
+    const crownP = R([[cx - wb, yb - bh + 1 * u], [cx + wb, yb - bh + 1 * u], [cx + wt, top + 0.05 * HH], [cx + wt * 0.8, top - 0.02 * HH], [cx - wt * 0.8, top - 0.02 * HH], [cx - wt, top + 0.05 * HH]]);
+    p.shadedFill(crownP, cc, mul(cc, SH_FELT), light, wt, 0.4);
+    p.poly(crownP, null, ow);
+    const bandP = R([[cx - wb, yb], [cx + wb, yb], [cx + wb, yb - bh], [cx - wb, yb - bh]]);
+    p.poly(bandP, band, ow);
+    if (side) p.poly(R([[cx + 30 * u, yb - 1 * u], [cx + 62 * u, yb + 8 * u], [cx + 30 * u, yb + 6 * u]]), "#16151b", 2.5 * u);
+    else {
+      const [px, py] = R([[cx, yb + 1.5 * u]])[0];
+      p.ell(px, py, 0.4 * W, 0.06 * HH, "#16151b", 2.5 * u, 0, 180, deg);
+      const [kx, ky] = R([[cx, yb - bh / 2]])[0];
+      p.ell(kx, ky, 5 * u, 5 * u, "#f2efe6", 1.6 * u); p.ell(kx, ky, 2.4 * u, 2.4 * u, "#1d1b22", 0);
+      const [k2x, k2y] = R([[cx, top + 0.05 * HH]])[0];
+      p.ell(k2x, k2y, 4 * u, 4 * u, "#e8c45a", 1.4 * u);
+    }
   } else if (o.hat === "bonnet") {
     const [bx, by] = R([[cx + (side ? 6 * u : 0), crown + 0.16 * HH]])[0];
     p.arc(bx, by, 0.5 * W, 0.2 * HH, 200, 340, 7 * u, BONNET_BRIM);
@@ -462,7 +500,10 @@ export type FrontOpts = {
   prop?: Prop; tilt?: number; headTilt?: number; wave?: number; point?: number; up?: number;
   /** canvas angle the key light comes FROM (painted crescent + thick outline side) */
   light?: number; facing?: -1 | 0 | 1; seed?: number;
+  /** held in the right hand in front of the chest */
+  hold?: Hold; salute?: number;
 };
+export type Hold = "clipboard" | "beer" | "paper" | "refused" | "passport" | "photo" | "bag" | "scroll" | "uniform";
 
 const footStroke = (p: Pen, a: P2, b: P2, w: number, col: string) => {
   if (col !== INK) p.stroke([a, b], w + 3, INK);
@@ -471,7 +512,7 @@ const footStroke = (p: Pen, a: P2, b: P2, w: number, col: string) => {
 
 export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   const { phase = 0, expr = "neutral", mode = "march", look = 0, blink = false, lift = 60, prop = null, tilt = 0, headTilt = 0, wave, point, up,
-    light = DEF_LIGHT, facing = 0, seed = 1 } = opts;
+    light = DEF_LIGHT, facing = 0, seed = 1, hold, salute } = opts;
   const Bd = BUILD[o.build ?? "adult"], skin = o.skin ?? SKIN, two = Math.PI * 2, lid = lidOf(blink);
   const H = headBlob(seed, Bd.a, facing), W = 2 * H.a, HH = 2 * H.b, u = W / 100;
   const tall = (1 + Bd.torso + Bd.legs) * HH, sole = 975;
@@ -542,7 +583,15 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
       const S = sh(-1), w = clamp(up, -1, 1);
       arms.push({ pts: [S, [tcx - 1.1 * T.a - 10 * u - 3 * u * w, S[1] - 0.22 * HH], [tcx - 1.18 * T.a - 16 * u - 12 * u * w, S[1] - 0.6 * HH]], front: false });
     } else arms.push({ pts: prop === "shako" ? hang(-1, 0) : hang(-1, -sw), front: false });
-    if (rifle) {
+    if (salute !== undefined && salute > 0) { // right hand up to the brim
+      const S = sh(1), k = clamp(salute, 0, 1), hcY = chin - H.b;
+      const Hd = lerp2([tcx + 1.15 * T.a + 6 * u, S[1] + 0.5 * HH], [300 + 0.5 * W + 2 * u, hcY - 0.2 * HH], k);
+      const E = lerp2([tcx + 1.15 * T.a + 6 * u, S[1] + 0.3 * HH], [tcx + 1.25 * T.a + 22 * u, chin + 0.02 * HH], k);
+      arms.push({ pts: [S, E, Hd], front: false });
+    } else if (hold) {
+      const S = sh(1);
+      arms.push({ pts: [S, [tcx + 1.1 * T.a + 6 * u, S[1] + 0.42 * HH], [tcx + 0.45 * T.a, S[1] + 0.36 * HH]], front: true });
+    } else if (rifle) {
       const G = lerp2(R0, R1, 0.1);
       arms.push({ pts: [sh(1), [tcx + 1.12 * T.a + 5 * u, sh(1)[1] + 0.45 * HH], G], front: false });
     } else if (point !== undefined) { // right arm straight out to the side, pointing (point = reach 0..1)
@@ -590,6 +639,10 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
         const xc = tcx + 0.025 * T.a, yc = chin - 0.05 * HH + (torsoBot - 0.1 * HH - (chin - 0.05 * HH)) * (0.75 / 1.55);
         p.poly([[xc - 3.5 * u, yc - 3.5 * u], [xc + 3.5 * u, yc - 3.5 * u], [xc + 3.5 * u, yc + 3.5 * u], [xc - 3.5 * u, yc + 3.5 * u]], "#d9dde0", 1.5 * u);
       }
+      if (o.hivis) {
+        for (const yy of [torsoBot - 0.28 * HH, torsoBot - 0.5 * HH]) p.band([[tcx - 1.3 * T.a, yy], [tcx + 1.3 * T.a, yy]], "#e9eef2", 0.07 * HH, 1.2 * u);
+        for (const s2 of [-1, 1]) p.band([[tcx + s2 * 0.42 * T.a, chin - 0.1 * HH], [tcx + s2 * 0.42 * T.a, torsoBot]], "#e9eef2", 0.07 * HH, 1.2 * u);
+      }
       if (o.sash) p.band([[tcx - 1.3 * T.a, torsoBot - 0.32 * HH], [tcx + 1.3 * T.a, torsoBot - 0.32 * HH]], o.sash, 0.13 * HH, 1.8 * u);
       for (let i = 0; i < 4; i++) {
         const y = chin + 0.12 * HH + i * 0.2 * HH;
@@ -604,7 +657,8 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   for (const a of arms) if (a.front) {
     drawArm(a);
     const [hx, hy] = a.pts[2];
-    if (prop === "icecream") {
+    if (hold) holdProp(p, hold, hx, hy, u);
+    else if (prop === "icecream") {
       p.poly([[hx - 8 * u, hy - 12 * u], [hx + 8 * u, hy - 12 * u], [hx, hy + 7 * u]], "#e0a35a", 1.8 * u);
       p.ell(hx, hy - 19 * u, 11 * u, 10 * u, "#f7c6d9", 2.2 * u);
       p.dot(hx, hy, 5.5 * u);
@@ -1031,4 +1085,127 @@ export const fxPlan = (p: Pen, stamped: number, signed: number) => {
     p.arc(640, 330, 62, 62, 0, 360, 5, "#d8343a");
     p.poly([[600, 318], [680, 318], [680, 342], [600, 342]], "#d8343a", 0);
   }
+};
+
+/** small props held in front of the chest (hand at hx, hy) */
+const holdProp = (p: Pen, k: Hold, hx: number, hy: number, u: number) => {
+  if (k === "clipboard") {
+    p.poly([[hx - 26 * u, hy - 46 * u], [hx + 22 * u, hy - 46 * u], [hx + 22 * u, hy + 18 * u], [hx - 26 * u, hy + 18 * u]], "#a8784a", 2.4 * u);
+    p.poly([[hx - 21 * u, hy - 38 * u], [hx + 17 * u, hy - 38 * u], [hx + 17 * u, hy + 12 * u], [hx - 21 * u, hy + 12 * u]], "#fbf7ee", 1.4 * u);
+    for (let i = 0; i < 4; i++) p.stroke([[hx - 16 * u, hy - 28 * u + i * 9 * u], [hx + 12 * u, hy - 28 * u + i * 9 * u]], 1.6 * u, "#8a8f9a");
+    p.poly([[hx - 10 * u, hy - 50 * u], [hx + 6 * u, hy - 50 * u], [hx + 6 * u, hy - 40 * u], [hx - 10 * u, hy - 40 * u]], "#b9bec6", 1.6 * u);
+  } else if (k === "beer") {
+    p.poly([[hx - 4 * u, hy - 36 * u], [hx + 22 * u, hy - 36 * u], [hx + 20 * u, hy + 4 * u], [hx - 2 * u, hy + 4 * u]], "#f0b83a", 2.2 * u);
+    p.poly([[hx + 1 * u, hy - 30 * u], [hx + 6 * u, hy - 30 * u], [hx + 5 * u, hy - 2 * u], [hx + 2 * u, hy - 2 * u]], "#ffe08a", 0);
+    p.arc(hx - 5 * u, hy - 16 * u, 8 * u, 10 * u, 90, 270, 3 * u);
+    p.ell(hx + 9 * u, hy - 38 * u, 15 * u, 7 * u, "#fffaf0", 2 * u);
+  } else if (k === "paper" || k === "photo") {
+    p.poly([[hx - 20 * u, hy - 40 * u], [hx + 20 * u, hy - 42 * u], [hx + 22 * u, hy + 8 * u], [hx - 18 * u, hy + 10 * u]], "#fbf7ee", 2 * u);
+    if (k === "photo") { p.poly([[hx - 14 * u, hy - 34 * u], [hx + 15 * u, hy - 35 * u], [hx + 16 * u, hy - 4 * u], [hx - 13 * u, hy - 3 * u]], "#9a8a78", 1.2 * u); p.ell(hx + 1 * u, hy - 22 * u, 5 * u, 6 * u, "#e8dccb", 0); p.poly([[hx - 7 * u, hy - 4 * u], [hx + 9 * u, hy - 4 * u], [hx + 6 * u, hy - 15 * u], [hx - 4 * u, hy - 15 * u]], "#26315a", 0); }
+    else for (let i = 0; i < 4; i++) p.stroke([[hx - 13 * u, hy - 30 * u + i * 9 * u], [hx + 14 * u, hy - 31 * u + i * 9 * u]], 1.6 * u, "#6a6f7a");
+  } else if (k === "refused") {
+    p.poly([[hx - 22 * u, hy - 46 * u], [hx + 22 * u, hy - 48 * u], [hx + 24 * u, hy + 8 * u], [hx - 20 * u, hy + 10 * u]], "#fbf7ee", 2 * u);
+    p.stroke([[hx - 14 * u, hy - 36 * u], [hx + 14 * u, hy - 2 * u]], 5 * u, "#d8343a"); p.stroke([[hx + 14 * u, hy - 36 * u], [hx - 14 * u, hy - 2 * u]], 5 * u, "#d8343a");
+  } else if (k === "passport") {
+    p.poly([[hx - 18 * u, hy - 44 * u], [hx + 18 * u, hy - 44 * u], [hx + 18 * u, hy + 6 * u], [hx - 18 * u, hy + 6 * u]], "#8c2232", 2.4 * u);
+    p.ell(hx, hy - 22 * u, 8 * u, 8 * u, null, 0); p.arc(hx, hy - 22 * u, 8 * u, 8 * u, 0, 360, 2 * u, "#e8c45a");
+    p.stroke([[hx - 10 * u, hy - 6 * u], [hx + 10 * u, hy - 6 * u]], 2 * u, "#e8c45a");
+  } else if (k === "bag") {
+    p.ell(hx + 2 * u, hy - 2 * u, 22 * u, 24 * u, "#a07a4a", 2.4 * u);
+    p.poly([[hx - 8 * u, hy - 26 * u], [hx + 10 * u, hy - 26 * u], [hx + 6 * u, hy - 34 * u], [hx - 4 * u, hy - 34 * u]], "#a07a4a", 2 * u);
+    p.stroke([[hx - 9 * u, hy - 24 * u], [hx + 11 * u, hy - 24 * u]], 2.4 * u, "#5a3a22");
+  } else if (k === "scroll") {
+    p.poly([[hx - 26 * u, hy - 30 * u], [hx + 26 * u, hy - 30 * u], [hx + 26 * u, hy + 4 * u], [hx - 26 * u, hy + 4 * u]], "#f6ecd2", 2 * u);
+    p.ell(hx - 26 * u, hy - 13 * u, 5 * u, 18 * u, "#e8dcb8", 2 * u); p.ell(hx + 26 * u, hy - 13 * u, 5 * u, 18 * u, "#e8dcb8", 2 * u);
+    p.ell(hx + 8 * u, hy - 4 * u, 6 * u, 6 * u, "#c8323a", 1.4 * u);
+  } else if (k === "uniform") { // folded captain's coat with the cap on top
+    p.poly([[hx - 30 * u, hy - 20 * u], [hx + 30 * u, hy - 20 * u], [hx + 30 * u, hy + 8 * u], [hx - 30 * u, hy + 8 * u]], "#26315a", 2.4 * u);
+    p.dot(hx - 6 * u, hy - 6 * u, 2.4 * u, "#e8c45a"); p.dot(hx + 6 * u, hy - 6 * u, 2.4 * u, "#e8c45a");
+    p.poly([[hx - 20 * u, hy - 30 * u], [hx + 20 * u, hy - 30 * u], [hx + 16 * u, hy - 20 * u], [hx - 16 * u, hy - 20 * u]], "#c4363c", 2 * u);
+  }
+  p.dot(hx, hy, 5.5 * u);
+};
+
+// ---------------- 1906 Köpenick cast ----------------
+const PRUSSIAN = "#26315a";
+/** the captain: Prussian blue tunic, peaked cap, sword, grey moustache */
+export const CAPTAIN: Outfit = { jacket: PRUSSIAN, pants: "#24232b", boots: INK, hat: "peaked", buttons: "#e8c45a", sash: "#c9ccd2", sword: true, moustache: "#8f877e", skin: SKINS[1] };
+/** Voigt in his own clothes: worn brown coat, flat cap */
+export const VOIGT: Outfit = { jacket: "#6b5a48", pants: "#4a4038", boots: "#3a2a22", hat: "cap", cap: "#5a5048", moustache: "#8f877e", skin: SKINS[1] };
+/** guards grenadier: blue tunic, white belts, spiked helmet, rifle */
+export const grenadier = (v = 0): Outfit => ({ jacket: PRUSSIAN, pants: "#24232b", boots: INK, hat: "pickel", belt: "#f1efe6", buttons: "#e8c45a", rifle: true,
+  skin: SKINS[v % 4], moustache: v % 3 === 1 ? "#4a3426" : v % 3 === 2 ? "#2a201a" : undefined });
+export const MAYOR: Outfit = { jacket: "#2a2830", pants: "#2a2830", boots: "#1e1a1c", hat: "hair", hair: "#5a4a3a", moustache: "#4a3a2e", build: "stout", buttons: "#c9a35a", skin: SKINS[0] };
+export const CLERK: Outfit = { jacket: "#4a5a4a", pants: "#3a3e48", boots: "#1e1a1c", hat: "hair", hair: "#3a2a20", buttons: "#2a2a30", skin: SKINS[2] };
+export const POLICE: Outfit = { jacket: "#2b3e6e", pants: "#24232b", boots: INK, hat: "pickel", buttons: "#e8c45a", belt: "#1e1a1c", moustache: "#3a2a1e", build: "stout", skin: SKINS[0] };
+export const DEALER: Outfit = { jacket: "#7a5a3a", pants: "#4a4038", boots: "#3a2a22", hat: "cap", cap: "#3a3a42", moustache: "#2a201a", skin: SKINS[3] };
+export const CELLMATE: Outfit = { jacket: "#5a5a52", pants: "#3a3a36", boots: "#2a2220", hat: "cap", cap: "#4a4038", skin: SKINS[2] };
+export const KAISER_O: Outfit = { jacket: "#e9e6dc", pants: "#24232b", boots: INK, hat: "pickel", cap: "#e8c45a", buttons: "#e8c45a", sash: "#e08a2a", sword: true, moustache: "#3a2a1e", build: "stout", skin: SKINS[0] };
+export const PORTER: Outfit = { jacket: "#3f4a5a", pants: "#2a2a30", boots: "#1e1a1c", hat: "bowler", buttons: "#c9a35a", moustache: "#5a4a3a", build: "stout", skin: SKINS[0] };
+export const HIVIS: Outfit = { jacket: "#d6ec2a", pants: "#3b3f52", boots: "#3a2a22", hat: "hair", hair: "#6a4a2e", hivis: true, skin: SKINS[3] };
+/** townsfolk of 1906: men in bowlers / caps, women in long dresses */
+export const folk1906 = (v = 0): Outfit => {
+  const coats = ["#3f6fb5", "#8c3b4a", "#5d7a3a", "#b5653f", "#2f5f6a", "#7b5ac9"];
+  const o: Outfit = { jacket: coats[v % 6], pants: "#3b3f52", boots: "#4a3426", skin: SKINS[v % 4] };
+  if (v % 2) return { ...o, hat: "hair", hair: ["#3a2a20", "#6a4a2e", "#2a2020"][v % 3], dress: ["#6a4a6a", "#4a5a7a", "#7a5a3a"][v % 3] };
+  return { ...o, hat: v % 4 === 0 ? "bowler" : "tophat", moustache: v % 3 === 0 ? "#3a2a1e" : undefined };
+};
+/** cash box with banknotes and coin stacks (flat insert on the table; n = how much is out, 0..1) */
+export const fxCash = (p: Pen, n: number) => {
+  p.poly([[60, 120], [360, 120], [360, 330], [60, 330]], "#3d4a3f", 8);
+  p.poly([[80, 140], [340, 140], [340, 310], [80, 310]], "#2a312b", 0);
+  for (let i = 0; i < Math.round(6 * n); i++) {
+    const x = 400 + (i % 3) * 120, y = 100 + Math.floor(i / 3) * 170;
+    p.poly([[x, y], [x + 110, y - 6], [x + 116, y + 64], [x + 6, y + 70]], "#d9c89a", 6);
+    p.ell(x + 58, y + 32, 20, 20, null, 0); p.arc(x + 58, y + 32, 20, 20, 0, 360, 4, "#8a7a4a");
+  }
+  for (let i = 0; i < Math.round(5 * n); i++) { const x = 120 + i * 50, y = 400; for (let k = 0; k < 4; k++) p.ell(x, y - k * 12, 22, 9, "#e2b94a", 4); }
+};
+/** the receipt: lines of text, an inked signature (signed 0..1) */
+export const fxReceipt = (p: Pen, signed: number) => {
+  p.poly([[30, 30], [570, 20], [580, 400], [40, 410]], "#fbf6e8", 7);
+  p.stroke([[90, 80], [400, 74]], 10, "#3a3540");
+  for (let i = 0; i < 4; i++) p.stroke([[90, 140 + i * 45], [500 - (i % 2) * 80, 136 + i * 45]], 5, "#7a7680");
+  if (signed > 0) {
+    const n = Math.max(2, Math.round(30 * Math.min(1, signed))), pts: [number, number][] = [];
+    for (let i = 0; i < n; i++) pts.push([300 + i * 8.5, 345 + 18 * Math.sin(i * 1.1) - i * 0.8]);
+    p.stroke(pts, 6, "#141c2c");
+  }
+};
+/** the directory board beside the portal: office plates, none of them for passports (plain bars, no text) */
+export const fxBoard = (p: Pen) => {
+  p.poly([[20, 20], [380, 20], [380, 580], [20, 580]], "#3a2e26", 8);
+  for (let i = 0; i < 6; i++) { const y = 60 + i * 86; p.poly([[50, y], [350, y], [350, y + 60], [50, y + 60]], "#f0e6cc", 4); p.stroke([[80, y + 30], [300 - (i % 3) * 40, y + 30]], 8, "#5a5048"); }
+};
+/** a hanging captain's uniform on a hanger (the junk stall) */
+export const fxUniform = (p: Pen) => {
+  p.stroke([[300, 40], [300, 90]], 8); p.stroke([[170, 130], [300, 90], [430, 130]], 9, "#8a5a34");
+  p.poly([[180, 130], [420, 130], [470, 560], [130, 560]], "#26315a", 8);
+  p.poly([[180, 130], [130, 420], [175, 430], [215, 190]], "#26315a", 7); p.poly([[420, 130], [470, 420], [425, 430], [385, 190]], "#26315a", 7);
+  p.poly([[250, 130], [350, 130], [330, 175], [270, 175]], "#c4363c", 6);
+  for (let i = 0; i < 6; i++) { p.dot(300, 210 + i * 55, 10); p.dot(300, 210 + i * 55, 7, "#e8c45a"); }
+  p.ell(300, 610, 120, 40, "#26315a", 7); p.poly([[180, 640], [420, 640], [420, 680], [180, 680]], "#c4363c", 7); p.ell(300, 690, 110, 22, "#16151b", 6);
+};
+/** prison bars in a stone window frame (see-through between the bars) */
+export const fxBars = (p: Pen) => {
+  const fr = "#8a8690";
+  p.poly([[10, 10], [590, 10], [590, 70], [10, 70]], fr, 7); p.poly([[10, 450], [590, 450], [590, 510], [10, 510]], fr, 7);
+  for (let i = 0; i < 6; i++) { const x = 60 + i * 96; p.band([[x, 70], [x, 450]], "#3a3a44", 22, 6, "butt"); }
+  p.band([[30, 250], [570, 250]], "#3a3a44", 18, 6, "butt");
+};
+/** big "?" over a puzzled head */
+export const fxQuestion = (p: Pen) => {
+  p.arc(200, 140, 80, 80, 200, 450, 34, "#fff3d6"); p.arc(200, 140, 80, 80, 200, 450, 18, "#c4363c");
+  p.band([[200, 220], [200, 280]], "#c4363c", 18, 8, "round"); p.ell(200, 340, 16, 16, "#c4363c", 8);
+};
+/** a plinth with a small brass plate (the wax figure stands on it) */
+export const fxPlinth = (p: Pen) => {
+  p.poly([[40, 40], [560, 40], [560, 260], [40, 260]], "#d9cbb0", 8);
+  p.poly([[200, 110], [400, 110], [400, 190], [200, 190]], "#c9a24e", 5);
+};
+/** the stamped "no" on a document (refused papers) */
+export const fxRefused = (p: Pen) => {
+  p.poly([[40, 30], [460, 20], [470, 560], [50, 570]], "#fbf6e8", 7);
+  for (let i = 0; i < 6; i++) p.stroke([[90, 90 + i * 55], [400 - (i % 2) * 70, 86 + i * 55]], 6, "#7a7680");
+  p.stroke([[120, 180], [380, 460]], 26, "#d8343a"); p.stroke([[380, 180], [120, 460]], 26, "#d8343a");
 };
