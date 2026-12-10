@@ -1,0 +1,132 @@
+# Molasses short: sound cues
+
+Length 72.200 s (2166 frames). Integrated -16.1 LUFS, true peak -1.2 dBTP.
+
+-   0.00 s  hook: wave roar (6.1 s)
+-   0.00 s  hook: wave whoosh in
+-   0.62 s  hook: running people whoa
+-   1.50 s  hook: running people whoa
+-   2.26 s  hook: running people whoa
+-   3.11 s  hook: running people whoa
+-   4.15 s  hook: running people whoa
+-   6.13 s  January harbour wind (24.7 s)
+-   6.13 s  harbour water (6.3 s)
+-  12.40 s  build: summer birds 1915 (4.4 s)
+-  12.48 s  build: rivet hammer
+-  12.63 s  build: rivet hammer
+-  12.77 s  build: rivet hammer
+-  12.87 s  build: rivet hammer
+-  13.01 s  build: rivet hammer
+-  13.15 s  build: rivet hammer
+-  13.25 s  build: rivet hammer
+-  13.40 s  build: rivet hammer
+-  13.54 s  build: rivet hammer
+-  13.64 s  build: rivet hammer
+-  13.78 s  build: rivet hammer
+-  13.92 s  build: rivet hammer
+-  14.02 s  build: rivet hammer
+-  14.10 s  bucket tap
+-  14.17 s  build: rivet hammer
+-  14.31 s  build: rivet hammer
+-  14.41 s  build: rivet hammer
+-  14.55 s  build: rivet hammer
+-  14.69 s  build: rivet hammer
+-  14.79 s  build: rivet hammer
+-  14.93 s  build: rivet hammer
+-  15.08 s  build: rivet hammer
+-  15.18 s  build: rivet hammer
+-  15.32 s  build: rivet hammer
+-  15.46 s  build: rivet hammer
+-  15.56 s  build: rivet hammer
+-  15.70 s  build: rivet hammer
+-  15.85 s  build: rivet hammer
+-  15.95 s  build: rivet hammer
+-  16.09 s  build: rivet hammer
+-  16.23 s  build: rivet hammer
+-  16.33 s  build: rivet hammer
+-  16.47 s  build: rivet hammer
+-  16.62 s  build: rivet hammer
+-  16.72 s  build: rivet hammer
+-  17.17 s  paint: drips
+-  17.80 s  paint: drips
+-  18.50 s  paint: drips
+-  19.14 s  paint: drips
+-  19.24 s  paint: brush strokes
+-  19.59 s  paint: brush strokes
+-  19.80 s  paint: drips
+-  19.94 s  paint: brush strokes
+-  20.29 s  paint: brush strokes
+-  20.55 s  paint: drips
+-  20.97 s  cold: biting wind (2.1 s)
+-  23.10 s  mild: birds (2.8 s)
+-  23.10 s  mild: snowmelt drips (2.8 s)
+-  26.06 s  groan: tank wall groans
+-  26.56 s  groan: steel strain
+-  28.95 s  rivet pops
+-  29.12 s  rivet pops
+-  29.66 s  rivet pops
+-  29.77 s  rivet pops
+-  29.88 s  rivet pops
+-  29.99 s  rivet pops
+-  30.31 s  rivet pops
+-  30.43 s  rivet pops
+-  30.55 s  rivet pops
+-  32.62 s  BURST: boom
+-  32.62 s  BURST: steel tears
+-  32.67 s  BURST: plates rip
+-  32.72 s  BURST: release whoosh
+-  32.82 s  flood roar (11.2 s)
+-  33.57 s  runner steps
+-  33.79 s  runner steps
+-  34.01 s  runner steps
+-  34.23 s  runner steps
+-  34.46 s  runner steps
+-  34.68 s  runner steps
+-  34.90 s  runner steps
+-  35.12 s  runner steps
+-  35.34 s  runner steps
+-  35.57 s  runner steps
+-  35.79 s  runner steps
+-  36.01 s  runner steps
+-  36.23 s  runner steps
+-  36.46 s  runner steps
+-  36.68 s  runner steps
+-  36.73 s  runner swallowed: gloop
+-  36.73 s  swallow whoosh
+-  41.00 s  shed smashed
+-  41.00 s  wave hits like a wall
+-  41.03 s  shed splinters
+-  41.77 s  el steel bends
+-  42.27 s  el bolt shears
+-  44.00 s  frost: quiet wind (6.5 s)
+-  44.40 s  frost glints
+-  44.81 s  frost glints
+-  45.22 s  frost glints
+-  45.63 s  frost glints
+-  46.04 s  frost glints
+-  46.45 s  frost glints
+-  46.86 s  frost glints
+-  47.27 s  frost glints
+-  47.68 s  frost glints
+-  48.09 s  frost glints
+-  48.50 s  frost glints
+-  48.90 s  frost glints
+-  49.31 s  frost glints
+-  49.72 s  frost glints
+-  50.53 s  stuck: thick gloops (5.7 s)
+-  51.03 s  stuck: struggling
+-  51.83 s  stuck: struggling
+-  52.93 s  stuck: struggling
+-  54.13 s  stuck: struggling
+-  54.34 s  rescuers: boots sucked in
+-  55.14 s  rescuers: boots sucked in
+-  55.94 s  rescuers: boots sucked in
+-  56.23 s  memorial: wind (2.4 s)
+-  58.60 s  murmur (4.1 s)
+-  61.92 s  gavel
+-  62.27 s  gavel
+-  62.70 s  wharf breeze (3.8 s)
+-  64.21 s  pen scratch
+-  64.59 s  STAMP
+-  66.47 s  summer air (5.7 s)
+-  66.47 s  summer birds (5.7 s)
