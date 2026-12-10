@@ -1,0 +1,99 @@
+# Köpenick short: sound cues
+
+Length 68.533 s (2056 frames). Integrated -16.7 LUFS, true peak -1.2 dBTP.
+
+-   0.00 s  hook: autumn air (6.2 s)
+-   0.07 s  hook: boots in step
+-   0.57 s  hook: boots in step
+-   1.07 s  hook: boots in step
+-   1.57 s  hook: boots in step
+-   2.07 s  hook: boots in step
+-   2.57 s  hook: boots in step
+-   3.07 s  hook: boots in step
+-   3.57 s  hook: boots in step
+-   4.07 s  hook: boots in step
+-   4.57 s  hook: boots in step
+-   5.07 s  hook: boots in step
+-   5.57 s  hook: boots in step
+-   6.07 s  hook: boots in step
+-   6.17 s  Berlin street murmur (7.8 s)
+-   8.91 s  clerk slaps the counter
+-  11.26 s  coins
+-  11.41 s  coins
+-  11.54 s  coins
+-  12.20 s  uniform off the rail
+-  13.97 s  squad: boots
+-  14.35 s  HALT stomp
+-  16.07 s  heels click
+-  19.17 s  steam hiss (3.5 s)
+-  19.47 s  train whistle
+-  21.50 s  beer mugs clink
+-  21.63 s  beer mugs clink
+-  21.76 s  beer mugs clink
+-  21.82 s  soldier laughs
+-  21.89 s  beer mugs clink
+-  22.02 s  beer mugs clink
+-  23.90 s  rifle butts on stone
+-  24.02 s  rifle butts on stone
+-  24.14 s  rifle butts on stone
+-  24.86 s  door creaks
+-  25.06 s  mayor gasps
+-  26.64 s  banknotes
+-  26.94 s  banknotes
+-  27.15 s  coins counted
+-  27.24 s  banknotes
+-  27.26 s  coins counted
+-  27.33 s  coins counted
+-  27.43 s  coins counted
+-  27.52 s  coins counted
+-  27.61 s  coins counted
+-  27.71 s  coins counted
+-  27.79 s  coins counted
+-  27.88 s  coins counted
+-  27.99 s  coins counted
+-  28.06 s  coins counted
+-  28.15 s  coins counted
+-  29.61 s  pen scratch
+-  30.31 s  receipt done (thump)
+-  33.47 s  nopass: quiet (3.4 s)
+-  37.07 s  vest: steps
+-  37.57 s  vest: steps
+-  38.07 s  vest: steps
+-  38.57 s  vest: steps
+-  39.07 s  vest: steps
+-  39.57 s  vest: steps
+-  39.87 s  porter clicks heels
+-  40.07 s  vest: steps
+-  42.50 s  captain steps
+-  43.05 s  captain steps
+-  43.60 s  captain steps
+-  43.80 s  salute heel click
+-  44.15 s  captain steps
+-  44.70 s  captain steps
+-  44.80 s  salute heel click
+-  45.25 s  captain steps
+-  45.80 s  captain steps
+-  46.00 s  station steam (3.1 s)
+-  47.00 s  poof: change of clothes
+-  48.36 s  poof: vanished
+-  48.62 s  departing whistle
+-  49.13 s  street murmur (3.3 s)
+-  50.69 s  police whistle
+-  50.84 s  Voigt: ugh
+-  51.57 s  reward coin
+-  52.52 s  cell door clang
+-  54.14 s  crowd laughs
+-  54.61 s  crowd laughs
+-  54.68 s  crowd laughs
+-  54.77 s  crowd laughs
+-  54.90 s  crowd laughs
+-  54.97 s  the Kaiser laughs
+-  54.99 s  crowd laughs
+-  55.01 s  crowd laughs
+-  55.20 s  crowd laughs
+-  55.27 s  crowd laughs
+-  56.18 s  scroll unrolled
+-  57.23 s  museum murmur (4.3 s)
+-  59.12 s  signing
+-  59.68 s  sold: coin
+-  61.57 s  Luxembourg evening birds (7.0 s)
