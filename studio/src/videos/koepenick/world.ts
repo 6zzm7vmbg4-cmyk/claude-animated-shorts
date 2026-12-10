@@ -247,7 +247,7 @@ const SUN_SHOT: Partial<Record<string, { az?: number; el?: number }>> = {
   hook: { az: 125, el: 34 }, voigt: { az: 130, el: 34 }, junk: { az: 135, el: 36 }, squad: { az: 125, el: 34 }, train: { az: 130, el: 36 },
   hall: { az: 125, el: 34 }, cash: { az: 130, el: 36 }, order: { az: 120, el: 36 }, nopass: { az: 140, el: 34 }, vest: { az: 130, el: 34 },
   prussia: { az: 135, el: 30 }, station: { az: 130, el: 34 }, caught: { az: 130, el: 34 }, prison: { az: 145, el: 32 }, laugh: { az: 125, el: 34 },
-  wax: { az: 140, el: 30 }, lux: { az: 150, el: 13 },
+  wax: { az: 140, el: 30 }, lux: { az: 150, el: 32 },
 };
 const WATER_DECL = `#include <common>
 varying vec3 vWP;

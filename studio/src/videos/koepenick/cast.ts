@@ -338,7 +338,7 @@ const nopass = (cam: CamInfo, t: number, out: Stage) => {
   out.fx.push({ key: "board", cw: 400, ch: 600, draw: fxBoard, x: BOARD[0], y: BOARD[1], z: BOARD[2], w: 0.8, h: 1.2, yaw: 0 });
   const huh = t >= W(110) - LEAD;
   stand(cam, out, CAP(), -0.3, 0, -8.7, { expr: huh ? "dazed" : "neutral", facing: -1, look: -1, headTilt: huh ? 6 : 0 }, [W(110)]);
-  if (huh) { const k = pop(t, W(110) - LEAD); out.fx.push({ key: "question", cw: 400, ch: 400, draw: fxQuestion, x: -0.85, y: 2.15, z: -8.5, w: 0.42 * k, h: 0.42 * k }); }
+  if (huh) { const k = pop(t, W(110) - LEAD); out.fx.push({ key: "question", cw: 400, ch: 400, draw: fxQuestion, x: -0.6, y: 2.2, z: -8.5, w: 0.42 * k, h: 0.42 * k }); }
 };
 /** vest: the hi-vis man with a clipboard strolls in; the porter even salutes */
 const vest = (cam: CamInfo, t: number, out: Stage) => {
@@ -381,7 +381,7 @@ const prison = (cam: CamInfo, t: number, out: Stage) => {
 };
 /** laugh: the whole square laughing, and the Kaiser, who signs the pardon */
 const laugh = (cam: CamInfo, t: number, out: Stage) => {
-  const spots: [number, number][] = [[-1.5, -2.0], [1.0, -3.6], [3.4, -1.4], [5.8, -3.0], [-3.6, 0.6], [7.8, 0.2], [0.2, 1.8], [10.2, -2.4]];
+  const spots: [number, number][] = [[-0.2, -2.2], [1.4, -3.6], [2.8, -1.6], [3.9, -3.2], [0.4, 0.2], [2.2, 0.6], [-1.3, -0.6], [4.4, -0.6]];
   spots.forEach(([x, z], k) => {
     const bounce = q(4 * Math.sin(t * 9 + k * 1.7), 4);
     stand(cam, out, k === 6 ? G(60) : R(70 + k, FOLK[k % 6], `f${k % 6}`), x, 0, z, { expr: k % 3 ? "laugh" : "grin", tilt: bounce, look: k % 2 ? 1 : -1 });

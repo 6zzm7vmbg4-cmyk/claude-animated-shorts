@@ -118,13 +118,13 @@ const zoom = (pos: V3, look: V3, fov: number, k: number, rest: Partial<Cam> = {}
 const F = WF;
 const A = (s: Scene) => SHOTS[SID[s] - 1].a;
 // 1 hook: low across the street, the squad marching past the town hall; then alongside the captain on "second-hand coat"
-const H1a = (f: number) => dolly([9.5, 1.3, 5.4], [-4, 3.8, -6], pushK(f, 0, 0.0022), { fov: 50 });
+const H1a = (f: number) => dolly([7.5, 1.25, 3.6], [-8, 3.0, -0.4], pushK(f, 0, 0.0022), { fov: 50 });
 const H1b = (f: number) => { const x = hookCaptX(T(f)); return dolly([x + 3.0, 1.5, 4.4], [x - 0.2, 1.45, 0.9], pushK(f, F(9) - 3, 0.002, 0.005, 30), { fov: 38, roll: 0.035 }); };
 // 2 voigt: the police office door, the clerk who will not give him papers
 const V2a = (f: number) => dolly([-59.6, 1.6, -2.6], [-61.95, 1.4, -8.8], pushK(f, A("voigt"), 0.0022, 0.006, 30), { fov: 44 });
 const V2b = (f: number) => dolly([-59.9, 1.62, -5.9], [-61.5, 1.62, -9.1], pushK(f, F(24) - 3, 0.002, 0.005, 30), { fov: 36, roll: -0.03 });
 // 3 junk: the second-hand stall, the uniform on its rail
-const J3a = (f: number) => dolly([-82.2, 1.7, -2.0], [-83.0, 1.4, 4.4], pushK(f, A("junk"), 0.0022, 0.006, 30), { fov: 46 });
+const J3a = (f: number) => dolly([-82.4, 1.7, -2.0], [-83.1, 1.4, 4.4], pushK(f, A("junk"), 0.0022, 0.006, 30), { fov: 50 });
 // 4 squad: the squad marching down the street, the captain stepping out; closer on "nobody asks"
 const S4a = (f: number) => dolly([-97.4, 1.5, 7.4], [-102.6, 1.5, 0.6], pushK(f, A("squad"), 0.002, 0.006, 30), { fov: 46 });
 const S4b = (f: number) => dolly([-100.2, 1.7, 3.6], [-101.8, 1.75, 0.6], pushK(f, F(51) - 3, 0.0025), { fov: 34, roll: 0.03 });
@@ -152,7 +152,7 @@ const K13a = (f: number) => dolly([-67.4, 1.6, 4.6], [-70.3, 1.4, -1.1], pushK(f
 // 14 prison: behind bars
 const P14a = (f: number) => dolly([PRISON[0] + 1.3, 1.65, -5.4], [PRISON[0], 1.6, -9.2], pushK(f, A("prison"), 0.003), { fov: 36 });
 // 15 laugh: the whole square laughing; then the Kaiser
-const L15a = (f: number) => dolly([3.0, 1.7, 9.5], [1.0, 2.6, -6], pushK(f, A("laugh"), 0.0022), { fov: 48 });
+const L15a = (f: number) => dolly([2.4, 1.6, 6.4], [1.4, 2.0, -4], pushK(f, A("laugh"), 0.0022), { fov: 50 });
 const L15b = (f: number) => dolly([KAISER[0] + 1.0, 1.75, KAISER[2] + 3.6], [KAISER[0], 1.6, KAISER[2]], pushK(f, F(164) - 3, 0.0025, 0.006, 30), { fov: 38, roll: -0.03 });
 // 16 wax: Voigt beside his own wax figure, signing photos
 const X16a = (f: number) => dolly([WAX[0] + 1.6, 1.6, 0.4], [WAX[0] + 0.7, 1.55, WAX[2] - 0.4], pushK(f, A("wax"), 0.0022, 0.005, 30), { fov: 46 });
