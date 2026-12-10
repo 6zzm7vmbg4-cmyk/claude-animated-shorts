@@ -11,7 +11,8 @@ src = open(SCRIPT, encoding="utf-8").read().split("## Script", 1)[1].split("\n",
 text = " ".join(l.strip() for l in src.splitlines() if l.strip())
 sents = re.findall(r"[^.?!]+[.?!]", text)
 VOICE, SPEED = "bm_fable", 1.3
-GAP = {"died.": 0.8, "could.": 0.35, "hour.": 0.45}
+import os
+GAP = json.loads(os.environ["KOKORO_GAP"]) if os.environ.get("KOKORO_GAP") else {"died.": 0.8, "could.": 0.35, "hour.": 0.45}
 SR = 24000
 def phon_len(w):
     try: return max(1, len(k.tokenizer.phonemize(re.sub(r"[^A-Za-z0-9' -]", "", w) or w, "en-gb")))
