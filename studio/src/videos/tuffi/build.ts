@@ -920,15 +920,16 @@ export const buildWuppertal = (root: THREE.Object3D, kit: Kit, rays: Ray[]) => {
   for (let lx = -150; lx <= 150; lx += 16) if (Math.abs(lx + 61) > 6) prop(b, kit, "lantern", lx, D0, 12.4, 3.2);
   // the Schwebebahn: inclined A-frame supports from the river walls up to the girder, the girder (two lattice sides + deck)
   const steel = lam("schwebeSteel", () => ({ color: "#55606c" }));
+  const fb = new Batch(), frames = new THREE.Group();
   for (const x of FRAMES_X) {
     if (Math.abs(x - STATION_X) < 12) continue;
     for (const s of [1, -1]) for (const dx of [-0.9, 0.9]) {
       const { g, m } = beamGeo(V(x + dx * 1.6, D0 - 0.4, s * (RIVER_Z - 0.2)), V(x + dx, RAIL_Y + 2.4, s * 1.4), 0.42, 0.5);
-      b.add(g, steel, m);
+      fb.add(g, steel, m);
     }
     for (const yy of [RAIL_Y + 2.4, 9.0]) {
       const half = yy > 12 ? 1.6 : 1.4 + ((RAIL_Y + 2.4 - yy) / (RAIL_Y + 2.8 - D0)) * (RIVER_Z - 1.6);
-      b.add(boxGeo(V(x - 0.25, yy - 0.25, -half), V(x + 0.25, yy + 0.25, half)), steel);
+      fb.add(boxGeo(V(x - 0.25, yy - 0.25, -half), V(x + 0.25, yy + 0.25, half)), steel);
     }
   }
   const lat = lam("lattice2", () => ({ map: rep(latticeTex2(), 160, 1), alphaTest: 0.5, side: THREE.DoubleSide }));
@@ -968,5 +969,7 @@ export const buildWuppertal = (root: THREE.Object3D, kit: Kit, rays: Ray[]) => {
   b.add(new THREE.ConeGeometry(6.6, 4.4, 32, 1, true).translate(TENT[0], TENT[1] + 6.4, TENT[2]), tentM);
   b.add(new THREE.CylinderGeometry(0.08, 0.08, 2.4, 6).translate(TENT[0], TENT[1] + 9.6, TENT[2]), gold);
   b.build(root);
+  fb.build(frames); root.add(frames);
   sight = [];
+  return frames;
 };

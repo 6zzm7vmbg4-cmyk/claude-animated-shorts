@@ -72,8 +72,8 @@ export const carToWorld = (t: number, p: V3): V3 => {
 /** where Tuffi is inside the car (local x) and how she moves: calm, trotting nervously, running, then out */
 export const tuffiLocalX = (t: number) => {
   if (t < W(80)) return -1.0 + 0.25 * smooth((t - W(72)) / 1.5);
-  if (t < TC) { const u = t - W(80); return -0.75 + 1.7 * Math.sin(u * 2.4) * smooth(u / 0.4); }
-  return -0.75 + 1.7 * Math.sin((TC - W(80)) * 2.4);
+  if (t < TC) { const u = t - W(80); return -0.75 + 1.1 * Math.sin(u * 2.4) * smooth(u / 0.4); }
+  return -0.75 + 1.1 * Math.sin((TC - W(80)) * 2.4);
 };
 /** Tuffi's flight: out through the wall, a cartoon hang, then the drop into the mud (world coords) */
 const EXIT = () => { const lx = tuffiLocalX(TC); return carToWorld(TC, [lx, 0, -CAR_W / 2]); };
@@ -203,8 +203,8 @@ const S7a = (f: number): Shot => {
 const S7b = inCar(SID.sway, [2.2, 1.5, 6.0], [-0.6, 1.25, 0], 1, { fov: 34 });
 const S7bk = (f: number) => inCar(SID.sway, [2.2, 1.5, 6.0], [-0.6, 1.25, 0], pushK(f, F(72) - 3, 0.003), { fov: 34 })(f);
 // 8 panic: the cutaway car (near wall left out), Tuffi trumpeting, then running
-const P8a = (f: number) => inCar(SID.panic, [0.3, 1.5, 10.5], [-0.4, 1.25, 0], pushK(f, S0("panic"), 0.0022, 0.006, 26), { fov: 48 })(f);
-const P8b = (f: number) => inCar(SID.panic, [0.3, 1.5, 10.5], [-0.4, 1.25, 0], pushK(f, F(80) - 3, 0.0025, 0.007, 24), { fov: 48, roll: 0.04 })(f);
+const P8a = (f: number) => inCar(SID.panic, [-0.6, 1.5, 11.0], [-0.75, 1.25, 0], pushK(f, S0("panic"), 0.0022, 0.006, 26), { fov: 48 })(f);
+const P8b = (f: number) => inCar(SID.panic, [-0.6, 1.5, 11.0], [-0.75, 1.25, 0], pushK(f, F(80) - 3, 0.0025, 0.007, 24), { fov: 48, roll: 0.04 })(f);
 // 9 crash: from the south quay, the side wall bursts, the hang, then down with her into the river
 const K9a = (f: number) => dolly([16, 6.2, -24], [1.5, 9.6, -1], pushK(f, S0("crash"), 0.002), { fov: 46 });
 const K9b = (f: number) => dolly([11.5, 4.0, -10.2], [5.0, 1.3, -4.8], pushK(f, F(99) - 3, 0.002), { fov: 48 });

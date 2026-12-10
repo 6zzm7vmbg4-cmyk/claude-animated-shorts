@@ -91,7 +91,7 @@ export class World {
   private fgs: { o: THREE.Object3D; a: number; b: number }[] = [];
   private car = new THREE.Group(); private carBody = new THREE.Group(); private hangers = new THREE.Group();
   private south: THREE.Mesh[] = []; private north: THREE.Mesh[] = [];
-  private desk: THREE.Group; private ptable: THREE.Group;
+  private desk: THREE.Group; private ptable: THREE.Group; private frames: THREE.Group;
   private frustum = new THREE.Frustum();
   private m4 = new THREE.Matrix4(); private v = new THREE.Vector3(); private sph = new THREE.Sphere();
 
@@ -138,7 +138,7 @@ export class World {
     }
     b.add(quadUp(-600, 600, -RIVER_Z, RIVER_Z, 60, 3, -1.6), lam("riverBed", () => ({ color: "#5a4a3a" })));
     b.build(R);
-    buildWuppertal(R, kit, sightLines());
+    this.frames = buildWuppertal(R, kit, sightLines());
 
     const wNear = waterNear(), wFar = waterFar();
     for (const t of [wNear, wFar]) { t.colorSpace = THREE.NoColorSpace; t.anisotropy = 16; t.needsUpdate = true; }
@@ -284,6 +284,7 @@ export class World {
     this.south.forEach((m, i) => { m.visible = !(hole && i === hi); });
     const cut = s.set === "panic" || (s.set === "sway" && f >= WF(72) - 3);
     this.north.forEach((m) => { m.visible = !cut; });
+    this.frames.visible = !cut;
     // ---- cast + effects ----
     const right = V(0, 0, 0).setFromMatrixColumn(cam.matrixWorld, 0);
     const st = stage(id, t, { pos: cam.position, right });
