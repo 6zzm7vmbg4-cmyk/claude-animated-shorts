@@ -1,0 +1,117 @@
+# Lengede short: sound cues
+
+Length 67.800 s (2034 frames). Integrated -16.1 LUFS, true peak -1.2 dBTP.
+
+-   0.00 s  hook: crowd murmur (3.9 s)
+-   0.00 s  hook: winch motor (3.9 s)
+-   0.78 s  hook: press flash
+-   1.48 s  hook: press flash
+-   2.06 s  hook: press flash
+-   2.72 s  hook: press flash
+-   3.45 s  hook: press flash
+-   3.93 s  hook: capsule scraping rock (2.6 s)
+-   3.93 s  hook: winch far above (2.6 s)
+-   6.50 s  est: autumn breeze (5.5 s)
+-   6.50 s  est: birds (5.5 s)
+-  12.03 s  night: last crickets (11.6 s)
+-  13.28 s  pond floor groans
+-  13.88 s  BREAK: rock cracks
+-  13.88 s  BREAK: the floor gives way
+-  13.93 s  BREAK: water drops
+-  13.97 s  pour: water and mud roar (5.0 s)
+-  16.81 s  pour: impact
+-  16.81 s  pour: the column hits the main level
+-  18.97 s  men: water running along the level (4.6 s)
+-  19.08 s  men: splashing steps
+-  19.37 s  men: shouts
+-  19.41 s  men: splashing steps
+-  19.75 s  men: splashing steps
+-  20.11 s  men: splashing steps
+-  20.44 s  men: splashing steps
+-  20.57 s  men: shouts
+-  20.74 s  men: splashing steps
+-  21.00 s  cage bell
+-  21.07 s  men: splashing steps
+-  21.25 s  cage bell
+-  21.30 s  cage: rattle up the shaft (2.3 s)
+-  21.30 s  cage: winding engine (2.3 s)
+-  21.45 s  men: splashing steps
+-  21.75 s  men: splashing steps
+-  21.77 s  men: shouts
+-  22.11 s  men: splashing steps
+-  22.42 s  men: splashing steps
+-  22.74 s  men: splashing steps
+-  23.09 s  men: splashing steps
+-  23.60 s  old: rising water (4.4 s)
+-  23.70 s  old: climbing steps
+-  24.08 s  old: climbing steps
+-  24.47 s  old: climbing steps
+-  24.60 s  old: breathing
+-  24.85 s  old: climbing steps
+-  25.24 s  old: climbing steps
+-  25.62 s  old: climbing steps
+-  26.01 s  old: climbing steps
+-  26.20 s  old: breathing
+-  26.39 s  old: climbing steps
+-  26.78 s  old: climbing steps
+-  27.16 s  old: climbing steps
+-  27.55 s  old: climbing steps
+-  28.03 s  why: water lapping (2.2 s)
+-  28.33 s  why: drips
+-  28.83 s  why: drips
+-  29.33 s  why: drips
+-  29.83 s  why: drips
+-  30.27 s  tub: tap drips (3.3 s)
+-  30.47 s  tub: glass clink
+-  30.97 s  tub: glass goes under (gloop)
+-  33.01 s  tub: water rises
+-  33.60 s  pocket: deep hush (2.7 s)
+-  34.08 s  pocket: drips
+-  34.64 s  pocket: drips
+-  35.04 s  pocket: drips
+-  35.75 s  pocket: drips
+-  36.16 s  pocket: drips
+-  36.30 s  surface: breeze (11.1 s)
+-  36.30 s  wait: hushed voices (3.3 s)
+-  39.60 s  insist: argument (2.6 s)
+-  40.88 s  insist: drill engine starts
+-  42.20 s  drill: grinding through rock (0.4 s)
+-  42.58 s  drill: breaks through
+-  42.61 s  drill: rock chips fall
+-  43.48 s  KNOCK
+-  43.77 s  KNOCK
+-  44.05 s  KNOCK
+-  44.48 s  knock (answer)
+-  44.77 s  knock (answer)
+-  45.05 s  knock (answer)
+-  45.17 s  tea: pouring
+-  47.43 s  bomb: breeze (4.7 s)
+-  48.03 s  bomb: steel clank
+-  48.13 s  bomb: winch ratchet (3.5 s)
+-  52.10 s  ride: capsule scraping up (2.2 s)
+-  52.10 s  ride: winch (2.2 s)
+-  54.06 s  crowd: cheer for each man
+-  54.26 s  crowd: cheer for each man
+-  54.27 s  crowd: murmur (3.5 s)
+-  54.45 s  crowd: cheer for each man
+-  54.57 s  crowd: press flashes
+-  54.65 s  crowd: cheer for each man
+-  54.84 s  crowd: cheer for each man
+-  54.94 s  crowd: press flashes
+-  55.04 s  crowd: cheer for each man
+-  55.24 s  crowd: cheer for each man
+-  55.32 s  crowd: press flashes
+-  55.43 s  crowd: cheer for each man
+-  55.63 s  crowd: cheer for each man
+-  55.82 s  crowd: press flashes
+-  55.82 s  crowd: cheer for each man
+-  55.84 s  crowd: applause (1.9 s)
+-  56.02 s  crowd: cheer for each man
+-  56.24 s  crowd: press flashes
+-  56.62 s  crowd: press flashes
+-  57.04 s  crowd: press flashes
+-  57.31 s  crowd: press flashes
+-  57.73 s  lamps: evening air (3.2 s)
+-  60.93 s  chile: desert wind (6.9 s)
+-  61.53 s  chile: applause (6.3 s)
+-  61.53 s  chile: cheering

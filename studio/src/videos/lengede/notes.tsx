@@ -41,10 +41,10 @@ const NOTES: Note[] = [
   { scene: "men", a: on(63), b: end("men") - 1, title: "79 escape", sub: "in the first hours", x: 600, y: 330, tilt: 2, anchor: (t) => [SHAFT_X, cageY(t) + 2.0, -1.9] },
   { scene: "old", a: on(66) + 2, b: on(70) - 1, title: "21 men", sub: "climb to the old workings", x: 540, y: 320, tilt: -2 },
   { scene: "old", a: on(70), b: end("old") - 1, title: "ALTER MANN", sub: "“the Old Man”", x: 560, y: 340, tilt: 3, big: true },
-  { scene: "why", a: on(82), b: end("why") - 1, title: "WATER", x: 330, y: 1450, tilt: -3, anchor: (t) => [57.2, level(13 + 1.5 * (t - W(79))) - 0.2, -1] },
+  { scene: "why", a: on(82), b: end("why") - 1, title: "WATER", x: 330, y: 1450, tilt: -3, anchor: (t) => [53.5, level(13 + 1.5 * (t - W(79))) - 0.15, -1] },
   // the analogy
   { scene: "tub", a: on(94), b: end("tub") - 1, title: "AIR", sub: "trapped in the glass", x: 760, y: 420, tilt: 3, anchor: [TUB[0] + 0.012, 0.37, 0] },
-  { scene: "pocket", a: on(98), b: end("pocket") - 1, title: "AIR POCKET", sub: "water can’t get in", x: 560, y: 330, tilt: -2, anchor: [61.4, -55.9, -0.5] },
+  { scene: "pocket", a: on(98), b: end("pocket") - 1, title: "AIR POCKET", sub: "water can’t get in", x: 560, y: 330, tilt: -2, anchor: [60.6, -56.0, -1] },
   // ten days later
   { scene: "wait", a: on(105) + 4, b: end("wait") - 1, title: "DAY 10", sub: "3 November 1963", x: 360, y: 300, tilt: -3, big: true },
   { scene: "drill", a: on(124), b: on(128) - 4, title: "borehole", sub: "≈ 60 m deep", x: 760, y: 360, tilt: 3, anchor: (t) => [BORE_X, Math.max(drillY(t), POCKET_ROOF - 0.4) + 0.4, 0] },

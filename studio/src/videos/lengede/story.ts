@@ -196,7 +196,7 @@ const M5b = (f: number) => { const y = Math.max(-66, cageY(T(f)) + 2.5); return 
 // shot 6 (the Old Man): pan along the steps with the climbers
 const O6a = (f: number) => { const x = 47 + 11 * smooth((T(f) - W(66)) / (W(79) - W(66))); return dolly([x + 2, -59, 22], [x, -63.5, -1.5], pushK(f, A("old"), 0.0015), { fov: 42 }); };
 // shot 7 (why doesn't the water fill those too?): the top steps, the water rising to them and stopping
-const Y7a = (f: number) => dolly([57.6, -58.4, 17], [57.6, -60.8, -1.5], pushK(f, A("why"), 0.0022, 0.004, 30), { fov: 40 });
+const Y7a = (f: number) => dolly([55.8, -59.5, 17], [55.8, -62.0, -1.5], pushK(f, A("why"), 0.0022, 0.004, 30), { fov: 50 });
 // shot 8 (the bathtub): side-on to the cut tub, the glass pushed down; closer on "the water rises"
 const U8a = (f: number) => dolly([TUB[0] + 0.25, 0.62, 1.55], [TUB[0], 0.34, -0.25], pushK(f, A("tub"), 0.0022), { fov: 34 });
 const U8b = (f: number) => dolly([TUB[0] - 0.1, 0.44, 0.95], [TUB[0], 0.36, -0.2], pushK(f, F(94) - 3, 0.002, 0.005, 26), { fov: 30, roll: -0.03 });
@@ -205,12 +205,12 @@ const K9a = (f: number) => dolly([60.0, -56.9, 12], [60.0, -58.6, -1.6], pushK(f
 // shot 10 (ten days later, day): the officials' table by the headframe, families behind the rope
 const Q10a = (f: number) => dolly([27, 1.7, 3.5], [18, 1.4, -8.5], pushK(f, A("wait"), 0.0022), { fov: 40 });
 // shot 11 (miners insist): the miners and the mine manager at the drill rig
-const I11a = (f: number) => dolly([62.6, 1.7, -2.6], [59.8, 1.4, -8.0], pushK(f, A("insist"), 0.0024, 0.005, 30), { fov: 40, roll: 0.03 });
+const I11a = (f: number) => dolly([63.6, 1.75, -1.0], [59.7, 1.4, -8.0], pushK(f, A("insist"), 0.0024, 0.005, 30), { fov: 40, roll: 0.03 });
 // shot 12 (the drill breaks through; someone knocks back): section at the top step; closer on "knocks"
 const D12a = (f: number) => dolly([61.3, -55.0, 11], [61.3, -57.4, -1.6], pushK(f, A("drill"), 0.0022), { fov: 40 });
-const D12b = (f: number) => dolly([63.4, -56.0, 5.2], [62.6, -56.9, -1.4], pushK(f, F(128) - 3, 0.002, 0.006, 26), { fov: 38, roll: 0.035 });
+const D12b = (f: number) => dolly([63.6, -56.0, 5.2], [62.9, -56.8, -1.4], pushK(f, F(128) - 3, 0.002, 0.006, 26), { fov: 38, roll: 0.035 });
 // shot 13 (tea down the pipe): close on the borehole casing at the rig
-const T13a = (f: number) => dolly([BORE_X + 2.2, 1.55, 2.6], [BORE_X + 0.35, 0.95, -0.6], pushK(f, A("tea"), 0.0025, 0.005, 30), { fov: 40 });
+const T13a = (f: number) => dolly([BORE_X - 1.6, 1.5, 2.4], [BORE_X + 0.25, 0.9, -0.6], pushK(f, A("tea"), 0.0025, 0.005, 30), { fov: 40 });
 // shot 14 (the Dahlbusch bomb): the capsule hanging under the rig, a rescuer beside it; closer on "a steel capsule"
 const C14a = (f: number) => dolly([RIG[0] + 5.6, 2.3, 7.4], [RIG[0], 2.7, -0.6], pushK(f, A("bomb"), 0.002), { fov: 42 });
 const C14b = (f: number) => dolly([RIG[0] + 1.3, 1.7, 2.2], [RIG[0], 1.7, -0.5], pushK(f, F(145) - 3, 0.002, 0.005, 30), { fov: 38, roll: -0.03 });

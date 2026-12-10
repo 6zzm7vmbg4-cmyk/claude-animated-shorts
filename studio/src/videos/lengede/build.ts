@@ -825,7 +825,7 @@ const WHARF = -50;
 
 // ---------------- Lengede, 1963 ----------------
 /** brick-and-plaster mine buildings, the village of Lengede beyond the fields, trees along the lanes */
-export const buildLengede = (root: THREE.Object3D, kit: Kit, rays: Ray[]) => {
+export const buildLengede = (root: THREE.Object3D, frontRoot: THREE.Object3D, kit: Kit, rays: Ray[]) => {
   const b = new Batch(), r = rng(1963);
   sight = rays;
   const pick = <T,>(a: T[]) => a[Math.floor(r() * a.length) % a.length];
@@ -863,7 +863,9 @@ export const buildLengede = (root: THREE.Object3D, kit: Kit, rays: Ray[]) => {
   // trees: lanes, the pond's edge, around the yard
   for (let x = -200; x < 200; x += 9 + r() * 8) if (Math.abs(x) > 4) prop(b, kit, pick(["tree_oak", "tree_default", "tree_fat"]), x, 0, -52 - r() * 6, 7 + r() * 4, r() * 6);
   for (const [x, z] of [[-64, -20], [-66, -8], [-20, -36], [-16, -40], [76, -22], [82, -12], [-70, -40], [90, -30]] as const) prop(b, kit, pick(["tree_oak", "tree_fat", "tree-high-round"]), x, 0, z, 7 + r() * 3, r() * 6);
-  for (let x = -230; x < 230; x += 12 + r() * 10) if (Math.abs(x + 42) > 30) prop(b, kit, pick(["tree_oak", "tree_default", "tree_cone"]), x, 0, 60 + r() * 30, 8 + r() * 4, r() * 6);
   b.build(root);
+  const fb = new Batch();
+  for (let x = -230; x < 230; x += 12 + r() * 10) if (Math.abs(x + 42) > 30) prop(fb, kit, pick(["tree_oak", "tree_default", "tree_cone"]), x, 0, 60 + r() * 30, 8 + r() * 4, r() * 6);
+  fb.build(frontRoot);
   sight = [];
 };

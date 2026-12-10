@@ -251,7 +251,8 @@ const burst = (out: Stage, t: number, t0: number, x: number, y: number, z: numbe
 const M = (i: number) => R(i, MINERS[i % 5], `m${i % 5}`);
 /** a helmet-lamp glow for a miner card standing at (x, y, z) */
 const lampGlow = (out: Stage, x: number, y: number, z: number, cam: CamInfo, s = 0.5) => {
-  out.glows.push([x + cam.right.x * 0.0, y + 1.93, z + 0.12, s]);
+  const d = cam.pos.distanceTo(tmp.set(x, y + 1.9, z));
+  out.glows.push([x, y + 1.93, z + 0.12, s * Math.min(1, 0.35 + d / 16)]);
 };
 const flashes = (out: Stage, t: number, spots: [number, number, number][], rate = 2.2) => {
   spots.forEach(([x, y, z], k) => {
@@ -289,10 +290,7 @@ const hook = (cam: CamInfo, t: number, out: Stage, sec: boolean) => {
 const breakFx = (t: number, out: Stage, tf: number) => {
   const cx = (CRACK.x0 + CRACK.x1) / 2;
   if (tf > 0 && tf < 1.4) { const u = q(tf / 1.4, 20); out.fx.push({ key: `splash${u}`, cw: 400, ch: 400, draw: (p) => fxSplash(p, u), x: cx, y: POND.y0 + 0.8, z: 0.05, w: 4.5, h: 4.5, face: true }); }
-  if (fallBottom(tf) <= MAIN_Y + 0.01) for (let k = 0; k < 2; k++) {
-    const u = q(((t * 1.6 + k * 0.5) % 1), 20);
-    out.fx.push({ key: `splash${u}`, cw: 400, ch: 400, draw: (p) => fxSplash(p, u), x: cx + (k ? 1.2 : -1.2), y: MAIN_Y + 1.0, z: 0.05, w: 3.2, h: 3.2, face: true });
-  }
+
 };
 const menRun = (cam: CamInfo, t: number, out: Stage) => {
   const cy = cageY(t);

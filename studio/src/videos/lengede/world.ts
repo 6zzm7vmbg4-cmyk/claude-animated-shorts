@@ -326,7 +326,7 @@ export class World {
     R.add(this.secOnly);
 
     // ---- water: muddy, glossy (pond, the falling column, the galleries) ----
-    this.waterMat = twoTone(new THREE.MeshPhongMaterial({ color: "#6f6150", specular: "#c8c0b0", shininess: 60 }), 0.4);
+    this.waterMat = twoTone(new THREE.MeshPhongMaterial({ color: "#7d9aa0", specular: "#f0f4f8", shininess: 70 }), 0.7);
     const unit = new THREE.BoxGeometry(1, 1, 1).translate(0.5, 0.5, 0.5);
     for (const k of ["pondSec", "pondSurf", "fall", "fallFoam", ...OPENINGS.slice(1).map((_, i) => "g" + i)]) {
       const m = new THREE.Mesh(unit, this.waterMat); m.receiveShadow = true; m.visible = false; this.water[k] = m; R.add(m);
@@ -364,7 +364,7 @@ export class World {
     wheel(hb, V(hx - 1.2, H + 2.6, hz), 2.3, steel, Math.PI / 2); wheel(hb, V(hx + 1.2, H + 2.6, hz), 2.3, steel, Math.PI / 2);
     hb.add(boxGeo(V(hx - 2.2, H + 0.4, hz - 0.25), V(hx + 2.2, H + 2.7, hz + 0.25)), steel);
     hb.build(R);
-    buildLengede(R, kit, sightLines());
+    buildLengede(R, this.front, kit, sightLines());
 
     // ---- the cage in the Mathilde shaft ----
     {
@@ -412,7 +412,7 @@ export class World {
     // floodlights on poles, the families' rope, the officials' table
     {
       const lb = new Batch();
-      const heads: [number, number][] = [[49, -5], [66, -6], [52, -14], [63, 3.5]];
+      const heads: [number, number][] = [[49, -5], [67, -6], [52, -14], [54.5, 2.5]];
       for (const [x, z] of heads) {
         lb.add(new THREE.CylinderGeometry(0.08, 0.1, 7, 8).translate(x, 3.5, z), dark);
         lb.add(boxGeo(V(x - 0.8, 6.9, z - 0.1), V(x + 0.8, 7.0, z + 0.1)), dark);
