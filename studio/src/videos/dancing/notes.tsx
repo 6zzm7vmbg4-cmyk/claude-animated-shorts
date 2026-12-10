@@ -32,7 +32,7 @@ const NOTES: Note[] = [
   { scene: "join", a: on(40), b: on(44) - 4, title: "dozens in a week", x: 560, y: 330, tilt: -2 },
   { scene: "join", a: on(46), b: end("join") - 1, title: "up to ≈ 400", sub: "estimates: 50 – 400", x: 560, y: 320, tilt: 2, big: true },
   { scene: "doctor", a: on(50), b: on(52) - 1, title: "PHYSICIANS", x: 400, y: 330, tilt: -3, anchor: [5, 2.15, 8.2] },
-  { scene: "doctor", a: on(52), b: end("doctor") - 1, title: "\u201cHOT BLOOD\u201d", sub: "a natural illness", x: 560, y: 330, tilt: 3, big: true },
+  { scene: "doctor", a: on(52), b: end("doctor") - 1, title: "\u201cHOT BLOOD\u201d", sub: "a natural illness", x: 560, y: 1520, tilt: 3, big: true },
   { scene: "council", a: on(55), b: on(57) - 1, title: "CITY COUNCIL", x: 540, y: 330, tilt: -3, anchor: [0, 2.9, -SQZ + 0.6] },
   { scene: "council", a: on(57), b: end("council") - 1, title: "CURE: MORE DANCING", x: 540, y: 330, tilt: 2, big: true },
   { scene: "stage", a: on(60), b: on(63) - 1, title: "guild halls opened", sub: "for the dancers", x: 540, y: 320, tilt: -2 },
@@ -49,8 +49,9 @@ const NOTES: Note[] = [
   { scene: "ergot", a: on(121), b: on(129) - 4, title: "ERGOT", sub: "a fungus on rye", x: 330, y: 330, tilt: -3, anchor: [RYE[0] - 0.26, 1.16, RYE[2] - 0.35] },
   { scene: "ergot", a: on(130), b: end("ergot") - 1, title: "cuts blood flow", sub: "to hands + feet", x: 560, y: 330, tilt: 3 },
   { scene: "mind", a: on(147), b: on(156) - 1, title: "famine years", sub: "+ smallpox, syphilis", x: 560, y: 330, tilt: -2 },
-  { scene: "mind", a: on(157), b: end("mind") - 1, title: "ST VITUS", sub: "feared to curse with dancing", x: 560, y: 330, tilt: 3, anchor: [-5.6, 3.0, 3.0] },
-  { scene: "mpi", a: on(175), b: end("mpi") - 1, title: "MASS PSYCHOGENIC", sub: "ILLNESS  (mass hysteria)", x: 540, y: 330, tilt: -2, big: true },
+  { scene: "mind", a: on(157), b: on(164) - 4, title: "ST VITUS", sub: "feared to curse with dancing", x: 560, y: 330, tilt: 3, anchor: [-1.2, 2.75, 3.45] },
+  { scene: "mind", a: on(166), b: end("mind") - 1, title: "it spreads", sub: "like yawning", x: 540, y: 330, tilt: 2 },
+  { scene: "mpi", a: on(175), b: end("mpi") - 1, title: "MASS PSYCHOGENIC", sub: "ILLNESS  (mass hysteria)", x: 540, y: 330, tilt: -1, big: true },
   { scene: "band", a: on(186), b: WF(192) + 8, title: "cause: still debated", x: 540, y: 330, tilt: 2 },
   { scene: "band", a: WF(192) + 14, b: TOTAL, title: "The Dancing Plague", sub: "Strasbourg · July – Sept 1518", x: 540, y: 330, tilt: -2, big: true },
 ];
@@ -70,7 +71,7 @@ const project = (scene: Scene, f: number, p: V3): [number, number] | null => {
 
 // ---------------- drawing ----------------
 const popIn = (k: number) => (k <= 0 ? 0 : k >= 1 ? 1 : 1 + 2.2 * (k - 1) ** 3 + 1.2 * (k - 1) ** 2); // back-out overshoot
-const textW = (s: string, px: number) => s.length * px * 0.5 + 10; // Kalam bold average advance ≈ 0.5 em
+const textW = (s: string, px: number) => [...s].reduce((a, c) => a + (c >= "A" && c <= "Z" ? 0.62 : c === " " ? 0.3 : 0.5), 0) * px + 10; // Kalam bold average advance ≈ 0.5 em
 
 const Tag: React.FC<{ n: Note; f: number }> = ({ n, f }) => {
   const kIn = (f - n.a) / 7, kOut = (n.b - f) / 5;

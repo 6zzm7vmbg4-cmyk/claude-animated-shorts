@@ -1,0 +1,79 @@
+# Dancing plague short: sound cues
+
+Length 69.833 s (2095 frames). Integrated -16.5 LUFS, true peak -1.2 dBTP.
+
+-   0.00 s  hook: crowd (4.2 s)
+-   0.00 s  hook: crowd dancing on cobbles
+-   4.23 s  birds, July (8.5 s)
+-   4.23 s  est: market murmur (3.5 s)
+-   8.28 s  her door creaks open
+-   8.43 s  Troffea steps
+-   8.93 s  Troffea steps
+-   9.43 s  Troffea steps
+-   9.93 s  Troffea steps
+-  10.39 s  Troffea dancing alone (no music)
+-  10.59 s  neighbour gasps
+-  10.64 s  Troffea dancing alone (no music)
+-  10.89 s  Troffea dancing alone (no music)
+-  11.22 s  Troffea dancing alone (no music)
+-  11.47 s  Troffea dancing alone (no music)
+-  11.81 s  Troffea dancing alone (no music)
+-  12.06 s  Troffea dancing alone (no music)
+-  12.39 s  Troffea dancing alone (no music)
+-  12.64 s  Troffea dancing alone (no music)
+-  12.73 s  join: more and more feet
+-  15.00 s  August: crowd (2.2 s)
+-  15.00 s  August: hundreds of feet
+-  17.17 s  doctor: dancers behind
+-  17.79 s  flask clink
+-  19.73 s  council: dancers far off
+-  22.10 s  stage: dancers
+-  22.20 s  stage: hammering
+-  22.50 s  stage: hammering
+-  22.80 s  stage: hammering
+-  23.10 s  stage: hammering
+-  23.40 s  stage: hammering
+-  23.70 s  stage: hammering
+-  24.00 s  stage: hammering
+-  24.30 s  stage: hammering
+-  24.60 s  stage: hammering
+-  24.90 s  stage: hammering
+-  26.47 s  advert: crowd (3.6 s)
+-  26.47 s  advert: the whole square dancing
+-  26.77 s  newcomers
+-  27.47 s  newcomers
+-  28.17 s  newcomers
+-  28.87 s  newcomers
+-  30.07 s  collapse: few still dancing
+-  30.07 s  evening air (6.3 s)
+-  30.76 s  collapse: falls
+-  30.81 s  body on cobbles
+-  31.16 s  collapse: falls
+-  31.21 s  body on cobbles
+-  36.37 s  ban: still dancing until the ban
+-  37.06 s  decree nailed up
+-  37.08 s  needle-stop swish
+-  37.34 s  nail 2
+-  37.66 s  musicians walk off
+-  37.80 s  cart wheels creak (2.8 s)
+-  37.80 s  carters' steps
+-  37.80 s  hills: breeze (4.9 s)
+-  37.80 s  hills: evening birds (4.9 s)
+-  38.16 s  carters' steps
+-  38.52 s  carters' steps
+-  38.88 s  carters' steps
+-  39.24 s  carters' steps
+-  42.70 s  rye field wind (8.2 s)
+-  49.02 s  peasant can't get up
+-  49.32 s  sits back down
+-  50.87 s  dusk air (9.1 s)
+-  50.87 s  mind: low murmur (6.7 s)
+-  58.37 s  yawn ripple
+-  58.59 s  yawn ripple
+-  58.81 s  yawn ripple
+-  59.03 s  yawn ripple
+-  59.25 s  yawn ripple
+-  59.47 s  yawn ripple
+-  59.97 s  mpi: crowd
+-  62.60 s  band: crowd (7.2 s)
+-  62.60 s  band: crowd dancing

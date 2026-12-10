@@ -11,6 +11,7 @@ import { LIGHTS, LOOK, LightPreset } from "./lights";
 import { TONE, CHAR, untone } from "./shade";
 import { NOINK } from "./ink";
 import { Pool, Actor, Fx, stage } from "./cast";
+import { Pen, fxVitus } from "./toon";
 import { FPS, SHOTS, camAt, V3, FOREGROUND, ShotDef, SID, STAGE, STAGE_Y, ROAD_Z, RYE, cartX } from "./story";
 
 // ---------------- assets ----------------
@@ -91,6 +92,7 @@ export class World {
   private fgs: { o: THREE.Object3D; a: number; b: number }[] = [];
   private stageG = new THREE.Group(); private decree = new THREE.Group();
   private cart: THREE.Object3D | null = null;
+  private icon = new THREE.Group();
   private frustum = new THREE.Frustum();
   private m4 = new THREE.Matrix4(); private v = new THREE.Vector3(); private sph = new THREE.Sphere();
 
@@ -161,6 +163,15 @@ export class World {
     const sheet = new THREE.Mesh(new THREE.PlaneGeometry(0.75, 1.0), new THREE.MeshBasicMaterial({ map: decreeTex(), toneMapped: true }));
     sheet.position.set(0, 1.85, 0.09);
     this.decree.add(post, sheet); this.decree.position.set(2.6, 0, -2.2); this.decree.rotation.y = 0.35; R.add(this.decree);
+    // ---- a painted St Vitus icon on a post in the square (the "mind" scene) ----
+    {
+      const ip = new THREE.Mesh(new THREE.BoxGeometry(0.14, 3.4, 0.14).translate(0, 1.7, 0), wood);
+      const roofI = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.1, 0.4).translate(0, 3.42, 0.05), wood);
+      const pic = new THREE.Mesh(new THREE.PlaneGeometry(0.95, 1.28), new THREE.MeshLambertMaterial({ map: ctex("vitusIcon", 400, 540, (g) => fxVitus(new Pen(g))), transparent: true, alphaTest: 0.5 }));
+      pic.position.set(0, 2.72, 0.09);
+      this.icon.add(ip, roofI, pic); this.icon.position.set(-1.2, 0, 3.35); this.icon.rotation.y = -0.45;
+      this.icon.traverse((o) => { o.castShadow = true; }); R.add(this.icon);
+    }
     // ---- the cart (Kenney) that takes the dancers to the shrine ----
     this.cart = kitClone(kit, "cart", 2.0);
     if (this.cart) { this.cart.traverse((o) => { o.castShadow = true; }); R.add(this.cart); }
@@ -230,6 +241,7 @@ export class World {
     const set = s.set;
     this.stageG.visible = ["hook", "stage", "advert", "collapse", "ban", "mind", "mpi", "band", "doctor", "join"].includes(set);
     this.decree.visible = set === "ban";
+    this.icon.visible = set === "mind";
     if (this.cart) {
       const onRoad = set === "cart";
       this.cart.visible = onRoad || set === "over";
@@ -283,7 +295,7 @@ export class World {
 /** per-set sun override (az from the lens axis, el) */
 const SUN_SHOT: Partial<Record<string, { az?: number; el?: number }>> = {
   hook: { az: 130, el: 36 }, est: { az: 120, el: 40 }, troffea: { az: 130, el: 34 }, join: { az: 125, el: 34 }, doctor: { az: 135, el: 34 },
-  council: { az: 140, el: 36 }, stage: { az: 130, el: 36 }, advert: { az: 125, el: 40 }, collapse: { az: 20, el: 9 }, ban: { az: 135, el: 34 },
-  cart: { az: 25, el: 9 }, over: { az: 30, el: 10 }, ergot: { az: 140, el: 34 }, mind: { az: 25, el: 9 }, mpi: { az: 15, el: 8 }, band: { az: 130, el: 36 },
+  council: { az: 140, el: 36 }, stage: { az: 130, el: 36 }, advert: { az: 125, el: 40 }, collapse: { az: 140, el: 12 }, ban: { az: 135, el: 34 },
+  cart: { az: 135, el: 24 }, over: { az: 140, el: 22 }, ergot: { az: 140, el: 34 }, mind: { az: 140, el: 12 }, mpi: { az: 120, el: 14 }, band: { az: 130, el: 36 },
 };
 export { SID };

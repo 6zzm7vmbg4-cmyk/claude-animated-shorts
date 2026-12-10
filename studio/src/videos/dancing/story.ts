@@ -124,7 +124,7 @@ const D5a = (f: number) => dolly([8.6, 1.65, 13.2], [5, 1.55, 8.2], pushK(f, S0(
 const C6a = (f: number) => dolly([3.4, 1.45, -11.2], [0, 2.35, -19.4], pushK(f, S0("council"), 0.0022, 0.006, 28), { fov: 40, roll: 0.03 });
 // 7 stage: the stage being played on; closer on the musicians on "hired musicians"
 const G7a = (f: number) => dolly([11, 3.2, 9], [0, 1.8, -6], pushK(f, S0("stage"), 0.0018), { fov: 44 });
-const G7b = (f: number) => dolly([3.6, 2.4, -0.8], [0.2, 2.5, -7.2], pushK(f, F(67) - 3, 0.0022, 0.005, 30), { fov: 40, roll: -0.03 });
+const G7b = (f: number) => dolly([4.2, 2.5, 1.0], [0.2, 2.5, -7.2], pushK(f, F(67) - 3, 0.0022, 0.005, 30), { fov: 40, roll: -0.03 });
 // 8 advert: high over the square, people streaming in from the lane
 const A8a = (f: number) => zoom([-22, 12, 27], [6, 0.5, -3], 46, pushK(f, S0("advert"), 0.0015, 0.004, 30));
 // 9 collapse (evening): low over the cobbles, the collapsed dancers in front
@@ -133,16 +133,16 @@ const K9b = (f: number) => dolly([-6, 4.2, 14], [0, 1.0, 1], pushK(f, F(89) - 3,
 // 10 ban: the empty stage, musicians walking off, the decree
 const B10a = (f: number) => dolly([7, 1.8, 6.5], [0, 1.7, -5.5], pushK(f, S0("ban"), 0.0022, 0.005, 28), { fov: 42 });
 // 11 cart: tracking the cart on the road; then the chapel in the hills on "shrine"
-const R11a = (f: number): Shot => { const x = cartX(T(f)); return { pos: [x + 6.5, 1.7, ROAD_Z + 7.5], look: [x - 0.5, 1.3, ROAD_Z - 0.4], fov: 40 }; };
+const R11a = (f: number): Shot => { const x = cartX(T(f)); return { pos: [x + 7.5, 2.6, ROAD_Z + 11.5], look: [x - 1.6, 1.1, ROAD_Z - 0.2], fov: 40 }; };
 const R11b = (f: number) => zoom([488, 4.0, 16], [SHRINE[0], 5.5, SHRINE[2]], 44, pushK(f, F(111) - 3, 0.0018));
 // 12 over: in front of the chapel, the dancers at rest
-const O12a = (f: number) => dolly([SHRINE[0] + 3.5, 1.6, SHRINE[2] + 11], [SHRINE[0], 1.6, SHRINE[2] + 3.4], pushK(f, S0("over"), 0.0022), { fov: 42 });
+const O12a = (f: number) => dolly([SHRINE[0] + 5, 2.2, SHRINE[2] + 19], [SHRINE[0], 2.6, SHRINE[2] + 3], pushK(f, S0("over"), 0.0022), { fov: 42 });
 // 13 ergot: the rye ear close up; then the peasant who can't get up
 const E13a = (f: number) => dolly([RYE[0] - 1.2, 1.25, RYE[2] + 1.9], [RYE[0] - 0.2, 1.05, RYE[2] - 0.4], pushK(f, S0("ergot"), 0.002, 0.005, 26), { fov: 34 });
-const E13b = (f: number) => dolly([RYE[0] - 6, 1.35, RYE[2] + 3.4], [RYE[0] - 7.4, 0.9, RYE[2] - 1.4], pushK(f, F(129) - 3, 0.0022, 0.005, 28), { fov: 40, roll: 0.03 });
+const E13b = (f: number) => dolly([RYE[0] - 5.4, 1.4, RYE[2] + 5.6], [RYE[0] - 7.4, 0.85, RYE[2] + 1.0], pushK(f, F(129) - 3, 0.0022, 0.005, 28), { fov: 40, roll: 0.03 });
 // 14 mind (evening): the hungry square; then the row of six on "fear spread like a yawn"
 const M14a = (f: number) => dolly([-9, 2.0, 15], [-3, 1.6, 6.5], pushK(f, S0("mind"), 0.002), { fov: 42 });
-const M14b = (f: number) => dolly([-8.6, 1.65, 13.8], [-8.6, 1.55, 6.2], pushK(f, F(164) - 3, 0.0022, 0.005, 26), { fov: 44 });
+const M14b = (f: number) => dolly([-9.3, 1.65, 15.2], [-9.3, 1.5, 6.4], pushK(f, F(164) - 3, 0.0022, 0.005, 26), { fov: 44 });
 // 15 mpi: high wide of the dancing square at dusk
 const P15a = (f: number) => zoom([26, 20, 32], [0, 1, -4], 46, pushK(f, S0("mpi"), 0.0016));
 // 16 band: the band plays on, crane up and away over the roofs at the end
@@ -192,6 +192,13 @@ export const camAt = (id: number, f: number): Cam => {
   return { ...c, look: [c.look[0] - (d[2] / h) * m, c.look[1] + 0.6 * m, c.look[2] + (d[0] / h) * m], roll: c.roll + a * 0.004 };
 };
 
+/** lens position at the start of the camera key active at frame f (stable per key: used to keep crowds off the lens) */
+export const keyPos = (id: number, f: number): V3 => {
+  let k0 = CAMS[id][0].f;
+  for (const k of CAMS[id]) if (f >= k.f && k.cut) k0 = k.f;
+  return camAt(id, Math.max(k0, SHOTS[id - 1].a)).pos;
+};
+
 // ---------------- lens ----------------
 export type Dof = { f: number; dur?: number; cInf: number; focus?: (f: number) => V3 };
 export const DOF: Dof[] = [
@@ -214,9 +221,9 @@ export const DOF: Dof[] = [
   { f: F(111) - 3, cInf: 0 },
   { f: S0("over"), cInf: 10, focus: () => [SHRINE[0], 1.6, SHRINE[2] + 4.5] },
   { f: S0("ergot"), cInf: 15, focus: () => [RYE[0] - 0.25, 1.05, RYE[2] - 0.2] },
-  { f: F(129) - 3, cInf: 11, focus: () => [RYE[0] - 7.4, 0.9, RYE[2] - 1.0] },
+  { f: F(129) - 3, cInf: 11, focus: () => [RYE[0] - 7.4, 0.9, RYE[2] + 1.2] },
   { f: S0("mind"), cInf: 10, focus: () => [-3, 1.6, 6.5] },
-  { f: F(164) - 3, cInf: 11, focus: () => [-8.6, 1.6, 6.8] },
+  { f: F(164) - 3, cInf: 11, focus: () => [-9.3, 1.6, 6.6] },
   { f: S0("mpi"), cInf: 0 },
   { f: S0("band"), cInf: 10, focus: () => [0, 2.5, -6.5] },
   { f: F(190) - 3, dur: 30, cInf: 0 },

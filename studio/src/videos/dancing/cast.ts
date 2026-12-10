@@ -9,7 +9,7 @@ import {
   folk1518, TROFFEA, PHYSICIAN, councillor, MUSICIAN, PEASANT, fxHotBlood, fxRye, fxBowl, fxVitus, fxYawn, fxNote, fxDrum,
 } from "./toon";
 import {
-  FPS, SHOTS, SID, V3, W, smooth, clamp01, STAGE, STAGE_Y, DOOR, LANE_Z, SHRINE, ROAD_Z, RYE, SQ, SQZ, T_OUT, T_DANCE, cartX, yawnAt,
+  FPS, SHOTS, SID, V3, W, smooth, clamp01, STAGE, STAGE_Y, DOOR, LANE_Z, SHRINE, ROAD_Z, RYE, SQ, SQZ, T_OUT, T_DANCE, cartX, yawnAt, keyPos,
 } from "./story";
 import { LIGHTS } from "./lights";
 import { NOINK } from "./ink";
@@ -227,7 +227,7 @@ const stand = (cam: CamInfo, out: Stage, who: Role, x: number, y: number, z: num
   out.places.push(person(cam, who, x, y, z, { side: false, mirror: !!fo.facing && fo.facing < 0 }, { mode: "stand", blink, ...fo }, {}, scale));
   if (shadow) blob(out, x, y, z, scale);
 };
-let T0 = 0; // time of the frame being staged (for blinks)
+let T0 = 0; let KP: V3 = [0, 0, 0]; // time of the frame being staged (for blinks)
 
 /** someone walking / running along (dx, dz) at speed v (m/s): side or front view by the lens, planted 0.8 m steps */
 const walker = (cam: CamInfo, out: Stage, who: Role, x: number, z: number, dx: number, dz: number, v: number, expr: Expr, extra: FrontOpts = {}, y = 0) => {
@@ -272,6 +272,7 @@ const crowd = (cam: CamInfo, out: Stage, n: number, x0: number, x1: number, z0: 
   for (let k = 0; k < n; k++) {
     const x = x0 + (x1 - x0) * hh(base + k, 1), z = z0 + (z1 - z0) * hh(base + k, 2);
     if (skip && skip(x, z)) continue;
+    if (Math.hypot(x - KP[0], z - KP[2]) < 2.8) continue;
     dancer(cam, out, R(base + k, FOLK[(base + k) % FOLK.length], `f${(base + k) % FOLK.length}`), x, z, fr, exprs[k % exprs.length]);
   }
 };
@@ -286,10 +287,10 @@ const notes = (out: Stage, t: number, x: number, y: number, z: number, n = 3) =>
 const band = (cam: CamInfo, out: Stage, t: number, playing: boolean) => {
   const [sx, , sz] = STAGE, y = STAGE_Y;
   const pk = q(0.5 + 0.3 * Math.sin(t * 9), 10), dk = q(Math.abs(Math.sin(t * Math.PI * 2.4)), 10);
-  stand(cam, out, R(200, MUSICIAN[0], "m0"), sx - 2.2, y, sz - 0.6, playing ? { expr: "whistle", prop: ["pipe", pk], facing: 1 } : { expr: "nervous", look: -1 }, [], 1, false);
+  stand(cam, out, R(200, MUSICIAN[0], "m0"), sx - 1.35, y, sz - 0.6, playing ? { expr: "whistle", prop: ["pipe", pk], facing: 1 } : { expr: "nervous", look: -1 }, [], 1, false);
   stand(cam, out, R(201, MUSICIAN[1], "m1"), sx, y, sz - 1.0, playing ? { expr: "grin", prop: ["mallet", dk] } : { expr: "stern" }, [], 1, false);
   out.fx.push({ key: "drum", cw: 260, ch: 260, draw: fxDrum, x: sx + 0.35, y: y + 0.42, z: sz - 0.62, w: 0.8, h: 0.8 });
-  stand(cam, out, R(202, MUSICIAN[2], "m2"), sx + 2.2, y, sz - 0.6, playing ? { expr: "whistle", prop: ["pipe", q(1 - pk, 10)], facing: -1 } : { expr: "nervous" }, [], 1, false);
+  stand(cam, out, R(202, MUSICIAN[2], "m2"), sx + 1.35, y, sz - 0.6, playing ? { expr: "whistle", prop: ["pipe", q(1 - pk, 10)], facing: -1 } : { expr: "nervous" }, [], 1, false);
   if (playing) notes(out, t, sx, y + 2.6, sz - 0.4);
 };
 
@@ -330,7 +331,7 @@ const doctor = (cam: CamInfo, t: number, out: Stage) => {
   crowd(cam, out, 26, -4, 6, -1, 5.5, 600, 1, onStage);
   if (t > W(52) - 0.1) {
     const u = q(clamp01((t - W(52) + 0.1) / 0.25), 10), tt = q(t % 1, 12);
-    out.fx.push({ key: `hot${u}|${tt}`, cw: 400, ch: 400, draw: (p) => fxHotBlood(p, tt), x: 3.95, y: 2.55, z: 8.6, w: 0.85 * (0.4 + 0.6 * u), h: 0.85 * (0.4 + 0.6 * u) });
+    out.fx.push({ key: `hot${u}|${tt}`, cw: 400, ch: 400, draw: (p) => fxHotBlood(p, tt), x: 5.0, y: 2.95, z: 8.2, w: 0.85 * (0.4 + 0.6 * u), h: 0.85 * (0.4 + 0.6 * u) });
   }
 };
 /** the council on the town hall steps: the cure is more dancing */
@@ -359,7 +360,7 @@ const advert = (cam: CamInfo, t: number, out: Stage) => {
 const collapse = (cam: CamInfo, t: number, out: Stage) => {
   const lie: [number, number, number][] = [[1.6, 4.2, 1], [-1.4, 2.6, -1], [3.8, 1.4, -1], [-3.6, 5.6, 1], [0.6, -0.2, 1], [-5.4, 1.6, -1]];
   lie.forEach(([x, z, d], k) => lying(cam, out, R(1000 + k, FOLK[(k * 3) % FOLK.length], `f${(k * 3) % FOLK.length}`), x, z, d));
-  crowd(cam, out, 14, -8, 8, -2, 6, 1100, 0.6, (x, z) => onStage(x, z) || lie.some(([lx, lz]) => Math.hypot(lx - x, lz - z) < 1.6));
+  crowd(cam, out, 14, -8, 8, -6, 1.5, 1100, 0.6, (x, z) => onStage(x, z) || lie.some(([lx, lz]) => Math.hypot(lx - x, lz - z) < 1.6));
 };
 /** ban: musicians carry their instruments off; a councillor shows the decree */
 const ban = (cam: CamInfo, t: number, out: Stage) => {
@@ -373,11 +374,11 @@ const ban = (cam: CamInfo, t: number, out: Stage) => {
 const cart = (cam: CamInfo, t: number, out: Stage) => {
   const x = cartX(t);
   if (t < W(111) - 0.1) {
-    walker(cam, out, R(70, PEASANT, "peasant"), x - 2.4, ROAD_Z - 0.5, -1, 0, 2.2, "stern");
-    walker(cam, out, R(71, folk1518(4), "f4"), x - 2.4, ROAD_Z + 0.6, -1, 0, 2.2, "nervous");
+    walker(cam, out, R(70, PEASANT, "peasant"), x - 2.3, ROAD_Z - 0.4, 1, 0, 2.2, "stern");
+    walker(cam, out, R(71, folk1518(4), "f4"), x - 2.3, ROAD_Z + 0.7, 1, 0, 2.2, "nervous");
     for (let k = 0; k < 3; k++) {
       const tw = q(Math.sin(t * 7 + k * 2), 6);
-      stand(cam, out, R(72 + k, FOLK[k * 2 + 1], `f${k * 2 + 1}`), x + 0.1 + 0.55 * (k - 1), 0.55, ROAD_Z + 0.2 * (k - 1), { expr: "dazed", up: tw > 0 ? tw : undefined, tilt: 6 * tw }, [], 0.92, false);
+      stand(cam, out, R(72 + k, FOLK[k * 2 + 1], `f${k * 2 + 1}`), x + 0.1 + 0.55 * (k - 1), 0.8, ROAD_Z + 0.2 * (k - 1), { expr: "dazed", up: tw > 0 ? tw : undefined, tilt: 6 * tw }, [], 0.92, false);
     }
   } else {
     for (let k = 0; k < 5; k++) walker(cam, out, R(72 + k, FOLK[k * 2 + 1], `f${k * 2 + 1}`), SHRINE[0] - 14 + 1.0 * (t - W(111)) + 1.4 * k, SHRINE[2] + 13 - 0.9 * k, 1, -0.6, 0.9, "dazed");
@@ -395,23 +396,21 @@ const ergot = (cam: CamInfo, t: number, out: Stage) => {
     return;
   }
   const tries = t > W(136) - 0.1, k = tries ? Math.sin(Math.min(1, (t - W(136)) / 0.9) * Math.PI) : 0;
-  const p = person(cam, R(80, PEASANT, "peasant"), RYE[0] - 7.4, 0, RYE[2] - 1.0, { side: false, mirror: false },
+  const p = person(cam, R(80, PEASANT, "peasant"), RYE[0] - 7.4, 0, RYE[2] + 1.2, { side: false, mirror: false },
     { mode: k > 0.5 ? "stand" : "sit", expr: k > 0.2 ? "pained" : "dazed", tilt: q(-8 + 6 * k, 4), blink: lidAt(t, 80) }, {});
-  out.places.push(p); blob(out, RYE[0] - 7.4, 0, RYE[2] - 1.0);
+  out.places.push(p); blob(out, RYE[0] - 7.4, 0, RYE[2] + 1.2);
 };
 /** mind: thin, tired townsfolk; bowls, the saint; then the yawn ripple along a row of six */
 const mind = (cam: CamInfo, t: number, out: Stage) => {
   if (t < W(164) - 0.1) {
     const sp: [number, number, Expr][] = [[-4.6, 6.2, "nervous"], [-2.8, 7.4, "pained"], [-1.0, 6.0, "nervous"], [-3.6, 4.4, "stern"], [-0.4, 4.0, "nervous"]];
     sp.forEach(([x, z, e], k) => stand(cam, out, R(1200 + k, FOLK[(k + 2) % FOLK.length], `f${(k + 2) % FOLK.length}`), x, 0, z, { expr: e, look: k % 2 ? 1 : -1 }));
-    if (t > W(149) - 0.1) out.fx.push({ key: "bowl", cw: 400, ch: 300, draw: fxBowl, x: -2.0, y: 0.14, z: 8.2, w: 0.6, h: 0.45 });
-    if (t > W(156) - 0.1) out.fx.push({ key: "vitus", cw: 400, ch: 540, draw: fxVitus, x: -5.6, y: 2.4, z: 3.0, w: 1.0, h: 1.35 });
+    if (t > W(149) - 0.1) out.fx.push({ key: "bowl", cw: 400, ch: 300, draw: fxBowl, x: -2.3, y: 0.3, z: 7.4, w: 0.8, h: 0.6 });
     return;
   }
   for (let k = 0; k < 6; k++) {
-    const x = -11.4 + 1.12 * k, z = 6.5 + 0.25 * Math.sin(k * 2.1), y0 = yawnAt(k), yawn = t >= y0 && t < y0 + 0.9;
+    const x = -11.4 + 0.85 * k, z = 6.5 + 0.25 * Math.sin(k * 2.1), y0 = yawnAt(k), yawn = t >= y0 && t < y0 + 0.9;
     stand(cam, out, R(1300 + k, FOLK[(k + 4) % FOLK.length], `f${(k + 4) % FOLK.length}`), x, 0, z, { expr: yawn ? "yawn" : t >= y0 ? "dazed" : "neutral", up: yawn ? 0.6 : undefined, look: t >= y0 ? 0 : -1 }, []);
-    if (yawn) { const u = q((t - y0) / 0.9, 10); out.fx.push({ key: `yawn${u}`, cw: 300, ch: 220, draw: (p) => fxYawn(p, u), x: x + 0.05, y: 2.25 + 0.15 * u, z: z + 0.05, w: 0.5, h: 0.36, soft: true }); }
   }
 };
 const mpi = (cam: CamInfo, t: number, out: Stage) => {
@@ -427,7 +426,7 @@ const bandEnd = (cam: CamInfo, t: number, out: Stage) => {
 export const stage = (id: number, t: number, cam: CamInfo): Stage => {
   const out: Stage = { places: [], fx: [] };
   const s = SHOTS[id - 1];
-  LNAME = s.light; T0 = t;
+  LNAME = s.light; T0 = t; KP = keyPos(id, Math.round(t * FPS));
   findSun(cam, SUN);
   switch (s.set) {
     case "hook": hook(cam, t, out); break;
