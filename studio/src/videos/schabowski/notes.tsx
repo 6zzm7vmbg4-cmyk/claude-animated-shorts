@@ -42,7 +42,7 @@ const NOTES: Note[] = [
   { scene: "guards", a: on(109), b: end("guards") - 1, title: "border guards", sub: "no orders", x: 360, y: 380, tilt: 3, anchor: [6.6, 2.1, 46.9] },
   { scene: "westtv", a: on(116), b: end("westtv") - 1, title: "10:42 pm \u00b7 ARD", sub: "\u201eDie Tore in der Mauer stehen weit offen\u201c", x: 540, y: 330, tilt: -2 },
   { scene: "didnt", a: on(127) + 2, b: end("didnt") - 1, title: "still closed", x: 560, y: 600, tilt: 3, anchor: [1.5, 1.1, BAR_Z] },
-  { scene: "crowd", a: on(135), b: on(141) - 2, title: "BORNHOLMER STRASSE", sub: "\u2248 20,000 people", x: 540, y: 330, tilt: -2 },
+  { scene: "crowd", a: on(135), b: on(141) - 2, title: "Bornholmer Straße", sub: "\u2248 20,000 people", x: 540, y: 330, tilt: -2 },
   { scene: "crowd", a: on(141) - 1, b: end("crowd") - 1, title: "\u201eTor auf!\u201c", sub: "= open the gate!", x: 540, y: 330, tilt: 3, big: true },
   { scene: "jaeger", a: on(145), b: end("jaeger") - 1, title: "Harald J\u00e4ger", sub: "head of passport control", x: 380, y: 360, tilt: -3, anchor: [7.6, 2.2, 46.8] },
   { scene: "stamp", a: on(155), b: on(162) - 4, title: "9:20 pm", sub: "the first few let out", x: 360, y: 330, tilt: 3, big: true },
