@@ -386,7 +386,6 @@ const stampScene = (cam: CamInfo, t: number, out: Stage) => {
   // the first few let through, walking off toward the bridge
   for (let j = 0; j < 3; j++) walker(cam, out, R(47 + j, FOLK[(j * 5 + 2) % 18], `f${(j * 5 + 2) % 18}`), -1.5 + j * 1.6, 41 - 1.3 * (t - W(154)) - j * 2.5, 0, -1, 1.3, "smile");
   out.fx.push({ key: `pass${t >= ts ? 1 : 0}`, cw: 800, ch: 570, draw: (p) => fxPassport(p, t >= ts ? 1 : 0), x: 7.12, y: 1.035, z: BOOTH[2], w: 0.42, h: 0.3, flat: true, rot: Math.PI / 2 + 0.1 });
-  burst(out, t, ts, 7.0, 1.12, BOOTH[2] - 0.12, 0.16, 3 / FPS);
 };
 const openScene = (cam: CamInfo, t: number, out: Stage, id: number) => {
   const flow = flowAt(id, t);

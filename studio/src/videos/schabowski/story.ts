@@ -157,12 +157,12 @@ const Q8 = (f: number) => dolly(P(px + 0.4, 1.55, -2.6), P(px + 1.3, 1.6, 0.8), 
 const S9a = (f: number) => dolly(P(px + 0.35, 1.32, -1.6), P(px, 1.2, SEAT_Z), pushK(f, A("shuffle"), 0.0025), { fov: 34 });
 const S9b = (f: number) => dolly(P(px + 0.35, 1.32, -1.6), P(px, 1.22, SEAT_Z), pushK(f, A("shuffle"), 0.0025) * pushK(f, F(98) - 3, 0.0, 0.012, 22), { fov: 34, roll: 0.035 });
 // live: past the TV camera's red light to the podium
-const L10 = (f: number) => dolly(P(TVCAM[0] + 0.9, 1.75, TVCAM[2] + 1.9), P(TVCAM[0] - 1.2, 1.3, TVCAM[2] - 2.6), pushK(f, A("live"), 0.0025), { fov: 42 });
+const L10 = (f: number) => dolly(P(TVCAM[0] + 1.2, 1.7, TVCAM[2] + 2.3), P(px, 1.3, SEAT_Z), pushK(f, A("live"), 0.0025), { fov: 42 });
 // guards: the quiet checkpoint, a guard by the booth
 const G11 = (f: number) => dolly(P(1.5, 1.65, 50.5), P(6.6, 1.35, 46.9), pushK(f, A("guards"), 0.002, 0.005, 30), { fov: 42, roll: 0.03 });
 // westtv: the family on the sofa, the TV set
 const V12a = (f: number) => dolly(P(TVSET[0] + 0.35, TVSET[1] + 0.1, TVSET[2] + 1.45), P(TVSET[0], TVSET[1] + 0.02, TVSET[2]), pushK(f, A("westtv"), 0.003), { fov: 40 });
-const V12b = (f: number) => dolly(P(LR[0] - 0.4, 1.25, LR[2] - 1.7), P(LR[0] - 0.42, 1.0, LR[2] + 1.3), pushK(f, F(121) - 3, 0.0025, 0.006, 26), { fov: 50, roll: 0.03 });
+const V12b = (f: number) => dolly(P(LR[0] - 0.42, 1.3, LR[2] - 2.7), P(LR[0] - 0.42, 1.05, LR[2] + 1.3), pushK(f, F(121) - 3, 0.0025, 0.006, 26), { fov: 52, roll: 0.03 });
 // didnt: the barrier still down, two guards
 const N13 = (f: number) => dolly(P(0.6, 1.5, 55), P(0, 1.25, BAR_Z), pushK(f, A("didnt"), 0.0035), { fov: 42 });
 // check: people walking down Bornholmer Strasse toward the checkpoint

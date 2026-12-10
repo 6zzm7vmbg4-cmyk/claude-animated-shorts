@@ -269,7 +269,7 @@ export class World {
     }
     b.add(boxGeo(V(-12.5, CANOPY_Y, CANOPY_Z0), V(12.5, CANOPY_Y + 0.6, CANOPY_Z1), 3), canopyM);
     for (const x of [-11.5, 0, 11.5]) for (const z of [CANOPY_Z0 + 0.6, CANOPY_Z1 - 0.6]) if (x !== 0) b.add(boxGeo(V(x - 0.2, 0, z - 0.2), V(x + 0.2, CANOPY_Y, z + 0.2)), post);
-    for (let z = CANOPY_Z0 + 1.5; z < CANOPY_Z1; z += 3) { const l = new THREE.Mesh(new THREE.BoxGeometry(20, 0.04, 0.22), glow("#fff4d8", 1.5)); l.position.set(0, CANOPY_Y - 0.05, z); l.layers.set(NOINK); this.nightGlow.push(l); R.add(l); }
+    for (let z = CANOPY_Z0 + 1.5; z < CANOPY_Z1; z += 3) for (let x = -9; x <= 9; x += 4.5) { const l = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.04, 0.5), glow("#fff4d8", 1.6)); l.position.set(x, CANOPY_Y - 0.03, z); l.layers.set(NOINK); this.nightGlow.push(l); R.add(l); }
     // floodlight masts
     for (const [x, z] of [[-14, 42], [14, 42], [-14, 62], [14, 62]]) {
       b.add(boxGeo(V(x - 0.15, 0, z - 0.15), V(x + 0.15, 12, z + 0.15)), post);
@@ -389,7 +389,7 @@ export class World {
       ib.add(new THREE.SphereGeometry(0.045, 10, 8).translate(mx, 1.07, mz - 0.18), dark);
     }
     // water glasses
-    for (const gx of [px - 1.0, px + 1.1]) ib.add(new THREE.CylinderGeometry(0.04, 0.035, 0.12, 10).translate(gx, 0.84, TABLE_Z + 0.2), lam("glass", () => ({ color: "#cfe3ee" })));
+    for (const gx of [px - 1.0, px - 2.6]) ib.add(new THREE.CylinderGeometry(0.04, 0.035, 0.12, 10).translate(gx, 0.84, TABLE_Z + 0.2), lam("glass", () => ({ color: "#cfe3ee" })));
     // reporters' chairs (rows at z 0.6 .. 5)
     const chairM = lam("prChair", () => ({ color: "#7a4a3a" }));
     for (const z of [0.6, 2.0, 3.4, 4.8]) for (let x = px - 5.2; x <= px + 5.3; x += 1.3) {
