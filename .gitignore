@@ -11,3 +11,4 @@ studio/shorts/*/audio/*.wav
 studio/shorts/*/audio/stems/
 .env
 studio/shorts/molasses/
+__pycache__/
