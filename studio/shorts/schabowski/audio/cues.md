@@ -1,0 +1,75 @@
+# Schabowski short: sound cues
+
+Length 69.400 s (2082 frames). Integrated -16.3 LUFS, true peak -1.3 dBTP.
+
+-   0.00 s  hook: crowd cheering on the bridge (3.6 s)
+-   0.00 s  hook: many footsteps (3.3 s)
+-   3.27 s  memo: room tone (2.3 s)
+-   3.37 s  memo: paper
+-   5.60 s  est: distant city rumble (5.1 s)
+-   5.60 s  est: evening wind over the city (5.1 s)
+-   7.10 s  est: distant S-Bahn
+-  10.67 s  press room murmur + tone (27.4 s)
+-  11.27 s  camera shutter
+-  12.57 s  camera shutter
+-  13.07 s  camera shutter
+-  13.62 s  camera shutter
+-  15.10 s  yawn
+-  16.73 s  corridor tone (5.6 s)
+-  16.93 s  corridor steps
+-  17.38 s  corridor steps
+-  17.83 s  corridor steps
+-  17.96 s  handoff: the paper
+-  23.63 s  reads it out: paper
+-  24.93 s  reporters stir
+-  25.33 s  camera shutter
+-  28.20 s  the question
+-  29.09 s  camera shutter
+-  29.91 s  shuffling papers
+-  30.28 s  shuffling papers
+-  30.65 s  shuffling papers
+-  31.04 s  shuffling papers
+-  31.38 s  shuffling papers
+-  31.74 s  shuffling papers
+-  33.29 s  camera shutter
+-  33.64 s  camera shutter
+-  34.28 s  camera shutter
+-  35.70 s  TV camera hum (2.4 s)
+-  38.10 s  floodlight hum (2.9 s)
+-  38.10 s  night wind at the checkpoint (2.9 s)
+-  41.03 s  TV newsreader (no words) (3.5 s)
+-  43.72 s  family gasps
+-  44.50 s  wind (1.0 s)
+-  45.53 s  people walking to the crossing (1.9 s)
+-  45.53 s  voices (1.9 s)
+-  47.47 s  the crowd at the gate (14.6 s)
+-  47.72 s  chant: Tor auf!
+-  48.63 s  chant: Tor auf!
+-  49.53 s  chant: Tor auf!
+-  50.44 s  chant: Tor auf!
+-  51.35 s  chant: Tor auf!
+-  51.83 s  phone rings
+-  52.26 s  chant: Tor auf!
+-  52.73 s  phone rings
+-  52.77 s  phone rings
+-  53.17 s  chant: Tor auf!
+-  53.67 s  phone rings
+-  54.08 s  chant: Tor auf!
+-  54.12 s  receiver slammed
+-  54.57 s  phone rings
+-  54.99 s  chant: Tor auf!
+-  55.47 s  phone rings
+-  55.50 s  phone rings
+-  55.90 s  chant: Tor auf!
+-  56.81 s  chant: Tor auf!
+-  56.86 s  passport handed over
+-  57.72 s  chant: Tor auf!
+-  58.10 s  STAMP
+-  58.63 s  chant: Tor auf!
+-  59.53 s  chant: Tor auf!
+-  60.44 s  chant: Tor auf!
+-  61.35 s  chant: Tor auf!
+-  62.07 s  barrier swings up
+-  62.22 s  boom whoosh
+-  62.27 s  the crowd bursts through: cheering (7.1 s)
+-  62.77 s  thousands of footsteps (6.6 s)
