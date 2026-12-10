@@ -48,7 +48,7 @@ const carEndTex = () => ctex("carEnd", 256, 208, (g) => {
   g.fillStyle = "#f6e7a0"; g.beginPath(); g.arc(128, 160, 14, 0, 6.3); g.fill();
 });
 const mudTex = () => ctex("mudBar", 512, 512, (g, r) => {
-  g.fillStyle = "#7d5c3e"; g.fillRect(0, 0, 512, 512);
+  g.fillStyle = "#5e4630"; g.fillRect(0, 0, 512, 512);
   for (let i = 0; i < 160; i++) { g.fillStyle = r() > 0.5 ? "rgba(140,104,70,0.35)" : "rgba(60,40,26,0.35)"; g.beginPath(); g.ellipse(r() * 512, r() * 512, 8 + r() * 30, 4 + r() * 12, r() * 3, 0, 6.3); g.fill(); }
 });
 

@@ -108,7 +108,7 @@ const TAU: Partial<Record<Scene, (t: number) => number>> = {
   hook: (t) => TC + 0.42 + 0.22 * t, // flash-forward in slow motion: Tuffi hanging in the air outside the broken car
   away: (t) => TL + 40 + (t - W(14)), // she wades out of the river
   est: (t) => t - 300, // an earlier car on its way through town
-  physics: (t) => (t < W(132) ? TL - 0.55 + 0.25 * (t - W(128)) : t), // the landing again, slowly
+  physics: (t) => (t < W(132) ? TL - 0.17 + 0.1 * (t - W(128)) : t), // the landing again, slowly
   wade: (t) => TL + 30 + (t - W(139)),
   photog: (t) => Math.max(t, TC + 6),
 };
@@ -194,11 +194,11 @@ const C4b = (f: number) => dolly([-47.6, 4.6, 12.0], [-55.4, 6.2, 15.6], pushK(f
 const T5a = (f: number) => dolly([-51.8, 4.9, 12.6], [-55.6, 4.6, 16.2], pushK(f, S0("tuffi"), 0.0026), { fov: 38 });
 const T5b = (f: number) => dolly([DESK[0] + 0.6, D0 + 1.85, DESK[2] - 3.2], [DESK[0] - 0.1, D0 + 1.3, DESK[2] + 0.3], pushK(f, F(54) - 3, 0.0024, 0.006, 26), { fov: 38, roll: -0.03 });
 // 6 board: on the station platform, reporters squeezing in
-const B6a = (f: number) => dolly([-63.2, CAR_Y + 1.75, 5.4], [-69.6, CAR_Y + 1.4, 0.8], pushK(f, S0("board"), 0.0024), { fov: 50 });
+const B6a = (f: number) => dolly([-67.2, CAR_Y + 2.3, 6.6], [-70.4, CAR_Y + 1.3, 1.0], pushK(f, S0("board"), 0.0024), { fov: 52 });
 // 7 sway: beside the track as the car pulls out and starts to rock; then inside, close on Tuffi
 const S7a = (f: number): Shot => {
   const t = T(f), x = carX(t);
-  return { pos: [Math.max(x + 9, -52) + 2, CAR_Y + 2.2, 13.5], look: [x + 1, CAR_Y + 1.0, 0], fov: 46 };
+  return { pos: [Math.max(x + 9, -54) + 2, CAR_Y + 2.4, -13.5], look: [x + 1, CAR_Y + 1.0, 0], fov: 46 };
 };
 const S7b = inCar(SID.sway, [2.2, 1.5, 6.0], [-0.6, 1.25, 0], 1, { fov: 34 });
 const S7bk = (f: number) => inCar(SID.sway, [2.2, 1.5, 6.0], [-0.6, 1.25, 0], pushK(f, F(72) - 3, 0.003), { fov: 34 })(f);
@@ -207,22 +207,22 @@ const P8a = (f: number) => inCar(SID.panic, [0.3, 1.5, 10.5], [-0.4, 1.25, 0], p
 const P8b = (f: number) => inCar(SID.panic, [0.3, 1.5, 10.5], [-0.4, 1.25, 0], pushK(f, F(80) - 3, 0.0025, 0.007, 24), { fov: 48, roll: 0.04 })(f);
 // 9 crash: from the south quay, the side wall bursts, the hang, then down with her into the river
 const K9a = (f: number) => dolly([16, 6.2, -24], [1.5, 9.6, -1], pushK(f, S0("crash"), 0.002), { fov: 46 });
-const K9b = (f: number) => dolly([15, 4.2, -21], [4.5, 2.6, -4.6], pushK(f, F(99) - 3, 0.002), { fov: 48 });
+const K9b = (f: number) => dolly([11.5, 4.0, -10.2], [5.0, 1.3, -4.8], pushK(f, F(99) - 3, 0.002), { fov: 48 });
 // 10 lucky: low at the water, Tuffi sitting in the mud
-const L10a = (f: number) => dolly([9.8, 1.15, -10.2], [MUD[0], 1.0, MUD[2]], pushK(f, S0("lucky"), 0.0028, 0.006, 26), { fov: 38 });
+const L10a = (f: number) => dolly([10.6, 1.3, -11.4], [MUD[0], 1.0, MUD[2]], pushK(f, S0("lucky"), 0.0028, 0.006, 26), { fov: 38 });
 // 11 photog: up at the hole: every photographer still on board
 const G11a = (f: number) => dolly([CAR_STOP_X - 4.5, 6.0, -9.4], [CAR_STOP_X + 0.2, CAR_Y + 1.6, -1.2], pushK(f, S0("photog"), 0.0024, 0.005, 26), { fov: 40, roll: 0.03 });
 // 12 montage: over the table with the print
 const M12a = (f: number) => dolly([PHOTO_T[0] + 0.05, D0 + 3.0, PHOTO_T[2] - 0.5], [PHOTO_T[0], D0 + 0.95, PHOTO_T[2] + 0.02], pushK(f, S0("montage"), 0.0026, 0.006, 26), { fov: 38 });
 // 13 physics: the landing again, slowly; then the mattress beside the hard street
 const Y13a = (f: number) => dolly([10.5, 1.4, -10.8], [MUD[0], 1.2, MUD[2]], pushK(f, S0("physics"), 0.0026), { fov: 40 });
-const Y13b = (f: number) => dolly([MATT[0] + 1.2, D0 + 1.5, MATT[2] - 5.0], [MATT[0] + 0.4, D0 + 0.9, MATT[2]], pushK(f, F(132) - 3, 0.0024), { fov: 42 });
+const Y13b = (f: number) => dolly([MATT[0] + 0.3, D0 + 1.5, MATT[2] - 5.4], [MATT[0] - 0.35, D0 + 0.9, MATT[2]], pushK(f, F(132) - 3, 0.0024), { fov: 42 });
 // 14 wade: out of the river, a plaster on her bottom
 const D14a = (f: number) => dolly([11.5, 1.6, -11.5], [7.5, 1.3, -6.0], pushK(f, S0("wade"), 0.0026), { fov: 40 });
 // 15 hurt: two reporters and a passenger with bruises
-const U15a = (f: number) => dolly([-41.6, D0 + 1.7, 11.6], [-43.4, D0 + 1.5, 16.0], pushK(f, S0("hurt"), 0.0026, 0.005, 26), { fov: 40 });
+const U15a = (f: number) => dolly([-42.8, D0 + 1.9, 8.6], [-43.3, D0 + 1.4, 16.0], pushK(f, S0("hurt"), 0.0026, 0.005, 26), { fov: 46 });
 // 16 fined: the director and the official, each with a fine
-const N16a = (f: number) => dolly([-59.9, D0 + 1.8, 9.4], [-60.7, D0 + 1.45, 15.6], pushK(f, S0("fined"), 0.0025, 0.006, 26), { fov: 40 });
+const N16a = (f: number) => dolly([-52.2, D0 + 1.85, 8.2], [-52.1, D0 + 1.45, 15.6], pushK(f, S0("fined"), 0.0025, 0.006, 26), { fov: 44 });
 // 17 later (golden): Tuffi, grown, in front of the circus tent
 const Q17a = (f: number) => dolly([TENT[0] - 8.5, D0 + 2.2, TENT[2] + 17.0], [TENT[0] - 3.0, D0 + 2.6, TENT[2] + 5.0], pushK(f, S0("later"), 0.0022), { fov: 44 });
 // 18 milk: the crate of bottles on the doorstep
@@ -303,7 +303,7 @@ export const DOF: Dof[] = [
   { f: F(132) - 3, cInf: 10, focus: () => [MATT[0] + 0.4, D0 + 0.8, MATT[2]] },
   { f: S0("wade"), cInf: 11, focus: (f) => tuffiAt(SID.wade)(f) },
   { f: S0("hurt"), cInf: 12, focus: () => [-43.4, D0 + 1.6, 16.0] },
-  { f: S0("fined"), cInf: 12, focus: () => [-60.6, D0 + 1.6, 15.6] },
+  { f: S0("fined"), cInf: 12, focus: () => [-52.1, D0 + 1.6, 15.6] },
   { f: S0("later"), cInf: 6, focus: () => [TENT[0] - 3.5, D0 + 1.6, TENT[2] + 6.5] },
   { f: S0("milk"), cInf: 13, focus: () => [CRATE[0], D0 + 0.5, CRATE[2]] },
   { f: S0("dives"), cInf: 0 },

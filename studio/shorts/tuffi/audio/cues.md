@@ -1,0 +1,130 @@
+# Tuffi short: sound cues
+
+Length 69.633 s (2089 frames). Integrated -16.4 LUFS, true peak -1.2 dBTP.
+
+-   0.00 s  hook: slow-motion whoosh
+-   0.00 s  hook: wind high above the river (4.9 s)
+-   0.30 s  hook: glass shards tinkle
+-   0.76 s  hook: glass shards tinkle
+-   1.29 s  hook: glass shards tinkle
+-   1.83 s  hook: glass shards tinkle
+-   2.20 s  hook: glass shards tinkle
+-   2.81 s  hook: glass shards tinkle
+-   5.08 s  away: wading sloshes
+-   5.30 s  away: pleased little toot
+-   5.58 s  away: wading sloshes
+-   6.08 s  away: wading sloshes
+-   6.53 s  river (6.0 s)
+-   6.53 s  summer birds (6.0 s)
+-   9.45 s  a car passes overhead
+-  12.53 s  quay murmur (10.2 s)
+-  16.98 s  elephant rumble
+-  19.39 s  tiny toot at her name
+-  22.11 s  STAMP: yes
+-  22.77 s  board: press chatter (3.2 s)
+-  22.87 s  board: footsteps
+-  23.17 s  board: footsteps
+-  23.37 s  board: camera flash pops
+-  23.47 s  board: footsteps
+-  23.77 s  board: footsteps
+-  24.07 s  board: footsteps
+-  24.10 s  board: camera flash pops
+-  24.37 s  board: footsteps
+-  24.67 s  board: footsteps
+-  24.83 s  board: camera flash pops
+-  24.97 s  board: footsteps
+-  25.27 s  board: footsteps
+-  25.56 s  board: camera flash pops
+-  25.57 s  board: footsteps
+-  26.00 s  the ride: car hum + rail clack (12.4 s)
+-  26.29 s  board: camera flash pops
+-  26.30 s  sway creak
+-  27.02 s  board: camera flash pops
+-  27.35 s  sway creak
+-  27.88 s  nervous rumble
+-  28.40 s  sway creak
+-  29.45 s  sway creak
+-  30.15 s  TRUMPET
+-  30.43 s  reporters whoa
+-  30.50 s  sway creak
+-  30.65 s  reporters whoa
+-  30.87 s  reporters whoa
+-  31.09 s  reporters whoa
+-  31.43 s  running stomps
+-  31.43 s  squashed reporters
+-  31.55 s  sway creak
+-  31.62 s  running stomps
+-  31.73 s  squashed reporters
+-  31.81 s  running stomps
+-  32.00 s  running stomps
+-  32.03 s  squashed reporters
+-  32.19 s  running stomps
+-  32.38 s  running stomps
+-  32.57 s  running stomps
+-  32.60 s  sway creak
+-  32.76 s  running stomps
+-  32.95 s  running stomps
+-  33.14 s  running stomps
+-  33.33 s  running stomps
+-  33.52 s  running stomps
+-  33.65 s  sway creak
+-  33.71 s  running stomps
+-  33.90 s  running stomps
+-  34.09 s  running stomps
+-  34.28 s  running stomps
+-  34.47 s  running stomps
+-  34.66 s  running stomps
+-  34.85 s  running stomps
+-  35.04 s  running stomps
+-  35.18 s  CRASH: panels tear
+-  35.18 s  CRASH: wall
+-  35.23 s  CRASH: whoosh out
+-  35.24 s  CRASH: glass
+-  35.25 s  CRASH: glass
+-  35.33 s  CRASH: glass
+-  35.37 s  CRASH: glass
+-  35.37 s  CRASH: glass
+-  35.37 s  CRASH: glass
+-  35.38 s  CRASH: glass
+-  35.48 s  CRASH: glass
+-  35.49 s  CRASH: glass
+-  35.53 s  CRASH: glass
+-  36.82 s  the drop: slide whistle
+-  37.78 s  SPLOSH: mud + water
+-  37.78 s  SPLOSH: squelch
+-  38.40 s  lucky: mud bubbles (2.4 s)
+-  39.95 s  lucky: happy toot
+-  41.73 s  photog: shutter clicks, too late
+-  41.98 s  photog: shutter clicks, too late
+-  42.23 s  photog: shutter clicks, too late
+-  42.48 s  photog: shutter clicks, too late
+-  42.73 s  photog: shutter clicks, too late
+-  44.07 s  montage: scissors
+-  44.39 s  montage: scissors
+-  44.71 s  montage: scissors
+-  45.03 s  montage: scissors
+-  45.35 s  montage: scissors
+-  46.08 s  montage: glued in
+-  48.48 s  mattress fwump
+-  48.67 s  physics: slow-motion splosh
+-  49.55 s  egg crack
+-  49.60 s  egg splat
+-  50.37 s  wade: sloshes
+-  50.97 s  wade: sloshes
+-  51.57 s  wade: sloshes
+-  52.17 s  wade: sloshes
+-  53.17 s  hurt: groans
+-  53.77 s  hurt: groans
+-  54.37 s  hurt: groans
+-  58.28 s  paper rustle
+-  58.52 s  fined: ding
+-  59.20 s  later: applause (2.8 s)
+-  59.61 s  later: show trumpet
+-  63.74 s  milk bottles clink
+-  63.86 s  milk bottles clink
+-  63.98 s  milk bottles clink
+-  64.83 s  evening birds (4.8 s)
+-  64.83 s  river (4.8 s)
+-  65.13 s  evening car passing
+-  65.93 s  dives: a little dive whoosh
+-  67.02 s  dives: tiny splash

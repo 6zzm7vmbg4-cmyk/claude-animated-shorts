@@ -326,7 +326,7 @@ const strollers = (cam: CamInfo, t: number, out: Stage, x0: number) => {
 /** circus: the director with Tuffi by the wagon; he points up at the track on "take a baby elephant for a ride" */
 const circus = (cam: CamInfo, t: number, out: Stage) => {
   const pt = q(smooth((t - W(40) + 0.1) / 0.3), 10);
-  stand(cam, out, R(1, DIRECTOR, "dir"), -54.6, D0, 15.4, { expr: t > W(40) ? "grin" : "smile", point: t > W(40) - 0.2 ? pt : undefined, facing: -1 }, [W(40)]);
+  stand(cam, out, R(1, DIRECTOR, "dir"), -53.0, D0, 14.9, { expr: t > W(40) ? "grin" : "smile", point: t > W(40) - 0.2 ? pt : undefined, facing: -1 }, [W(40)]);
   ele(cam, out, -56.8, D0, 16.6, -1, { pose: "stand", expr: t > W(42) ? "happy" : "calm", trunk: 0.15 + 0.1 * Math.sin(t * 2), phase: 0 });
   strollers(cam, t, out, -44 - t * 0.2);
 };
@@ -348,7 +348,7 @@ const board = (cam: CamInfo, t: number, out: Stage) => {
   const y = CAR_Y, t0 = SHOTS[SID.board - 1].a / FPS;
   ele(cam, out, STATION_X - 1.0, y, 0, 1, { pose: "stand", expr: "calm", trunk: 0.2 }, 1, 0, false);
   for (let k = 0; k < 6; k++) {
-    const x = -67.6 + 0.9 * k - (k % 2) * 0.3, z0 = 3.6 + 0.8 * (k % 3), v = 0.75;
+    const x = -71.8 + 0.85 * k - (k % 2) * 0.3, z0 = 2.7 + 0.55 * (k % 3), v = 0.75;
     const z = Math.max(1.6 + 0.25 * k, z0 - v * (t - t0 - 0.25 * k));
     if (z > 1.65 + 0.25 * k) walker(cam, out, R(10 + k, PRESS[k % 4], `p${k % 4}`), x, z, 0, -1, v, k % 2 ? "grin" : "smile", { prop: ["camera", 0.5] }, y);
     else reporter(cam, out, 10 + k, [x, y, z], k % 2 ? "grin" : "smile");
@@ -431,29 +431,29 @@ const physics = (cam: CamInfo, t: number, out: Stage) => {
   stand(cam, out, R(70, KID, "kid"), MATT[0], y, MATT[2], { expr: u < 0 ? "shock" : "relief", up: 0.9 }, [tl], 0.72, false);
   const te = W(138) - LEAD, ue = t - te;
   const ey = ue < 0 ? D0 + 0.12 + Math.min(1.6, -ue * 2.2) : D0 + 0.06;
-  if (t > W(135) - 0.4) out.fx.push({ key: `egg${ue >= 0 ? 1 : 0}`, cw: 300, ch: 300, draw: (p) => fxEgg(p, ue >= 0 ? 1 : 0), x: MATT[0] + 1.9, y: ey, z: MATT[2] - 0.3, w: 0.32, h: 0.32 });
-  burst(out, t, te, MATT[0] + 1.9, D0 + 0.15, MATT[2] - 0.3, 0.6, 4 / FPS);
+  if (t > W(135) - 0.4) out.fx.push({ key: `egg${ue >= 0 ? 1 : 0}`, cw: 300, ch: 300, draw: (p) => fxEgg(p, ue >= 0 ? 1 : 0), x: MATT[0] + 0.05, y: ey, z: MATT[2] - 1.05, w: 0.32, h: 0.32 });
+  burst(out, t, te, MATT[0] + 0.05, D0 + 0.15, MATT[2] - 1.05, 0.6, 4 / FPS);
 };
 /** hurt: two reporters and a passenger with plasters */
 const hurt = (cam: CamInfo, t: number, out: Stage) => {
-  const sp: [number, Outfit, string, Expr][] = [[-44.6, PRESS[0], "p0", "pained"], [-43.3, PRESS[1], "p1", "dazed"], [-42.0, FOLK[3], "f3", "pained"]];
+  const sp: [number, Outfit, string, Expr][] = [[-44.3, PRESS[0], "p0", "pained"], [-43.3, PRESS[1], "p1", "dazed"], [-42.3, FOLK[3], "f3", "pained"]];
   sp.forEach(([x, o, k2, e], k) => {
     stand(cam, out, R(80 + k, o, k2), x, D0, 16.0 + 0.3 * (k % 2), { expr: e, prop: k < 2 ? ["camera", 0.0] : null });
-    out.fx.push({ key: "plaster", cw: 160, ch: 160, draw: fxPlaster, x: x + 0.12 * (k % 2 ? -1 : 1), y: D0 + 1.82 - (k === 2 ? 0.1 : 0), z: 16.0 + 0.3 * (k % 2) - 0.25, w: 0.2, h: 0.2 });
+    out.fx.push({ key: "plaster", cw: 160, ch: 160, draw: fxPlaster, x: x + 0.12 * (k % 2 ? -1 : 1), y: D0 + 1.66 - (k === 2 ? 0.08 : 0), z: 16.0 + 0.3 * (k % 2) - 0.25, w: 0.2, h: 0.2 });
   });
 };
 /** fined: the director and the official with their fines */
 const fined = (cam: CamInfo, t: number, out: Stage) => {
-  stand(cam, out, R(1, DIRECTOR, "dir"), -61.5, D0, 15.7, { expr: t > W(166) - LEAD ? "nervous" : "neutral", prop: ["slip", 0.4], facing: 1 }, [W(166)]);
-  stand(cam, out, R(2, OFFICIAL, "off"), -59.8, D0, 15.5, { expr: t > W(166) - LEAD ? "pained" : "stern", prop: ["slip", 0.4], facing: -1 }, [W(166)]);
+  stand(cam, out, R(1, DIRECTOR, "dir"), -52.8, D0, 15.7, { expr: t > W(166) - LEAD ? "nervous" : "neutral", prop: ["slip", 0.4], facing: 1 }, [W(166)]);
+  stand(cam, out, R(2, OFFICIAL, "off"), -51.4, D0, 15.5, { expr: t > W(166) - LEAD ? "pained" : "stern", prop: ["slip", 0.4], facing: -1 }, [W(166)]);
 };
 /** later (golden): Tuffi grown up, in a circus blanket, on a drum by the tent; the director waves */
 const later = (cam: CamInfo, t: number, out: Stage) => {
   const x = TENT[0] - 3.5, z = TENT[2] + 6.5;
   out.fx.push({ key: "drum", cw: 260, ch: 240, draw: fxDrum, x, y: D0 + 0.5, z, w: 1.4, h: 1.3 });
   ele(cam, out, x, D0 + 0.95, z - 0.05, 1, { pose: "stand", expr: "happy", blanket: true, trunk: 0.7 + 0.2 * Math.sin(t * 2), ear: 0.2 }, 1.35, 0, false);
-  stand(cam, out, R(1, { ...DIRECTOR, moustache: "#d9d6d0" }, "dirOld"), x + 1.8, D0, z + 1.0, { expr: "smile_closed", wave: q(Math.sin(t * 5), 10), facing: -1 });
-  [[x - 2.0, z + 3.0], [x - 1.1, z + 3.5], [x + 0.9, z + 3.3]].forEach(([kx, kz], k) => stand(cam, out, R(90 + k, k === 1 ? KID : FOLK[k], k === 1 ? "kid" : `f${k}`), kx, D0, kz, { expr: "smile_closed", up: k === 1 ? 0.8 : undefined }, [], k === 1 ? 0.72 : 1));
+  stand(cam, out, R(1, { ...DIRECTOR, moustache: "#d9d6d0" }, "dirOld"), x - 1.9, D0, z + 1.6, { expr: "smile_closed", wave: q(Math.sin(t * 5), 10), facing: 1 });
+  [[x + 1.6, z + 3.0], [x + 0.9, z + 3.6], [x + 2.4, z + 3.2]].forEach(([kx, kz], k) => stand(cam, out, R(90 + k, k === 1 ? KID : FOLK[k], k === 1 ? "kid" : `f${k}`), kx, D0, kz, { expr: "smile_closed", up: k === 1 ? 0.8 : undefined }, [], k === 1 ? 0.72 : 1));
 };
 const milk = (cam: CamInfo, t: number, out: Stage) => {
   out.fx.push({ key: "crate", cw: 700, ch: 600, draw: fxCrate, x: CRATE[0], y: D0 + 0.43, z: CRATE[2], w: 1.0, h: 0.86 });
