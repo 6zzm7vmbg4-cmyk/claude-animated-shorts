@@ -201,7 +201,7 @@ const S7a = (f: number): Shot => {
   return { pos: [Math.max(x + 9, -54) + 2, CAR_Y + 2.4, -13.5], look: [x + 1, CAR_Y + 1.0, 0], fov: 46 };
 };
 const S7b = inCar(SID.sway, [2.2, 1.5, 6.0], [-0.6, 1.25, 0], 1, { fov: 34 });
-const S7bk = (f: number) => inCar(SID.sway, [2.2, 1.5, 6.0], [-0.6, 1.25, 0], pushK(f, F(72) - 3, 0.003), { fov: 34 })(f);
+const S7bk = (f: number) => inCar(SID.sway, [1.8, 1.5, 4.5], [-0.6, 1.25, 0], pushK(f, F(72) - 3, 0.003), { fov: 42 })(f);
 // 8 panic: the cutaway car (near wall left out), Tuffi trumpeting, then running
 const P8a = (f: number) => inCar(SID.panic, [-0.6, 1.5, 11.0], [-0.75, 1.25, 0], pushK(f, S0("panic"), 0.0022, 0.006, 26), { fov: 48 })(f);
 const P8b = (f: number) => inCar(SID.panic, [-0.6, 1.5, 11.0], [-0.75, 1.25, 0], pushK(f, F(80) - 3, 0.0025, 0.007, 24), { fov: 48, roll: 0.04 })(f);
