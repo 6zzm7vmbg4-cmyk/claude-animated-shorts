@@ -10,6 +10,6 @@ for ((a=0; a<TOTAL; a+=200)); do
   [ -s "$out" ] && continue
   echo "chunk $a-$b $(date +%T)"
   npx remotion render src/index.ts SchabowskiShort "$out.tmp.mp4" --codec h264 --crf 16 --scale 1.3333333333333333 \
-    --concurrency 4 --gl angle --browser-executable "$CH" --frames=$a-$b --log=error && mv "$out.tmp.mp4" "$out"
+    --concurrency 4 --gl angle --browser-executable "$CH" --frames=$a-$b --timeout 300000 --log=error && mv "$out.tmp.mp4" "$out"
 done
 echo "all chunks done $(date +%T)"
