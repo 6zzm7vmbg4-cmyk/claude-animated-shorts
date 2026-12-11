@@ -17,13 +17,13 @@ import instruments as I
 WD = json.load(open(os.path.join(STUDIO, "src", "videos", "archive", "words.json")))
 W = lambda i: WD[max(0, min(i, len(WD) - 1))]["s"]
 FPS = 30
-TOTAL = round((WD[-1]["e"] + 2.2) * FPS)
+TOTAL = round((WD[-1]["e"] + 1.8) * FPS)
 DUR = TOTAL / FPS
 N = ns(DUR)
-CT = W(86) - 0.1
+CT = W(92) - 0.1
 cut = lambda i: (round(W(i) * FPS) - 3) / FPS
-CUTS = [("hook", 0), ("est", 15), ("pit", 27), ("section", 37), ("warn", 68), ("fall", 79), ("mourn", 96), ("sand", 110), ("ww2", 127),
-        ("site", 136), ("dig", 142), ("freeze", 150), ("restore", 160), ("court", 165), ("pay", 172), ("end", 181), ("finale", 186)]
+CUTS = [("hook", 0), ("est", 13), ("pit", 22), ("section", 35), ("warn", 77), ("fall", 85), ("mourn", 101), ("sand", 108), ("ww2", 127),
+        ("site", 136), ("dig", 142), ("freeze", 150), ("restore", 157), ("court", 164), ("pay", 175), ("end", 182), ("finale", 187)]
 SHOT = {}
 for k, (n, i) in enumerate(CUTS):
     a = 0 if k == 0 else cut(i)
@@ -67,10 +67,10 @@ bed(t0, b, rumble(b - t0 + 1, R, 1.0), -2, 0.05, 0.1, "hook: collapse rumble (sl
 ev(t0 + 0.3, lp(boom(R, 34, 3.0), 400), -2, 0, "hook: low boom")
 a, b = SHOT["est"]
 bed(a, SHOT["pit"][1], G.breeze(SHOT["pit"][1] - a, R, 0.6), -14, 0.2, 0.4, "town air")
-bed(a, cut(23), st(sum(G.babble(cut(23) - a, R, 120 + 40 * k, 1.0) for k in range(2))), -30, 0.3, 0.3, "distant street murmur")
-bed(cut(23), b, st(hum(b - cut(23), 100) * 0.05), -24, 0.2, 0.2, "stacks: light hum")
-ev(W(24), G.stroll_step(R, 0.2), -18, 0, "archivist steps")
-for k in range(4): ev(W(24) + 0.55 * (k + 1), G.stroll_step(R, 0.2), -18 - k, 0, "steps")
+bed(a, cut(18), st(sum(G.babble(cut(18) - a, R, 120 + 40 * k, 1.0) for k in range(2))), -30, 0.3, 0.3, "distant street murmur")
+bed(cut(18), b, st(hum(b - cut(18), 100) * 0.05), -24, 0.2, 0.2, "stacks: light hum")
+ev(W(19), G.stroll_step(R, 0.2), -18, 0, "archivist steps")
+for k in range(4): ev(W(19) + 0.55 * (k + 1), G.stroll_step(R, 0.2), -18 - k, 0, "steps")
 a, b = SHOT["pit"]
 for k in range(int((b - a) * 2.2)): ev(a + 0.2 + k / 2.2 + R.uniform(0, 0.05), G.hammer_hit(R, 0.5), -22, 0.2, "pit: hammer far below")
 bed(a, b, st(hum(b - a, 48) * 0.3), -20, 0.2, 0.3, "pit: pumps")
@@ -81,13 +81,13 @@ bed(ta, b, st(lp(G.water_bed(b - ta, R, 1.0, 1.6), 3000)), -10, 0.6, 0.4, "water
 bed(ta, b, st(G.bubbles(b - ta, R, 6, 400, 1600)), -20, 0.4, 0.4, "gurgles")
 ts = W(55)
 bed(ts, b, st(hiss(b - ts, R, 1500, 5000)), -20, 0.8, 0.4, "sand hiss")
-ev(W(63) + 0.3, G.creak(1.5, R, 20, 32, G.TIMBER, None, 0.15, 0.02, 0.4), -14, 0.3, "archive settling")
+ev(W(60) + 0.3, G.creak(1.5, R, 20, 32, G.TIMBER, None, 0.15, 0.02, 0.4), -14, 0.3, "archive settling")
 a, b = SHOT["warn"]
 bed(a, b, G.breeze(b - a, R, 0.6), -16, 0.2, 0.2, "street air")
-ev(W(69) - 0.05, G.creak(1.1, R, 26, 40, G.TIMBER, None, 0.2, 0.03, 0.5), -6, -0.2, "CRACKING")
-ev(W(70) + 0.05, G.wood_crack(R), -8, 0.3, "crack")
-ev(W(72) - 0.05, G.whoa(R), -6, -0.2, "worker shouts")
-for k in range(16): ev(W(73) + 0.15 * k + R.uniform(0, 0.05), G.stroll_step(R, 0.5), -12, R.uniform(-0.4, 0.4), "hurried steps")
+ev(W(79) - 0.05, G.creak(1.1, R, 26, 40, G.TIMBER, None, 0.2, 0.03, 0.5), -6, -0.2, "CRACKING")
+ev(W(80) + 0.05, G.wood_crack(R), -8, 0.3, "crack")
+ev(W(81) - 0.05, G.whoa(R), -6, -0.2, "worker shouts")
+for k in range(16): ev(W(82) + 0.15 * k + R.uniform(0, 0.05), G.stroll_step(R, 0.5), -12, R.uniform(-0.4, 0.4), "hurried steps")
 a, b = SHOT["fall"]
 bed(a, CT, st(hum(CT - a, 1) * 0) , -40, 0.1, 0.1, "")
 ev(a + 0.05, G.clink(R, 1800, 0.08, 0.5), -18, 0, "clock tick")
@@ -104,9 +104,9 @@ bed(a, b, st(lp(G.rattle(b - a, R, 2, None, False), 3000)), -30, 0.5, 0.5, "sett
 a, b = SHOT["sand"]
 bed(a, b, st(lp(G.water_bed(b - a, R, 0.8, 0.4), 4000)), -10, 0.5, 0.4, "beach: surf")
 ev(W(115) - 0.2, G.whoosh(1.2, R, 0.4, 300, 2500, 0.9, 0.4, 0.4), -10, 0, "wave rushes in")
-ev(W(119), lp(G.whoosh(1.2, R, 0.5, 200, 1800, 0.8, 0.4, 0.5), 2500), -12, 0, "wave drains back")
-ev(W(125) + 0.05, lp(G.push_thump(R), 800), -4, 0, "castle drops")
-ev(W(125) + 0.08, hp(st(hiss(0.5, R, 2000, 6000))[0] * np.exp(-np.arange(ns(0.5)) / SR / 0.15), 1500), -14, 0, "sand pours")
+ev(W(117), lp(G.whoosh(1.2, R, 0.5, 200, 1800, 0.8, 0.4, 0.5), 2500), -12, 0, "wave drains back")
+ev(W(124) + 0.05, lp(G.push_thump(R), 800), -4, 0, "castle drops")
+ev(W(124) + 0.08, hp(st(hiss(0.5, R, 2000, 6000))[0] * np.exp(-np.arange(ns(0.5)) / SR / 0.15), 1500), -14, 0, "sand pours")
 a, b = SHOT["ww2"]
 bed(a, b, G.breeze(b - a, R, 0.4), -18, 0.4, 0.2, "wind over rubble")
 a, b = SHOT["site"]
@@ -122,15 +122,15 @@ a, b = SHOT["restore"]
 for k in range(int((b - a) * 2)): ev(a + 0.2 + k * 0.5, I.brush(0.4, R, 0.3, True), -14, 0.1, "brush on paper")
 a, b = SHOT["court"]
 bed(a, b, st(sum(G.babble(b - a, R, 110 + 30 * k, 1.0) for k in range(3))), -26, 0.3, 0.3, "murmur")
-ev(W(167) + 0.1, G.hammer_hit(R, 1.2), -6, 0, "gavel")
-ev(W(167) + 0.4, G.hammer_hit(R, 1.0), -9, 0, "gavel")
+ev(W(169) + 0.1, G.hammer_hit(R, 1.2), -6, 0, "gavel")
+ev(W(169) + 0.4, G.hammer_hit(R, 1.0), -9, 0, "gavel")
 a, b = SHOT["pay"]
 bed(a, b, G.breeze(b - a, R, 0.5), -18, 0.2, 0.2, "site air")
-ev(W(174) + 0.1, G.oof(R, "oh"), -18, 0.2, "manager sighs")
+ev(W(177) + 0.1, G.oof(R, "oh"), -18, 0.2, "manager sighs")
 a, b = SHOT["end"]
 bed(a, SHOT["finale"][1], G.breeze(DUR - a, R, 0.4), -18, 0.6, 1.2, "evening air")
 a, b = SHOT["finale"]
-for k in range(4): ev(W(188) + 0.9 * k, hp(G.whoosh(0.4, R, 0.15, 2500, 6000, 0.5, 0.15, 0.6), 1800), -18, 0, "paper pieces slide")
+for k in range(4): ev(W(189) + 0.9 * k, hp(G.whoosh(0.4, R, 0.15, 2500, 6000, 0.5, 0.15, 0.6), 1800), -18, 0, "paper pieces slide")
 
 # ---------------- music ----------------
 m = I.m2f
@@ -169,7 +169,7 @@ for k, nt in enumerate([76, 72, 69, 64]): note(I.vibes(m(nt), 0.4, R, 2.2), ma +
 ba, bb = SHOT["sand"]
 for k, nt in enumerate([81, 76, 79, 76, 81, 84, 83, 79, 76, None, None, 74]):
     if nt: note(I.musicbox(m(nt), 0.45, R, 1.2), ba + 0.3 + k * 0.42, 0.35, 0.2)
-note(I.pluck(m(57), 0.6, R, 0.5), W(125) + 0.05, 0.6)  # the drop: one low note, then nothing
+note(I.pluck(m(57), 0.6, R, 0.5), W(124) + 0.05, 0.6)  # the drop: one low note, then nothing
 # 6) ww2 .. site: low pad
 wa, wb = SHOT["ww2"][0], SHOT["dig"][0]
 note(I.pad([m(40), m(47), m(52)], wb - wa, 0.4, R, 0.8, 0.5, 600), wa, 0.55)
@@ -185,16 +185,36 @@ while t0 + k * beat < t1:
     if t >= SHOT["freeze"][0] and k % 2 == 0: note(I.glock(m(ch[3] + 12), 0.35, R, 1.2), t, 0.3, 0.1)
     k += 1
 # 8) court / pay: two low horn answers
-for k, nt in enumerate([45, 52, 57]): note(I.brass(m(nt), 0.4, 0.55, R, "horn"), W(167) + k * 0.3, 0.35, 0.2)
+for k, nt in enumerate([45, 52, 57]): note(I.brass(m(nt), 0.4, 0.55, R, "horn"), W(169) + k * 0.3, 0.35, 0.2)
 note(I.pad([m(41), m(48), m(57)], SHOT["pay"][1] - SHOT["court"][0], 0.35, R, 0.5, 0.5, 600), SHOT["court"][0], 0.45)
 # 9) end + finale: warm C major, slow vibes tune, final chord on the last word
 ea = SHOT["end"][0]
-note(I.pad([m(48), m(55), m(60), m(64)], W(186) - ea + 0.5, 0.4, R, 0.8, 0.6, 800), ea, 0.55)
-note(I.pad([m(41), m(53), m(57), m(64)], W(195) - W(186) + 0.3, 0.4, R, 0.6, 0.6, 800), W(186) - 0.2, 0.55)
+note(I.pad([m(48), m(55), m(60), m(64)], W(187) - ea + 0.5, 0.4, R, 0.8, 0.6, 800), ea, 0.55)
+note(I.pad([m(41), m(53), m(57), m(64)], W(195) - W(187) + 0.3, 0.4, R, 0.6, 0.6, 800), W(187) - 0.2, 0.55)
 for k, nt in enumerate([72, 76, 79, 77, 76, 72, 74, None, 72]):
     if nt: note(I.vibes(m(nt), 0.45, R, 1.6), ea + 0.4 + k * 0.6, 0.35, 0.1)
 note(I.pad([m(48), m(55), m(60), m(64), m(67)], DUR - W(195), 0.5, R, 0.1, 1.5, 900), W(195), 0.7)
 note(I.vibes(m(72), 0.5, R, 3.0), W(195) + 0.1, 0.5)
+
+# 10) suspense: a riser (swelling noise sweep + rising pad) into each reveal, and the music drops out in the beat
+def riser(dur, r, f0=300, f1=3000):
+    n = ns(dur); t = np.arange(n) / SR; u = t / dur
+    nz = colored(n, r, 0.6)
+    y = np.zeros(n)
+    for k in range(8):  # stepped band sweep
+        a, b = k * n // 8, (k + 1) * n // 8
+        fc = f0 * (f1 / f0) ** ((k + 0.5) / 8)
+        y[a:b] = bp(nz, fc * 0.7, fc * 1.4, 2)[a:b]
+    tone = np.sin(2 * np.pi * (110 * t + 110 * t * u)) * 0.3
+    return st((y + tone) * u ** 2.2)
+REVEALS = [(W(65), W(76), "Nothing"), (W(85), CT + 0.3, "the drop"), (W(157), W(161), "ninety-five percent"), (W(41), W(44), "not quite")]
+for a, b, nm in REVEALS:
+    note(riser(b - a - 0.05, R), a, 0.55)
+    CUES.append((a, f"riser into '{nm}'"))
+DROPS = []  # beats before the reveals: music falls away, then comes back with the answer
+for i in [75, 43, 160, 100, 107]:
+    e = WD[i]["e"]; nxt = WD[i + 1]["s"]
+    if nxt - e > 0.45: DROPS.append((e + 0.05, nxt - 0.02))
 
 # ---------------- mix ----------------
 v, vsr = read_wav(os.path.join(STUDIO, "shorts", "archive", "voice", "voice.wav"))
@@ -209,6 +229,12 @@ key = np.zeros(N)
 for w in WD: key[ns(w["s"] - 0.08): ns(w["e"] + 0.3)] = 1
 key = np.convolve(key, np.ones(ns(0.08)) / ns(0.08), "same")
 mus *= dbg(-3.0 * key)[None, :]
+for a, b in DROPS:  # drop-outs: -24 dB over the beat, 60 ms ramps
+    g = np.ones(N); i0, i1, rmp = ns(a), ns(b), ns(0.06)
+    g[i0:i1] = dbg(-24)
+    g[i0:i0 + rmp] = np.linspace(1, dbg(-24), rmp)[: len(g[i0:i0 + rmp])]
+    g[max(0, i1 - rmp):i1] = np.linspace(dbg(-24), 1, rmp)[: len(g[max(0, i1 - rmp):i1])]
+    mus *= g[None, :]; CUES.append((a, f"music drop-out ({b - a:.2f} s)"))
 mus *= dbg((LV - 13 + 3) - integrated(mus))       # bed -13 LU, +3 dB standard
 sfx *= dbg((LV - 6 - 4) - integrated(sfx))        # effects stem, -6 dB standard
 mix = voice + mus + sfx

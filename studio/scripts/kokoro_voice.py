@@ -1,16 +1,25 @@
 # Usage: python kokoro_voice.py <dir with kokoro-v1.0.onnx + voices-v1.0.bin> <SCRIPT.md with a "## Script" section> <out dir>
 # Needs: pip install kokoro-onnx soundfile numpy. Model files: github.com/thewh1teagle/kokoro-onnx/releases (model-files-v1.0).
-# GAP below adds extra pauses after specific sentence-final words; edit it per script.
+# GAP below adds extra pauses after specific sentence-final words; edit it per script. Lines may start with
+# "{speed, pause}" (e.g. "{1.0, 0.8} Nothing.") for per-line pacing; the voice gets a gentle 2:1 compression.
 # Full narration with Kokoro (bm_fable), one sentence at a time, plus word timings for words.json.
 # Within a sentence, commas are matched to the longest internal silences; words share each stretch by phoneme count.
 import sys, re, json, numpy as np, soundfile as sf
 from kokoro_onnx import Kokoro
 MD, SCRIPT, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
 k = Kokoro(f"{MD}/kokoro-v1.0.onnx", f"{MD}/voices-v1.0.bin")
-src = open(SCRIPT, encoding="utf-8").read().split("## Script", 1)[1].split("\n", 1)[1]
-text = " ".join(l.strip() for l in src.splitlines() if l.strip())
-sents = re.findall(r"[^.?!]+[.?!]", text)
+src = open(SCRIPT, encoding="utf-8").read().split("## Script", 1)[1].split("\n", 1)[1].split("\n## ", 1)[0]
 VOICE, SPEED = "bm_fable", 1.3
+# optional per-line markup for pacing: "{1.2, 0.8} Sentence. Sentence." = speed 1.2, 0.8 s pause after the line
+sents, SPD, LGAP = [], [], []
+for line in src.splitlines():
+    line = line.strip()
+    if not line: continue
+    mk = re.match(r"\{\s*([0-9.]+)\s*(?:,\s*([0-9.]+))?\s*\}\s*(.*)", line)
+    sp, lg, body = (float(mk.group(1)), float(mk.group(2)) if mk.group(2) else None, mk.group(3)) if mk else (SPEED, None, line)
+    ss = re.findall(r"[^.?!]+[.?!]", body)
+    for j, x in enumerate(ss):
+        sents.append(x); SPD.append(sp); LGAP.append(lg if j == len(ss) - 1 else None)
 GAP = {"died.": 0.8, "could.": 0.35, "hour.": 0.45}
 SR = 24000
 def phon_len(w):
@@ -20,9 +29,9 @@ def rms_frames(a, hop=240):
     n = len(a) // hop
     return np.sqrt(np.mean(a[: n * hop].reshape(n, hop) ** 2, axis=1)), hop
 out, words, t = [np.zeros(int(0.3 * SR))], [], 0.3
-for s in sents:
+for si, s in enumerate(sents):
     s = s.strip()
-    a, sr = k.create(s, voice=VOICE, speed=SPEED, lang="en-gb")
+    a, sr = k.create(s, voice=VOICE, speed=SPD[si], lang="en-gb")
     assert sr == SR
     r, hop = rms_frames(a)
     thr = max(1e-4, 0.06 * np.percentile(r, 95))
@@ -68,9 +77,18 @@ for s in sents:
             words.append({"w": w, "s": round(t + acc, 3), "e": round(t + acc + d * 0.92, 3)})
             acc += d
     out.append(a); t += dur
-    g = GAP.get(toks[-1], 0.27)
+    g = LGAP[si] if LGAP[si] is not None else GAP.get(toks[-1], 0.27)
     out.append(np.zeros(int(g * SR))); t += g
 audio = np.concatenate(out)
+# gentle compression (2:1 above -20 dBFS RMS, 10 ms attack / 120 ms release), then back to the old peak
+env, att, rel, e = np.zeros(len(audio)), np.exp(-1 / (0.01 * SR)), np.exp(-1 / (0.12 * SR)), 0.0
+sq = audio ** 2
+for i in range(len(audio)):
+    c = att if sq[i] > e else rel
+    e = c * e + (1 - c) * sq[i]; env[i] = e
+lev = 10 * np.log10(env + 1e-12)
+gain = 10 ** (np.minimum(0, -(lev + 20) * 0.5) / 20)
+pk = np.abs(audio).max(); audio = audio * gain; audio *= pk / max(1e-9, np.abs(audio).max()) * 0.9
 sf.write(f"{OUT}/voice.wav", audio, SR)
 json.dump(words, open(f"{OUT}/words.json", "w"), indent=0)
 print(len(sents), "sentences", len(words), "words, length", round(len(audio) / SR, 2), "s")

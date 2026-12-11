@@ -1,0 +1,101 @@
+# Archive short: sound cues
+
+Length 70.400 s (2112 frames). Integrated -16.1 LUFS, true peak -1.2 dBTP.
+
+-   0.81 s  hook: collapse rumble (slowed) (3.5 s)
+-   0.81 s  hook: crack
+-   1.11 s  hook: low boom
+-   4.30 s  distant street murmur (1.6 s)
+-   4.30 s  town air (7.1 s)
+-   5.90 s  stacks: light hum (1.8 s)
+-   6.35 s  archivist steps
+-   6.90 s  steps
+-   7.45 s  steps
+-   7.73 s  pit: pumps (3.6 s)
+-   7.97 s  pit: hammer far below
+-   8.00 s  steps
+-   8.39 s  pit: hammer far below
+-   8.55 s  steps
+-   8.87 s  pit: hammer far below
+-   9.32 s  pit: hammer far below
+-   9.79 s  pit: hammer far below
+-  10.24 s  pit: hammer far below
+-  10.67 s  pit: hammer far below
+-  11.37 s  underground: deep rumble (15.4 s)
+-  13.31 s  riser into 'not quite'
+-  13.97 s  music drop-out (0.56 s)
+-  17.47 s  gurgles (9.3 s)
+-  17.47 s  water pushing through (9.3 s)
+-  19.09 s  sand hiss (7.7 s)
+-  21.33 s  archive settling
+-  22.61 s  riser into 'Nothing'
+-  25.04 s  music drop-out (0.69 s)
+-  26.80 s  street air (3.0 s)
+-  27.47 s  CRACKING
+-  27.95 s  crack
+-  28.04 s  worker shouts
+-  28.71 s  hurried steps
+-  28.82 s  hurried steps
+-  29.00 s  hurried steps
+-  29.17 s  hurried steps
+-  29.27 s  hurried steps
+-  29.43 s  hurried steps
+-  29.62 s  hurried steps
+-  29.75 s  hurried steps
+-  29.77 s   (1.5 s)
+-  29.82 s  clock tick
+-  29.86 s  riser into 'the drop'
+-  29.88 s  hurried steps
+-  30.04 s  hurried steps
+-  30.17 s  hurried steps
+-  30.34 s  hurried steps
+-  30.47 s  hurried steps
+-  30.63 s  hurried steps
+-  30.78 s  hurried steps
+-  30.82 s  clock tick
+-  30.97 s  hurried steps
+-  31.25 s  FALL: crack
+-  31.45 s  FALL: rumble (3.7 s)
+-  31.45 s  FALL: tear
+-  31.55 s  FALL: boom
+-  32.45 s  houses go
+-  32.50 s  houses tear
+-  33.80 s  music drop-out (0.43 s)
+-  34.17 s  quiet wind (3.3 s)
+-  34.17 s  settling debris (3.3 s)
+-  36.83 s  music drop-out (0.74 s)
+-  37.50 s  beach: surf (7.0 s)
+-  39.73 s  wave rushes in
+-  40.33 s  wave drains back
+-  43.33 s  castle drops
+-  43.36 s  sand pours
+-  44.53 s  wind over rubble (2.9 s)
+-  47.40 s  site wind (1.9 s)
+-  47.70 s  crane cable
+-  49.57 s  boxes passed along
+-  50.07 s  pit water sloshing (1.0 s)
+-  50.28 s  boxes passed along
+-  51.07 s  freezer compressor (2.0 s)
+-  51.57 s  steps
+-  52.67 s  steps
+-  53.21 s  riser into 'ninety-five percent'
+-  53.30 s  brush on paper
+-  53.77 s  steps
+-  53.80 s  brush on paper
+-  54.30 s  brush on paper
+-  54.33 s  music drop-out (0.65 s)
+-  54.80 s  brush on paper
+-  55.30 s  brush on paper
+-  55.80 s  brush on paper
+-  56.30 s  brush on paper
+-  56.80 s  brush on paper
+-  57.30 s  murmur (3.1 s)
+-  58.84 s  gavel
+-  59.14 s  gavel
+-  60.43 s  site air (2.5 s)
+-  61.09 s  manager sighs
+-  62.93 s  evening air (7.5 s)
+-  66.00 s  paper pieces slide
+-  66.90 s  paper pieces slide
+-  67.80 s  paper pieces slide
+-  68.70 s  paper pieces slide

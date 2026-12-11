@@ -74,8 +74,8 @@ const sandTex = () => ctex("beachSand", 512, 512, (g, r) => {
 });
 const foamTex = () => ctex("waveFoam", 64, 256, (g) => {
   const gr = g.createLinearGradient(0, 0, 0, 256);
-  gr.addColorStop(0, "rgba(255,255,255,0.95)"); gr.addColorStop(0.08, "rgba(255,255,255,0.95)"); gr.addColorStop(0.14, "rgba(120,200,215,0.75)");
-  gr.addColorStop(1, "rgba(60,140,175,0.85)");
+  gr.addColorStop(0, "#ffffff"); gr.addColorStop(0.08, "#f4fbff"); gr.addColorStop(0.16, "#8fd0dc");
+  gr.addColorStop(1, "#3f8fb0");
   g.fillStyle = gr; g.fillRect(0, 0, 64, 256);
 });
 const containerTex = (col: string) => ctex("container" + col, 256, 128, (g) => {
@@ -139,9 +139,9 @@ const drawSection = (g: CanvasRenderingContext2D, st: SecState) => {
   if (st.va > 0) hollows.push([9 + 5 * st.va, -16 + 3 * st.va, 3 + 6.5 * st.va, 4 + 6.5 * st.va], [gz + 3 + 3 * st.va, -20, 2 + 3 * st.va, 7]);
   if (hollows.length) {
     g.save();
-    g.fillStyle = "#2e2220"; for (const h of hollows) { blob(...h); g.fill(); }
+    g.fillStyle = "#5a4232"; for (const h of hollows) { blob(...h); g.fill(); }
     g.lineWidth = 9; g.strokeStyle = INKC; for (const h of hollows) { blob(...h); g.stroke(); }
-    g.fillStyle = "#2e2220"; for (const h of hollows) { blob(h[0], h[1], h[2] - 0.15, h[3] - 0.15); g.fill(); }
+    g.fillStyle = "#4a3428"; for (const h of hollows) { blob(h[0], h[1], h[2] - 0.15, h[3] - 0.15); g.fill(); }
     g.fillStyle = "rgba(216,176,112,0.85)"; // grains trickling down inside
     for (let i = 0; i < 30 * hollows.length; i++) { const h = hollows[i % hollows.length], a = (i * 2.399) % 6.28, k = ((i * 0.37 + st.ph) % 1); g.fillRect(sx(h[0] + h[2] * 0.6 * Math.cos(a)) , sy(h[1] + h[3] * (0.7 - 1.4 * k)), 8, 8); }
     g.restore();
@@ -347,8 +347,8 @@ export class World {
     b.add(new THREE.CylinderGeometry(0.04, 0.04, 30, 4).translate(cx - 22, MH - 15, cz), lam("cable", () => ({ color: "#2a2a2a" })));
     b.add(boxGeo(V(cx - 22.4, MH - 31, cz - 0.3), V(cx - 21.6, MH - 30, cz + 0.3)), lam("hookBlock", () => ({ color: "#e0952a" })));
     const ofc = lam("office", () => ({ map: containerTex("#3f6fb5") })), roofG = lam("contTop", () => ({ color: "#d8dde4" }));
-    flatBlock(b, 36, -10.6, 6, 2.4, 2.6, ofc, ofc, roofG);
-    flatBlock(b, 36, -10.6, 6, 2.4, 2.6, ofc, ofc, roofG, 0, 2.6);
+    flatBlock(b, 58, -10.6, 6, 2.4, 2.6, ofc, ofc, roofG);
+    flatBlock(b, 58, -10.6, 6, 2.4, 2.6, ofc, ofc, roofG, 0, 2.6);
     b.add(new THREE.CylinderGeometry(0.07, 0.09, CLOCK[1], 8).translate(CLOCK[0], CLOCK[1] / 2, CLOCK[2]), lam("clockPost", () => ({ color: "#3d414c" })));
     const ck = lam("clock1358", () => ({ map: clock1358() })), rim = lam("clockRim", () => ({ color: "#3d414c" }));
     b.add(new THREE.CylinderGeometry(0.5, 0.5, 0.14, 32).rotateX(Math.PI / 2).translate(CLOCK[0], CLOCK[1], CLOCK[2]), rim);
@@ -456,9 +456,10 @@ export class World {
       shadowAll(cg); cg.position.set(...BEACH); R.add(cg);
       this.wet = new THREE.Mesh(new THREE.CircleGeometry(0.9, 32).rotateX(-Math.PI / 2), new THREE.MeshLambertMaterial({ color: "#a8875a", transparent: true, opacity: 0.0, depthWrite: false }));
       this.wet.position.set(BEACH[0], 0.012, BEACH[2]); this.wet.receiveShadow = true; R.add(this.wet);
-      const wm = new THREE.MeshLambertMaterial({ map: foamTex(), transparent: true, depthWrite: false });
-      this.wave = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), wm);
-      this.wave.layers.set(NOINK); this.wave.receiveShadow = true; R.add(this.wave);
+      // the swash: an opaque sheet of shallow water with a white foam lip at its front edge (v = 1 at the front)
+      const wm = new THREE.MeshBasicMaterial({ map: foamTex(), color: new THREE.Color(0.85, 0.85, 0.85) }); // unlit: stays water-blue in the golden light
+      const wg = new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2).rotateY(Math.PI); // foam (canvas top) toward +z
+      this.wave = new THREE.Mesh(wg, wm); this.wave.receiveShadow = true; this.wave.renderOrder = 1; R.add(this.wave);
     }
     // sea (shader from the harbour of the molasses short)
     const wNear = waterNear(), wFar = waterFar();
@@ -574,11 +575,11 @@ export class World {
     }
     // ---- the beach ----
     const wv = s.set === "sand" ? waveAt(t) : 0, drop = s.set === "sand" ? castleDrop(t) : 0;
-    this.castle.position.set(BEACH[0], -0.03 * smooth(wv * 2 - 1) - 0.2 * drop, BEACH[2]);
+    this.castle.position.set(BEACH[0], -0.03 * smooth(wv * 2 - 1) - 0.42 * drop, BEACH[2]);
     this.castle.rotation.set(0, 0.5, 0);
     const front = BEACH[2] - 7 + 8.2 * wv, back = BEACH[2] - 7.5;
     this.wave.visible = wv > 0.01;
-    this.wave.position.set(BEACH[0], 0.015, (front + back) / 2); this.wave.scale.set(30, 1, Math.max(0.01, front - back));
+    this.wave.position.set(BEACH[0], 0.012, (front + back) / 2); this.wave.scale.set(30, 1, Math.max(0.01, front - back));
     (this.wet.material as THREE.MeshLambertMaterial).opacity = s.set === "sand" ? 0.55 * smooth((t - (Wd(116) + 0.3)) / 0.6) : 0;
     // ---- cast + effects ----
     const right = V(0, 0, 0).setFromMatrixColumn(cam.matrixWorld, 0);
@@ -625,9 +626,9 @@ export class World {
 /** per-set sun override (az from the lens axis, el) */
 const SUN_SHOT: Partial<Record<string, { az?: number; el?: number }>> = {
   hook: { az: 125, el: 36 }, est: { az: 140, el: 40 }, pit: { az: 150, el: 58 }, section: { az: 120, el: 40 }, warn: { az: 130, el: 36 },
-  fall: { az: 120, el: 36 }, mourn: { az: 140, el: 30 }, sand: { az: 30, el: 12 }, ww2: { az: 140, el: 40 }, site: { az: 130, el: 40 },
+  fall: { az: 120, el: 36 }, mourn: { az: 140, el: 30 }, sand: { az: 150, el: 22 }, ww2: { az: 140, el: 40 }, site: { az: 130, el: 40 },
   dig: { az: 140, el: 44 }, freeze: { az: 130, el: 38 }, restore: { az: -150, el: 62 }, court: { az: 130, el: 36 }, pay: { az: 130, el: 36 },
-  end: { az: 140, el: 14 }, finale: { az: -150, el: 40 },
+  end: { az: 140, el: 14 }, finale: { az: -150, el: 55 },
 };
 const WATER_DECL = `#include <common>
 varying vec3 vWP;

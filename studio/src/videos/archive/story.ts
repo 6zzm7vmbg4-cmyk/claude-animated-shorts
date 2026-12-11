@@ -15,7 +15,7 @@ export const W = (i: number) => WD[Math.max(0, Math.min(i, WD.length - 1))].s;
 export const WE = (i: number) => WD[Math.max(0, Math.min(i, WD.length - 1))].e;
 export const WF = (i: number) => Math.round(W(i) * FPS);
 export const VOICE_END = WD[WD.length - 1].e;
-export const TOTAL = Math.round((VOICE_END + 2.2) * FPS);
+export const TOTAL = Math.round((VOICE_END + 1.8) * FPS);
 
 export const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
 export const smooth = (x: number) => { const u = clamp01(x); return u * u * (3 - 2 * u); };
@@ -40,7 +40,7 @@ export const BEACH: V3 = [320, 0, -340]; // the sandcastle (analogy), sea toward
 export const WATER_Y = -7; // groundwater standing in the pit after the collapse
 
 // ---------------- the collapse (s = seconds after the first slab lets go) ----------------
-export const CT = W(86) - 0.1; // just before "drops"
+export const CT = W(92) - 0.1; // just before "drops"
 const fall = (u: number, dmax: number) => (u <= 0 ? 0 : Math.min(dmax, 0.5 * 7.5 * u * u));
 /** archive slab k (0 west .. 2 east): [drop, tilt toward the pit (rad)] */
 export const slabFall = (s: number, k: number): [number, number] => {
@@ -75,8 +75,8 @@ export type Scene = "hook" | "est" | "pit" | "section" | "warn" | "fall" | "mour
 export type ShotDef = { id: number; a: number; b: number; light: Light; set: Scene; tau: (t: number) => number; site: Site };
 const cutAt = (i: number) => WF(i) - 3;
 const CUTS: [Scene, number][] = [
-  ["hook", 0], ["est", 15], ["pit", 27], ["section", 37], ["warn", 68], ["fall", 79], ["mourn", 96], ["sand", 110], ["ww2", 127],
-  ["site", 136], ["dig", 142], ["freeze", 150], ["restore", 160], ["court", 165], ["pay", 172], ["end", 181], ["finale", 186],
+  ["hook", 0], ["est", 13], ["pit", 22], ["section", 35], ["warn", 77], ["fall", 85], ["mourn", 101], ["sand", 108], ["ww2", 125],
+  ["site", 136], ["dig", 142], ["freeze", 150], ["restore", 157], ["court", 164], ["pay", 175], ["end", 182], ["finale", 187],
 ];
 const real = (t: number) => t;
 const TAU: Partial<Record<Scene, (t: number) => number>> = {
@@ -123,16 +123,16 @@ export const seepAt = (t: number) => smooth((t - W(51) + 0.1) / 1.6);
 /** sand carried with it: pile on the pit floor (0..1) */
 export const sandAt = (t: number) => smooth((t - W(55)) / 2.5);
 /** the hollow under the street (0..1) and under the archive (0..1) */
-export const voidStreet = (t: number) => smooth((t - W(58) + 0.1) / 2.2);
-export const voidArch = (t: number) => smooth((t - W(63) + 0.1) / 2.4);
+export const voidStreet = (t: number) => smooth((t - W(56) + 0.1) / 2.2);
+export const voidArch = (t: number) => smooth((t - W(60) + 0.1) / 2.4);
 /** cracking in the facade before the fall */
-export const crackAt = (t: number) => smooth((t - W(69) + 0.1) / 0.6);
+export const crackAt = (t: number) => smooth((t - W(79) + 0.1) / 0.6);
 /** the beach: wave in (0..1..0), the castle's drop (0..1) */
 export const waveAt = (t: number) => {
-  const a = W(115) - 0.2, b = W(119) + 0.3;
+  const a = W(115) - 0.2, b = W(117) + 0.3;
   if (t < a) return 0; if (t < a + 0.8) return smooth((t - a) / 0.8); if (t < b) return 1; return 1 - smooth((t - b) / 1.2);
 };
-export const castleDrop = (t: number) => smooth((t - W(125) + 0.05) / 0.22);
+export const castleDrop = (t: number) => smooth((t - W(124) + 0.05) / 0.22);
 
 // ---------------- camera ----------------
 export type Cam = { pos: V3; look: V3; fov: number; roll: number };
@@ -170,31 +170,33 @@ const A = (sc: Scene) => SHOTS[SID[sc] - 1].a;
 
 // 1 hook: across the street, low; the archive sinks into the ground (slowed); closer on "hole"
 const H1a = (f: number) => dolly([-34, 3.0, -30], [5, 8.5, 12], pushK(f, 0, 0.0022), { fov: 48 });
-const H1b = (f: number) => dolly([-20, 20, -34], [6, 0, 10], pushK(f, F(12) - 3, 0.002, 0.006, 26), { fov: 50, roll: 0.035 });
+const H1b = (f: number) => dolly([-20, 20, -34], [6, 0, 10], pushK(f, F(10) - 3, 0.002, 0.006, 26), { fov: 50, roll: 0.035 });
 // 2 establishing: aerial over the old town with the cathedral behind; then inside the stacks
 const E2a = (f: number) => zoom([-78, 64, -96], [4, 6, 14], 44, pushK(f, A("est"), 0.0018));
-const E2b = (f: number) => dolly(add(INT, [0.4, 1.8, -9.6]), add(INT, [0, 1.4, 4]), pushK(f, F(23) - 3, 0.0025, 0.006, 30), { fov: 46 });
+const E2b = (f: number) => dolly(add(INT, [0.4, 1.8, -9.6]), add(INT, [0, 1.4, 4]), pushK(f, F(18) - 3, 0.0025, 0.006, 30), { fov: 46 });
 // 3 the pit: over the edge, looking down 27 m
 const P3a = (f: number) => dolly([-6, 9, -11], [8, -14, 0], pushK(f, A("pit"), 0.0022), { fov: 50 });
-const P3b = (f: number) => dolly([-3.5, 3.2, -1.8], [6, -24, 1.0], pushK(f, F(34) - 3, 0.002, 0.006, 30), { fov: 54, roll: -0.03 });
+const P3b = (f: number) => dolly([-3.5, 3.2, -1.8], [6, -24, 1.0], pushK(f, F(32) - 3, 0.002, 0.006, 30), { fov: 54, roll: -0.03 });
 // 4 section: the cut-away, whole depth; close on the gap; pull back as the hollow spreads
 const S4a = (f: number) => dolly([XS - 44, -11.5, 2.5], [XS, -11.5, 2.5], pushK(f, A("section"), 0.0016), { fov: 44 });
 const S4b = (f: number) => dolly([XS - 15, -27, 2.4], [XS, -27, 2.4], pushK(f, F(46) - 3, 0.0022), { fov: 42 });
-const S4c = (f: number) => dolly([XS - 30, -17, 6.5], [XS, -17, 6.5], pushK(f, F(58) - 3, 0.002), { fov: 44 });
-const S4d = (f: number) => dolly([XS - 42, -8, 11.5], [XS, -8, 11.5], pushK(f, F(63) - 3, 0.0018), { fov: 44, roll: 0.03 });
+const S4c = (f: number) => dolly([XS - 30, -17, 6.5], [XS, -17, 6.5], pushK(f, F(56) - 3, 0.002), { fov: 44 });
+const S4d = (f: number) => dolly([XS - 42, -8, 11.5], [XS, -8, 11.5], pushK(f, F(60) - 3, 0.0018), { fov: 44, roll: 0.03 });
+// "so what holds a building up?" wide: the whole archive over its hollow; punch in on "Nothing."
+const S4e = (f: number) => dolly([XS - 58, -1, 12], [XS, -1, 12], pushK(f, F(65) - 3, 0.0015, 0.007, 26) * pushK(f, F(76) - 2, 0, 0.008, 24), { fov: 46 });
 // 5 the warning: across the pit at the facade; then down the sidewalk as everyone comes out
-const W5a = (f: number) => dolly([-12, 2.2, -6.5], [-1, 4.5, 8], pushK(f, A("warn"), 0.0024, 0.006, 26), { fov: 44 });
-const W5b = (f: number) => dolly([13, 1.6, 5.6], [0, 1.5, 6.6], pushK(f, F(73) - 3, 0.0022), { fov: 40, roll: 0.03 });
+const W5a = (f: number) => dolly([-10.8, 1.8, 3.9], [-3.0, 2.6, 6.4], pushK(f, A("warn"), 0.0024, 0.006, 26), { fov: 50 });
+const W5b = (f: number) => dolly([13, 1.6, 5.6], [0, 1.5, 6.6], pushK(f, F(82) - 3, 0.0022), { fov: 40, roll: 0.03 });
 // 6 13:58: the street clock; the fall seen from down the street
 const K6a = (f: number) => dolly(add(CLOCK, [1.6, -0.3, -2.2]), CLOCK, pushK(f, A("fall"), 0.003), { fov: 30 });
-const K6b = (f: number) => dolly([38, 3.5, -34], [6, 7, 12], pushK(f, F(84) - 3, 0.0018), { fov: 46 });
-const K6c = (f: number) => dolly([42, 6, -24], [18, 4, 14], pushK(f, F(91) - 3, 0.002, 0.005, 30), { fov: 46, roll: -0.035 });
+const K6b = (f: number) => dolly([38, 3.5, -34], [6, 7, 12], pushK(f, F(90) - 3, 0.0018), { fov: 46 });
+const K6c = (f: number) => dolly([42, 6, -24], [18, 4, 14], pushK(f, F(96) - 3, 0.002, 0.005, 30), { fov: 46, roll: -0.035 });
 // 7 quiet: high wide over the funnel; then the candles at the fence
 const M7a = (f: number) => zoom([-24, 30, -38], [7, -1, 12], 44, pushK(f, A("mourn"), 0.0012));
-const M7b = (f: number) => dolly([14.2, 0.9, -9.0], [15.4, 0.5, -6.0], pushK(f, F(103) - 3, 0.0018), { fov: 36 });
+const M7b = (f: number) => dolly([15.0, 0.6, -7.5], [15.4, 0.3, -6.0], pushK(f, F(104) - 3, 0.0018), { fov: 34 });
 // 8 the sandcastle (golden): low beside it, the sea behind
 const B8a = (f: number) => dolly(add(BEACH, [0.9, 0.55, 3.0]), add(BEACH, [-0.15, 0.35, 0]), pushK(f, A("sand"), 0.0022), { fov: 40 });
-const B8b = (f: number) => dolly(add(BEACH, [0.4, 0.35, 1.7]), add(BEACH, [0, 0.22, 0]), pushK(f, F(121) - 3, 0.002, 0.006, 26), { fov: 38, roll: 0.03 });
+const B8b = (f: number) => dolly(add(BEACH, [0.6, 0.5, 2.4]), add(BEACH, [-0.1, 0.3, 0]), pushK(f, F(119) - 3, 0.002, 0.006, 26), { fov: 38, roll: 0.03 });
 // 9 a charter in the rubble
 export const CHARTER: V3 = [3.0, 0, 11.4];
 const C9a = (f: number) => {
@@ -205,36 +207,36 @@ const C9a = (f: number) => {
 const S10a = (f: number) => dolly([52, 16, -36], [10, -2, 4], pushK(f, A("site"), 0.002, 0.005, 26), { fov: 46 });
 // 11 digging out: the chain of hands on the rubble; then the pit water
 const D11a = (f: number) => dolly([5, 4.5, -8.5], [6, 1.5, 9], pushK(f, A("dig"), 0.002), { fov: 44 });
-const D11b = (f: number) => dolly([-11.0, 2.5, -7.0], [-4.5, WATER_Y, -0.5], pushK(f, F(146) - 3, 0.002, 0.005, 26), { fov: 44, roll: 0.03 });
+const D11b = (f: number) => dolly([-6.8, 3.2, -4.7], [-4.6, WATER_Y + 0.6, 0.2], pushK(f, F(146) - 3, 0.002, 0.005, 26), { fov: 46, roll: 0.03 });
 // 12 the freezer
 const Z12a = (f: number) => dolly(add(FREEZER, [7.5, 1.6, -5.2]), add(FREEZER, [2.2, 1.3, 0]), pushK(f, A("freeze"), 0.0022), { fov: 42 });
-const Z12b = (f: number) => dolly(add(FREEZER, [4.6, 1.5, -2.6]), add(FREEZER, [2.6, 1.2, 0]), pushK(f, F(156) - 3, 0.002, 0.005, 26), { fov: 40 });
+const Z12b = (f: number) => dolly(add(FREEZER, [6.8, 1.5, -4.4]), add(FREEZER, [3.0, 1.2, 0]), pushK(f, F(155) - 3, 0.002, 0.005, 26), { fov: 40 });
 // 13 the workshop: the restorer at her table
-const R13a = (f: number) => dolly(add(DESK, [1.2, 1.75, -2.6]), add(DESK, [0, 1.0, 0]), pushK(f, A("restore"), 0.0024, 0.005, 26), { fov: 40 });
+const R13a = (f: number) => dolly(add(DESK, [0.35, 1.9, -2.5]), add(DESK, [0.1, 1.15, 0.35]), pushK(f, A("restore"), 0.0024, 0.005, 26), { fov: 42 });
 // 14 the court: the judge at the pit points at the archive-side wall
-const J14a = (f: number) => dolly([-17, 1.9, -1.0], [-6.5, 0.6, 2.2], pushK(f, A("court"), 0.0022, 0.005, 26), { fov: 42 });
+const J14a = (f: number) => dolly([-17.5, 1.8, -4.2], [-7, 0.8, 2.2], pushK(f, A("court"), 0.0022, 0.005, 26), { fov: 42 });
 // 15 the builders pay
-const Y15a = (f: number) => dolly([30, 1.7, -12.5], [34.5, 1.6, -7.2], pushK(f, A("pay"), 0.0022, 0.006, 30), { fov: 40 });
+const Y15a = (f: number) => dolly([45.6, 1.7, -13.2], [48.6, 1.6, -7.4], pushK(f, A("pay"), 0.0022, 0.006, 30), { fov: 40 });
 // 16 end: golden wide over the site; then the workshop, rising
 const N16a = (f: number) => zoom([-30, 14, -36], [8, 2, 12], 44, pushK(f, A("end"), 0.0016));
 const N16b = (f: number) => {
   const f0 = A("finale"), u = glide((f - f0) / Math.max(30, TOTAL - f0));
-  return { pos: add(DESK, [0.8 + 0.8 * u, 1.6 + 2.4 * u, -1.9 - 1.6 * u]), look: add(DESK, [0, 0.95 + 0.2 * u, 0]), fov: 38 + 6 * u, roll: 0 };
+  return { pos: add(DESK, [0.3 + 0.5 * u, 1.7 + 2.3 * u, -2.1 - 1.5 * u]), look: add(DESK, [0.05, 1.0 + 0.2 * u, 0.3]), fov: 40 + 6 * u, roll: 0 };
 };
 
 const CAMS: Record<number, Key[]> = {
-  [SID.hook]: [{ f: 0, s: H1a }, { f: F(12) - 3, cut: true, s: H1b }],
-  [SID.est]: [{ f: A("est"), s: E2a }, { f: F(23) - 3, cut: true, s: E2b }],
-  [SID.pit]: [{ f: A("pit"), s: P3a }, { f: F(34) - 3, cut: true, s: P3b }],
-  [SID.section]: [{ f: A("section"), s: S4a }, { f: F(46) - 3, cut: true, s: S4b }, { f: F(58) - 3, dur: 30, s: S4c }, { f: F(63) - 3, dur: 34, s: S4d }],
-  [SID.warn]: [{ f: A("warn"), s: W5a }, { f: F(73) - 3, cut: true, s: W5b }],
-  [SID.fall]: [{ f: A("fall"), s: K6a }, { f: F(84) - 3, cut: true, s: K6b }, { f: F(91) - 3, dur: 28, s: K6c }],
-  [SID.mourn]: [{ f: A("mourn"), s: M7a }, { f: F(103) - 3, cut: true, s: M7b }],
-  [SID.sand]: [{ f: A("sand"), s: B8a }, { f: F(121) - 3, cut: true, s: B8b }],
+  [SID.hook]: [{ f: 0, s: H1a }, { f: F(10) - 3, cut: true, s: H1b }],
+  [SID.est]: [{ f: A("est"), s: E2a }, { f: F(18) - 3, cut: true, s: E2b }],
+  [SID.pit]: [{ f: A("pit"), s: P3a }, { f: F(32) - 3, cut: true, s: P3b }],
+  [SID.section]: [{ f: A("section"), s: S4a }, { f: F(46) - 3, cut: true, s: S4b }, { f: F(56) - 3, dur: 30, s: S4c }, { f: F(60) - 3, dur: 34, s: S4d }, { f: F(65) - 3, dur: 36, s: S4e }],
+  [SID.warn]: [{ f: A("warn"), s: W5a }, { f: F(82) - 3, cut: true, s: W5b }],
+  [SID.fall]: [{ f: A("fall"), s: K6a }, { f: F(90) - 3, cut: true, s: K6b }, { f: F(96) - 3, dur: 28, s: K6c }],
+  [SID.mourn]: [{ f: A("mourn"), s: M7a }, { f: F(104) - 3, cut: true, s: M7b }],
+  [SID.sand]: [{ f: A("sand"), s: B8a }, { f: F(119) - 3, cut: true, s: B8b }],
   [SID.ww2]: [{ f: A("ww2"), s: C9a }],
   [SID.site]: [{ f: A("site"), s: S10a }],
   [SID.dig]: [{ f: A("dig"), s: D11a }, { f: F(146) - 3, cut: true, s: D11b }],
-  [SID.freeze]: [{ f: A("freeze"), s: Z12a }, { f: F(156) - 3, cut: true, s: Z12b }],
+  [SID.freeze]: [{ f: A("freeze"), s: Z12a }, { f: F(155) - 3, cut: true, s: Z12b }],
   [SID.restore]: [{ f: A("restore"), s: R13a }],
   [SID.court]: [{ f: A("court"), s: J14a }],
   [SID.pay]: [{ f: A("pay"), s: Y15a }],
@@ -243,7 +245,7 @@ const CAMS: Record<number, Key[]> = {
 };
 
 // impact kicks (time, strength): the fall (archive, houses), the castle
-const KICKS: [number, number][] = [[CT + 0.35, 1.5], [CT + 1.2, 0.8], [CT + 1.6, 0.6], [W(125) + 0.12, 0.6]];
+const KICKS: [number, number][] = [[CT + 0.35, 1.5], [CT + 1.2, 0.8], [CT + 1.6, 0.6], [W(124) + 0.12, 0.6]];
 export const kickAt = (t: number) => {
   let a = 0;
   for (const [t0, g] of KICKS) {
@@ -271,24 +273,24 @@ export type Dof = { f: number; dur?: number; cInf: number; focus?: (f: number) =
 export const DOF: Dof[] = [
   { f: 0, cInf: 0 },
   { f: A("est"), cInf: 0 },
-  { f: F(23) - 3, cInf: 8, focus: () => add(INT, [0.2, 1.5, -1.5]) }, // the archivist in the stacks
+  { f: F(18) - 3, cInf: 8, focus: () => add(INT, [0.2, 1.5, -1.5]) }, // the archivist in the stacks
   { f: A("pit"), cInf: 0 },
   { f: A("section"), cInf: 0 },
   { f: A("warn"), cInf: 8, focus: () => [-3.2, 1.6, 5.4] }, // the worker shouting
-  { f: F(73) - 3, cInf: 10, focus: () => [6.5, 1.5, 6.4] },
+  { f: F(82) - 3, cInf: 10, focus: () => [6.5, 1.5, 6.4] },
   { f: A("fall"), cInf: 13 }, // the clock
-  { f: F(84) - 3, cInf: 0 },
+  { f: F(90) - 3, cInf: 0 },
   { f: A("mourn"), cInf: 0 },
-  { f: F(103) - 3, cInf: 14, focus: () => [15.4, 0.4, -6.0] }, // candles
+  { f: F(104) - 3, cInf: 14, focus: () => [15.4, 0.4, -6.0] }, // candles
   { f: A("sand"), cInf: 12, focus: () => add(BEACH, [0, 0.3, 0]) },
   { f: A("ww2"), cInf: 15 },
   { f: A("site"), cInf: 0 },
   { f: A("dig"), cInf: 7, focus: () => [6, 2.5, 8] },
-  { f: F(146) - 3, cInf: 9, focus: () => [-4.6, WATER_Y + 1, -0.6] },
+  { f: F(146) - 3, cInf: 6, focus: () => [-4.6, WATER_Y + 1, -0.6] },
   { f: A("freeze"), cInf: 10, focus: () => add(FREEZER, [3.6, 1.4, -0.6]) },
   { f: A("restore"), cInf: 12, focus: () => add(DESK, [0, 1.0, 0]) },
-  { f: A("court"), cInf: 9, focus: () => [-8.6, 1.6, -0.2] },
-  { f: A("pay"), cInf: 11, focus: () => [34.2, 1.6, -7.4] },
+  { f: A("court"), cInf: 9, focus: () => [-11, 1.6, 0.5] },
+  { f: A("pay"), cInf: 11, focus: () => [48.4, 1.6, -7.4] },
   { f: A("end"), cInf: 0 },
   { f: A("finale"), cInf: 12, focus: () => add(DESK, [0, 1.0, 0]) },
 ];

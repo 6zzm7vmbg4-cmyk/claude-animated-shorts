@@ -287,7 +287,7 @@ const watchers = (cam: CamInfo, t: number, out: Stage, s: number) => {
 };
 /** est: an archivist in the stacks with a box */
 const stacks = (cam: CamInfo, t: number, out: Stage) => {
-  const z = INT[2] - 1.8 + 0.5 * (t - W(23));
+  const z = INT[2] - 1.8 + 0.5 * (t - W(18));
   walker(cam, out, R(20, ARCHIVIST, "arch"), INT[0] + 0.2, z, 0, 1, 0.5, "smile");
   card(out, "box", 300, 260, fxBox, INT[0] + 0.2, 1.05, z - 0.25, 0.42, 0.36);
 };
@@ -302,11 +302,11 @@ const pitCrew = (cam: CamInfo, t: number, out: Stage) => {
 };
 /** warn: the worker hears the cracking and shouts; people stream out of the archive */
 const warn = (cam: CamInfo, t: number, out: Stage) => {
-  const k = crackAt(t), shout = t >= W(72) - LEAD;
-  stand(cam, out, R(40, WORK[1], "b1"), -3.2, 0.1, 5.4, { expr: shout ? "shock" : k > 0 ? "nervous" : "neutral", wave: shout ? q(0.6 + 0.4 * Math.sin(t * 14), 10) : undefined, look: shout ? 1 : -1, facing: 1 }, [W(70), W(72)]);
+  const k = crackAt(t), shout = t >= W(81) - LEAD;
+  stand(cam, out, R(40, WORK[1], "b1"), -3.2, 0.1, 5.4, { expr: shout ? "shock" : k > 0 ? "nervous" : "neutral", wave: shout ? q(0.6 + 0.4 * Math.sin(t * 14), 10) : undefined, look: shout ? 1 : -1, facing: 1 }, [W(80), W(81)]);
   if (k > 0) creakFx(t, [[-6, 6.5, 7.9], [4.5, 9.5, 7.9], [7.5, 4.6, 7.9]], out, 0.9 + 0.4 * k);
   // the people coming out of the door (x = 0) and hurrying east along the sidewalk
-  const t0 = W(72) - 0.2;
+  const t0 = W(81) - 0.2;
   if (t > t0) for (let n = 0; n < 6; n++) {
     const tt = t - t0 - 0.45 * n;
     if (tt < 0) continue;
@@ -328,10 +328,10 @@ const candles = (cam: CamInfo, t: number, out: Stage) => {
 const beachKid = (cam: CamInfo, t: number, out: Stage) => {
   const d = castleDrop(t), w = waveAt(t);
   const expr: Expr = d > 0.05 ? "shock" : w > 0.3 ? "nervous" : "smile";
-  out.places.push(person(cam, R(50, KID, "kid"), BEACH[0] + 0.62, 0, BEACH[2] + 0.35, { side: false, mirror: false },
-    { mode: "stand", expr, up: d > 0.05 ? 0.7 : undefined, look: -1, blink: lidAt(t, 50, [W(125)]) }, {}, 0.72));
-  blob(out, BEACH[0] + 0.62, 0, BEACH[2] + 0.35, 0.72);
-  if (d > 0) { const u = q(clamp01((t - W(125)) / 0.7), 20); if (u < 1) card(out, `puff${u}`, 300, 300, (p) => fxPuff(p, u), BEACH[0], 0.12, BEACH[2] + 0.25, 0.9, 0.9, { soft: true }); }
+  out.places.push(person(cam, R(50, KID, "kid"), BEACH[0] - 0.85, 0, BEACH[2] - 0.5, { side: false, mirror: false },
+    { mode: "stand", expr, up: d > 0.05 ? 0.7 : undefined, look: -1, blink: lidAt(t, 50, [W(124)]) }, {}, 0.72));
+  blob(out, BEACH[0] - 0.85, 0, BEACH[2] - 0.5, 0.72);
+  if (d > 0) { const u = q(clamp01((t - W(124)) / 0.7), 20); if (u < 1) card(out, `puff${u}`, 300, 300, (p) => fxPuff(p, u), BEACH[0], 0.12, BEACH[2] + 0.25, 0.9, 0.9, { soft: true }); }
 };
 /** ww2: the charter lying in the rubble */
 const charter = (cam: CamInfo, t: number, out: Stage) => {
@@ -360,8 +360,8 @@ const dig = (cam: CamInfo, t: number, out: Stage, water: boolean) => {
 /** freeze: a worker in a white suit carries a wrapped pack into the freezer; cold breath from the door */
 const freeze = (cam: CamInfo, t: number, out: Stage) => {
   const [fx, , fz] = FREEZER, u = ((t - W(150)) * 0.45) % 1;
-  walker(cam, out, R(80, COVERALL, "cov"), fx + 6.2 - 2.4 * u, fz - 0.9, -1, 0, 0.9, "neutral");
-  card(out, "pack", 300, 240, fxPack, fx + 6.2 - 2.4 * u - 0.25, 1.15, fz - 1.15, 0.5, 0.4);
+  walker(cam, out, R(80, COVERALL, "cov"), fx + 5.0 - 1.6 * u, fz - 0.6, -1, 0, 0.9, "neutral");
+  card(out, "pack", 300, 240, fxPack, fx + 5.0 - 1.6 * u - 0.25, 1.15, fz - 0.85, 0.5, 0.4);
   for (let k = 0; k < 3; k++) { const v = q(((t * 0.5 + k / 3) % 1), 20); card(out, `frost${v}`, 300, 300, (p) => fxFrost(p, v), fx + 3.3 + 0.8 * v, 0.8 + 0.9 * k * 0.4 + 0.5 * v, fz - 0.4 + 0.3 * k, 1.5, 1.5, { soft: true }); }
   for (let k = 0; k < 4; k++) card(out, "pack", 300, 240, fxPack, fx + 2.6, 0.35 + 0.45 * k, fz + 0.5 - 0.2 * (k % 2), 0.55, 0.44);
   stand(cam, out, R(81, COVERALL, "cov"), fx + 3.7, 0, fz - 1.9, { expr: "smile", facing: -1 });
@@ -374,11 +374,11 @@ const restorer = (cam: CamInfo, t: number, out: Stage, k: number) => {
 };
 /** court: the judge at the pit points at the archive-side wall */
 const court = (cam: CamInfo, t: number, out: Stage) =>
-  stand(cam, out, R(100, JUDGE, "judge"), -8.6, 0.05, -0.4 - 5.2, { expr: "stern", point: q(smooth((t - W(167) + 0.2) / 0.3), 10), facing: 1 });
+  stand(cam, out, R(100, JUDGE, "judge"), -11, 0.05, 0.5, { expr: "stern", point: q(smooth((t - W(169) + 0.2) / 0.3), 10), facing: 1 });
 /** pay: the builders' managers at the site office */
 const pay = (cam: CamInfo, t: number, out: Stage) => {
-  stand(cam, out, R(110, MANAGER, "mgr"), 34.2, 0.1, -7.4, { expr: "nervous", facing: -1 }, [W(174)]);
-  stand(cam, out, R(111, { ...MANAGER, moustache: "#3a2a1e" }, "mgr2"), 35.6, 0.1, -8.0, { expr: "pained", facing: -1 });
+  stand(cam, out, R(110, MANAGER, "mgr"), 48.4, 0.1, -7.4, { expr: "nervous", facing: -1 }, [W(177)]);
+  stand(cam, out, R(111, { ...MANAGER, moustache: "#3a2a1e" }, "mgr2"), 49.8, 0.1, -8.0, { expr: "pained", facing: -1 });
 };
 
 /** everything with a face in shot `id` at time t */
@@ -390,7 +390,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
   const sB = sAt(id, t);
   switch (s.set) {
     case "hook": watchers(cam, t, out, sB); dust(out, sB); pages(out, sB); break;
-    case "est": if (t >= W(23) - 0.1) stacks(cam, t, out); break;
+    case "est": if (t >= W(18) - 0.1) stacks(cam, t, out); break;
     case "pit": pitCrew(cam, t, out); break;
     case "warn": warn(cam, t, out); break;
     case "fall": watchers(cam, t, out, sB); dust(out, sB); pages(out, sB); break;
@@ -402,7 +402,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
     case "restore": restorer(cam, t, out, 0.2); break;
     case "court": court(cam, t, out); break;
     case "pay": pay(cam, t, out); break;
-    case "finale": restorer(cam, t, out, smooth((t - W(188)) / 4)); break;
+    case "finale": restorer(cam, t, out, smooth((t - W(189)) / 4)); break;
     default: break;
   }
   return out;
