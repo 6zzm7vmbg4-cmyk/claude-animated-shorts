@@ -140,17 +140,17 @@ const STACK: V3 = [0.5, 0, 0];
 // hook: the stack drifting past in the black, the Earth behind it
 const H1 = (f: number) => dolly(orbit(STACK, 31, 6, 0.78, -0.0012, f, 0), [0.5, 0, 0], pushK(f, 0, 0.0022), { fov: 40, roll: -0.05 });
 // est: the stack heading for a huge Moon, lens behind the engine bell looking along the stack
-const E3a = (f: number) => dolly(orbit([2, 0, 0], 20, 3.2, -1.75, 0.0012, f, sa("est")), [6, 0.5, -3], pushK(f, sa("est"), 0.002), { fov: 42, roll: 0.04 });
-const E3b = (f: number) => dolly([-17, 2.4, 12.5], [4, 0, -2], pushK(f, F(11) - 3, 0.0018), { fov: 40, roll: 0.03 });
+// the lens sits on the far side of the stack from the Moon, a little above, so the Moon rises behind it
+const E3a = (f: number) => { const u = (f - sa("est")) / 130; return dolly([-15.5 + 2.5 * u, 7.5 - 1.0 * u, 23.3 - 1.5 * u], [0.7, 3.9, -1.6], pushK(f, sa("est"), 0.0022), { fov: 42, roll: 0.04 }); };
 // bang: close on sector 4 of the service module; hard creep, then kicks
-const B4a = (f: number) => dolly(add(BAY, [3.2, 1.0, 7.2]), add(BAY, [0.6, 0.1, 0]), pushK(f, sa("bang"), 0.0028, 0.006, 26), { fov: 38 });
-const B4b = (f: number) => dolly(add(BAY, [6.5, 2.8, 15]), add(BAY, [1.5, 0.3, 2.5]), pushK(f, F(21) - 3, 0.0018), { fov: 42, roll: -0.04 });
+const B4a = (f: number) => dolly(add(BAY, [6.0, 2.6, 16]), add(BAY, [3.0, 0.0, 0]), pushK(f, sa("bang"), 0.0028, 0.006, 26), { fov: 42 });
+const B4b = (f: number) => dolly(add(BAY, [8.0, 3.2, 19]), add(BAY, [2.2, 0.3, 3.0]), pushK(f, F(21) - 3, 0.0018), { fov: 42, roll: -0.04 });
 // hide: the crippled stack venting (wide), then the lunar module close, then far: the Earth tiny behind
 const D6a = (f: number) => dolly(orbit(STACK, 24, -3, 0.7, 0.0011, f, sa("hide")), [0, 0, 0], pushK(f, sa("hide"), 0.0015), { fov: 42, roll: 0.05 });
-const D6b = (f: number) => dolly([14.5, 2.4, 9.5], [7.0, 0.2, 0], pushK(f, F(37) - 3, 0.002, 0.005, 30), { fov: 40 });
+const D6b = (f: number) => dolly([19.5, 4.2, 13.5], [6.4, 0.2, 0], pushK(f, F(37) - 3, 0.002, 0.005, 30), { fov: 40 });
 const D6c = (f: number) => dolly([27, 7, 31], [-90, -6, -90], pushK(f, F(48) - 3, 0.0012), { fov: 38, roll: -0.03 });
 // record: the stack swinging past the far side of the Moon
-const R15 = (f: number) => dolly(orbit([3, 0, 0], 30, -6, -0.45, 0.0016, f, sa("record")), [60, 4, -110], pushK(f, sa("record"), 0.0016), { fov: 40, roll: 0.06 });
+const R15 = (f: number) => { const u = (f - sa("record")) / 170; return dolly([-25 + 6 * u, -4 - 2 * u, 37.4 - 3 * u], [1.5, -1.0, -2.5], pushK(f, sa("record"), 0.0016), { fov: 38, roll: 0.06 }); };
 // CABIN (lens behind the missing back wall, looking at the front panel)
 const S2 = (f: number) => dolly(cab(-0.05, 1.68, 2.5), cab(-0.42, 1.55, -0.5), pushK(f, sa("sock"), 0.003, 0.007, 30), { fov: 38, roll: 0.04 });
 const P5 = (f: number) => dolly(cab(0.6, 1.7, 2.4), cab(-0.6, 1.55, -0.6), pushK(f, sa("problem"), 0.0028, 0.006, 26), { fov: 40, roll: -0.04 });
@@ -162,15 +162,15 @@ const S9a = (f: number) => dolly(cab(-0.5, 1.6, 2.5), cab(0.3, 1.3, -0.4), pushK
 const S9b = (f: number) => dolly(cab(-0.9, 1.5, 2.2), cab(0.0, 1.0, -0.2), pushK(f, F(87) - 3, 0.0022, 0.005, 28), { fov: 42 });
 const Q10a = (f: number) => dolly(cab(0.7, 1.4, 0.9), cab(1.1, 1.3, -0.2), pushK(f, sa("square"), 0.003, 0.008, 26), { fov: 36, roll: -0.04 });
 const Q10b = (f: number) => dolly(cab(0.35, 1.35, 0.45), SOCKET, pushK(f, F(94) - 3, 0.003, 0.007, 24), { fov: 36, roll: 0.03 });
-const U13 = (f: number) => dolly(cab(-0.1, 1.5, 1.7), cab(1.2, 1.15, -0.35), pushK(f, sa("build"), 0.003), { fov: 40, roll: 0.03 });
+const U13 = (f: number) => dolly(cab(0.1, 1.5, 2.2), cab(1.25, 1.25, -0.5), pushK(f, sa("build"), 0.003), { fov: 44, roll: 0.03 });
 const N16 = (f: number) => dolly(cab(0.55, 1.3, 0.7), add(MAILBOX, [0.05, 0, 0]), pushK(f, sa("end"), 0.0025, 0.006, 30), { fov: 38, roll: -0.03 });
 // MISSION CONTROL (lens near the front wall, looking back over the consoles at the controllers)
-const M11a = (f: number) => dolly(add(M0, [4.2, 2.3, -6.2]), add(M0, [-0.6, 1.45, 2.2]), pushK(f, sa("houston"), 0.0018), { fov: 42, roll: 0.03 });
+const M11a = (f: number) => dolly(add(M0, [0.5, 3.0, -5.8]), add(M0, [-0.2, 1.25, 2.2]), pushK(f, sa("houston"), 0.0018), { fov: 42, roll: 0.03 });
 const M11b = (f: number) => dolly(add(M0, [-0.8, 1.62, -3.7]), add(M0, [-1.5, 1.52, -1.15]), pushK(f, F(110) - 3, 0.003, 0.007, 26), { fov: 40 });
 // TABLE (the engineers behind the table, lens in front of it)
 const T12a = (f: number) => dolly(add(T0, [0.3, 1.9, 3.9]), add(T0, [0, 1.15, -0.2]), pushK(f, sa("table"), 0.0016), { fov: 40 });
-const T12b = (f: number) => dolly(add(T0, [0.2, 1.6, 2.7]), add(T0, [0.0, 1.05, -0.2]), pushK(f, F(121) - 3, 0.0018, 0.004, 30), { fov: 44, roll: 0.03 });
-const T12c = (f: number) => dolly(add(T0, [0.6, 1.4, 1.1]), add(T0, [0.45, 0.98, -0.1]), pushK(f, F(129) - 3, 0.002, 0.007, 24), { fov: 36, roll: -0.04 });
+const T12b = (f: number) => dolly(add(T0, [0.1, 1.5, 2.9]), add(T0, [-0.02, 1.0, -0.2]), pushK(f, F(121) - 3, 0.0018, 0.004, 30), { fov: 46, roll: 0.03 });
+const T12c = (f: number) => dolly(add(T0, [0.32, 1.38, 1.6]), add(T0, [0.2, 0.98, 0.3]), pushK(f, F(129) - 3, 0.002, 0.007, 24), { fov: 38, roll: -0.04 });
 // OCEAN: low over the swell, the capsule under its three chutes coming down; tilt down to the splash
 const O14 = (f: number): Shot => {
   const t = T(f), y = Math.max(0, capsuleY(t)), k = smooth((t - (W(140) - 0.1)) / (TSPLASH - W(140)));
@@ -180,7 +180,7 @@ const O14 = (f: number): Shot => {
 const CAMS: Record<number, Key[]> = {
   [SID.hook]: [{ f: 0, s: H1 }],
   [SID.sock]: [{ f: sa("sock"), s: S2 }],
-  [SID.est]: [{ f: sa("est"), s: E3a }, { f: F(11) - 3, cut: true, s: E3b }],
+  [SID.est]: [{ f: sa("est"), s: E3a }],
   [SID.bang]: [{ f: sa("bang"), s: B4a }, { f: F(21) - 3, cut: true, s: B4b }],
   [SID.problem]: [{ f: sa("problem"), s: P5 }],
   [SID.hide]: [{ f: sa("hide"), s: D6a }, { f: F(37) - 3, cut: true, s: D6b }, { f: F(48) - 3, cut: true, s: D6c }],
@@ -197,7 +197,7 @@ const CAMS: Record<number, Key[]> = {
 };
 
 // impact kicks (time, strength): the blast, the square canister bonking the round socket, the splash, the sock landing
-export const BONK = W(96) - 0.02;
+export const BONK = W(97) - 0.05;
 const KICKS: [number, number][] = [[TB, 1.8], [TB + 0.25, 0.7], [BONK, 0.6], [TSPLASH, 0.8], [W(131) - 0.03, 0.35]];
 export const kickAt = (t: number) => {
   let a = 0;
@@ -235,7 +235,7 @@ export const DOF: Dof[] = [
   { f: F(110) - 3, cInf: 12, focus: () => add(M0, [-1.5, 1.55, -1.15]) },
   { f: sa("table"), cInf: 9, focus: () => add(T0, [0, 1.2, -0.3]) },
   { f: F(121) - 3, cInf: 12, focus: () => add(T0, [0.05, 0.98, -0.1]) },
-  { f: F(129) - 3, cInf: 14, focus: () => add(T0, [0.45, 0.98, -0.1]) },
+  { f: F(129) - 3, cInf: 14, focus: () => add(T0, [0.2, 0.95, 0.36]) },
   { f: sa("build"), cInf: 10, focus: () => MAILBOX },
   { f: sa("splash"), cInf: 0 },
   { f: sa("end"), cInf: 13, focus: () => MAILBOX },

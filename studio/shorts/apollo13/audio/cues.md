@@ -1,0 +1,127 @@
+# Apollo 13 short: sound cues
+
+Length 70.067 s (2102 frames). Integrated -16.1 LUFS, true peak -1.6 dBTP.
+
+Music drop-outs: 8.61-10.04, 27.88-28.60, 38.43-39.44, 53.14-54.13, 65.81-67.69
+
+-   0.00 s  hook: space rumble (2.7 s)
+-   2.70 s  cabin fans (1.6 s)
+-   2.91 s  sock floats past
+-   4.27 s  est: space rumble (4.4 s)
+-   8.63 s  bang: space rumble (1.4 s)
+-  10.05 s  BANG: deep thud
+-  10.05 s  BANG: metal bang
+-  10.08 s  BANG: panel tears off
+-  10.11 s  oxygen venting hiss
+-  10.29 s  debris tinkles
+-  10.43 s  debris tinkles
+-  10.61 s  debris tinkles
+-  10.78 s  debris tinkles
+-  10.94 s  debris tinkles
+-  11.13 s  debris tinkles
+-  11.35 s  debris tinkles
+-  11.53 s  debris tinkles
+-  11.63 s  debris tinkles
+-  11.81 s  debris tinkles
+-  12.29 s  Quindar beep (intro)
+-  12.60 s  master alarm
+-  12.60 s  radio static (2.4 s)
+-  13.10 s  master alarm
+-  13.60 s  master alarm
+-  14.10 s  master alarm
+-  14.56 s  Quindar beep (release)
+-  14.60 s  master alarm
+-  14.97 s  hide: space rumble (8.2 s)
+-  14.97 s  venting, fading (8.2 s)
+-  23.17 s  cold: cold room tone (5.4 s)
+-  23.37 s  teeth chatter
+-  23.57 s  breath puff
+-  24.17 s  hull creak
+-  25.17 s  breath puff
+-  25.67 s  teeth chatter
+-  26.77 s  breath puff
+-  27.97 s  teeth chatter
+-  28.37 s  breath puff
+-  28.53 s  breath: cold room tone (3.6 s)
+-  28.74 s  big exhale
+-  31.31 s  CO2 warning beep
+-  32.13 s  spare: cold room tone (5.7 s)
+-  32.38 s  canister clunk
+-  32.41 s  CO2 warning beep
+-  33.51 s  CO2 warning beep
+-  34.61 s  CO2 warning beep
+-  35.71 s  CO2 warning beep
+-  35.83 s  canister pile clatter
+-  36.81 s  CO2 warning beep
+-  37.83 s  square: cold room tone (4.8 s)
+-  37.91 s  CO2 warning beep
+-  39.01 s  CO2 warning beep
+-  39.53 s  canister wiggle
+-  40.11 s  CO2 warning beep
+-  41.21 s  CO2 warning beep
+-  41.73 s  BONK: square into round
+-  41.73 s  bonk boing
+-  42.31 s  CO2 warning beep
+-  42.60 s  control room murmur (4.0 s)
+-  42.90 s  teletype
+-  42.99 s  teletype
+-  43.08 s  teletype
+-  43.17 s  teletype
+-  43.26 s  teletype
+-  43.35 s  teletype
+-  43.44 s  teletype
+-  43.53 s  teletype
+-  43.62 s  teletype
+-  43.71 s  teletype
+-  43.80 s  teletype
+-  43.89 s  teletype
+-  43.98 s  teletype
+-  44.07 s  teletype
+-  44.16 s  teletype
+-  44.25 s  teletype
+-  44.34 s  teletype
+-  44.43 s  teletype
+-  44.52 s  teletype
+-  44.61 s  teletype
+-  44.70 s  teletype
+-  44.79 s  teletype
+-  44.88 s  teletype
+-  44.97 s  teletype
+-  45.06 s  teletype
+-  45.15 s  teletype
+-  45.24 s  teletype
+-  45.33 s  teletype
+-  45.42 s  teletype
+-  45.51 s  teletype
+-  45.60 s  teletype
+-  45.69 s  teletype
+-  45.78 s  teletype
+-  45.87 s  teletype
+-  45.96 s  teletype
+-  46.05 s  teletype
+-  46.14 s  teletype
+-  46.23 s  teletype
+-  46.32 s  teletype
+-  46.41 s  teletype
+-  46.50 s  teletype
+-  46.59 s  teletype
+-  46.60 s  engineers murmur (8.3 s)
+-  47.05 s  box tipped
+-  47.30 s  things tumble out
+-  49.06 s  plastic bag
+-  50.21 s  cardboard slap
+-  51.06 s  hose flop
+-  52.11 s  tape roll thunk
+-  52.40 s  tape rip
+-  54.12 s  the sock lands, softly
+-  54.90 s  build: cold room tone (2.1 s)
+-  54.95 s  Quindar beep
+-  55.20 s  taping the mailbox
+-  56.15 s  lamp click off
+-  56.97 s  parachutes flutter (1.7 s)
+-  56.97 s  wind over the ocean (3.4 s)
+-  58.65 s  SPLASHDOWN
+-  58.65 s  waves (1.8 s)
+-  60.40 s  record: space rumble (5.6 s)
+-  66.03 s  end: cold room tone (4.0 s)
+-  66.13 s  Quindar beep

@@ -258,8 +258,8 @@ const breath = (cam: CamInfo, out: Stage, t: number, mouth: V3, k: number, big =
   const u = ((t + k * 0.53) % 1.6) / 1.6;
   if (u > 0.65) return;
   const uu = q(u / 0.65, 20);
-  out.fx.push({ key: `breath${uu}`, cw: 300, ch: 300, draw: (p) => fxBreath(p, uu), x: mouth[0] + cam.right.x * (0.12 + 0.22 * uu), y: mouth[1] + 0.06 * uu,
-    z: mouth[2] + cam.right.z * (0.12 + 0.22 * uu) + 0.04, w: 0.38 * big, h: 0.38 * big, soft: true });
+  out.fx.push({ key: `breath${uu}`, cw: 300, ch: 300, draw: (p) => fxBreath(p, uu), x: mouth[0] + cam.right.x * (0.2 + 0.3 * uu), y: mouth[1] - 0.06 + 0.08 * uu,
+    z: mouth[2] + cam.right.z * (0.12 + 0.22 * uu) + 0.04, w: 0.3 * big, h: 0.3 * big, soft: true });
 };
 const MOUTH = 1.58; // mouth height of a standing astronaut card (m)
 /** the oxygen venting out of the open bay: a soft white plume pushed out along +z, debris flecks; strength fades */
@@ -267,7 +267,7 @@ const vent = (out: Stage, t: number, strength: number) => {
   const sB = t - TB;
   if (sB < 0 || strength <= 0) return;
   for (let k = 0; k < 9; k++) {
-    const u = ((t * 0.55 + hh(k, 31)) % 1), r = 0.9 + 4.5 * u, d = 1.0 + 12 * u ** 0.8;
+    const u = ((t * 0.55 + hh(k, 31)) % 1), r = 1.2 + 5.5 * u, d = 0.8 + 6.5 * u ** 0.8;
     const sz = (1.4 + 5.5 * u) * strength * Math.min(1, sB * 3);
     if (sz < 0.1) continue;
     const a = q(1 - u, 10);
@@ -322,7 +322,7 @@ const spare = (cam: CamInfo, t: number, out: Stage) => {
   stand(cam, out, SWIGERT, ...cab(0.25, 0, -0.45), { expr: pile ? "grin" : "smile" }, [W(87)]);
   stand(cam, out, HAISE, ...cab(0.95, 0, -0.75), { expr: pile ? "smile" : "neutral", look: -1 });
   stand(cam, out, LOVELL, ...cab(-0.85, 0, -0.65), { expr: "neutral", look: 1 });
-  card(out, "canSq", 500, 500, fxCanSquare, cab(0.28, 1.2 + 0.015 * Math.sin(t * 3), -0.2), CAN_W);
+  card(out, "canSq", 500, 500, fxCanSquare, cab(0.28, 1.0 + 0.015 * Math.sin(t * 3), -0.2), CAN_W);
   if (pile) { const k = easeIn(clamp01((t - (W(87) - 0.1)) / 0.25)); card(out, "canPile", 700, 500, fxCanPile, cab(-0.05, 0.42 + 0.33 * k, 0.55), 0.95 * k); }
 };
 const easeIn = (u: number) => 1 - (1 - u) ** 3;
@@ -346,8 +346,8 @@ const squareScene = (cam: CamInfo, t: number, out: Stage) => {
 const houston = (cam: CamInfo, t: number, out: Stage) => {
   const close = t >= W(110) - 0.1;
   ROWS.forEach((r, ri) => {
-    for (let k = 0; k < 4; k++) {
-      const i = ri * 4 + k, x = M0[0] - 4.4 + k * 2.9 + (ri % 2) * 1.2, z = M0[2] + r.z + 0.85;
+    for (let k = 0; k < 7; k++) {
+      const i = ri * 7 + k, x = M0[0] - 3.9 + k * 1.3 + (ri % 2) * 0.65, z = M0[2] + r.z + 0.85;
       const who = R(20 + i, CTRL[i % 6], `c${i % 6}`);
       const view = viewOf(cam, x, z, 0, -1);
       const expr: Expr = ["stern", "nervous", "neutral", "stern"][(i + ri) % 4] as Expr;
@@ -358,11 +358,11 @@ const houston = (cam: CamInfo, t: number, out: Stage) => {
 };
 /** table: the engineers tip out what the crew has on board; the items land one by one on their words */
 const ITEMS: { w: number; key: string; cw: number; ch: number; draw: (p: Pen) => void; x: number; z: number; wd: number }[] = [
-  { w: 121, key: "bag", cw: 400, ch: 400, draw: fxBag, x: -0.75, z: 0.05, wd: 0.42 },
-  { w: 123, key: "cardboard", cw: 400, ch: 500, draw: fxCardboard, x: -0.3, z: 0.0, wd: 0.36 },
-  { w: 124, key: "hose", cw: 500, ch: 400, draw: fxHose, x: 0.15, z: 0.08, wd: 0.46 },
-  { w: 127, key: "tape", cw: 400, ch: 400, draw: fxTape, x: 0.62, z: 0.02, wd: 0.3 },
-  { w: 129, key: "sockT", cw: 400, ch: 400, draw: fxSock, x: 0.42, z: 0.32, wd: 0.32 },
+  { w: 121, key: "bag", cw: 400, ch: 400, draw: fxBag, x: -0.58, z: 0.05, wd: 0.38 },
+  { w: 123, key: "cardboard", cw: 400, ch: 500, draw: fxCardboard, x: -0.22, z: 0.0, wd: 0.32 },
+  { w: 124, key: "hose", cw: 500, ch: 400, draw: fxHose, x: 0.14, z: 0.08, wd: 0.4 },
+  { w: 127, key: "tape", cw: 400, ch: 400, draw: fxTape, x: 0.46, z: 0.02, wd: 0.26 },
+  { w: 131, key: "sockT", cw: 400, ch: 400, draw: fxSock, x: 0.2, z: 0.36, wd: 0.3 },
 ];
 const table = (cam: CamInfo, t: number, out: Stage) => {
   const sock = t >= W(131) - 0.1;
@@ -381,7 +381,7 @@ const table = (cam: CamInfo, t: number, out: Stage) => {
 /** build: the finished "mailbox" taped to the socket; the lamp dies, the crew relaxes */
 const buildScene = (cam: CamInfo, t: number, out: Stage) => {
   const ok = t >= W(138) - 0.1;
-  stand(cam, out, HAISE, ...cab(0.62, 0, -0.95), { expr: ok ? "relief" : "nervous", look: 1 }, [W(138)]);
+  stand(cam, out, HAISE, ...cab(0.85, 0, -1.0), { expr: ok ? "relief" : "nervous", look: 1 }, [W(138)]);
   stand(cam, out, SWIGERT, ...cab(-0.25, 0, -0.75), { expr: ok ? "relief_open" : "neutral", look: 1 }, [W(138)]);
   card(out, "mailbox", 700, 600, (p) => fxMailbox(p, true), P(MAILBOX, 0, 0, 0), 0.62);
 };
@@ -393,7 +393,7 @@ const endScene = (cam: CamInfo, t: number, out: Stage) => {
 /** splash: spray when the capsule hits the water */
 const splash = (cam: CamInfo, t: number, out: Stage) => {
   const u = (t - TSPLASH) / 0.9;
-  if (u >= 0 && u < 1) { const uu = q(u, 30); card(out, `splash${uu}`, 500, 500, (p) => fxSplash(p, uu), P(O0, 0, 1.8, 0), 9); }
+  if (u >= 0 && u < 1) { const uu = q(u, 30); card(out, `splash${uu}`, 800, 800, (p) => fxSplash(p, uu), P(O0, 0, 4.5, 0), 12); }
 };
 
 /** everything with a face in shot `id` at time t */
