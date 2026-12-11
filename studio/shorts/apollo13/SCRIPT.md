@@ -1,4 +1,4 @@
-# "A Square Filter, a Round Hole" (Apollo 13, April 1970): script v1 (2026-12-11), pre-approved by the user's rules
+# "A Square Filter, a Round Hole" (Apollo 13, April 1970): final script (2026-12-11), pre-approved by the user's rules
 Format: ~62 s, chain-of-questions structure, one narrator (Kokoro bm_fable, en-gb) with suspense pacing, our own characters.
 
 ## Facts (with sources)
@@ -30,30 +30,33 @@ Q2 Where do three men hide that far from home? -> the lunar module (built for tw
 Q3 The cold isn't what kills them. So what is? -> their own breath (CO2)
 Q4 Spare filters in the command module: why not use those? -> square vs round
 Q5 How do you fit a square filter into a round hole, from Houston? -> the adapter (bags, cardboard, hose, tape, sock)
-End: splashdown, never landed, but the 56-year distance record, "held together with a sock" (callback).
+End: splashdown, and the 56-year distance record, "held together with a sock" (callback).
 
-## Script
-How do you save three astronauts... with a sock?
-April 1970. Apollo 13 is two hundred thousand miles from Earth, heading for the Moon.
-Then, a bang.
+## Script (as voiced; pacing in voice/make_voice.py: speed per phrase, pause after it)
+How do you save three astronauts... / with a sock?
+April 1970. Apollo 13 is almost at the Moon.
+Then, / a bang.
 An oxygen tank has exploded.
 "Houston, we've had a problem."
-The ship is bleeding oxygen. So where do three men hide, that far from home?
-In the lunar module. A tiny moon lander, built for two men, for two days.
+So where do three men hide?
+In the lunar module. Built for two men, for two days.
 The trip home takes four.
-They switch off almost everything. The cabin drops to thirty-eight degrees.
-But the cold isn't what will kill them. So what is?
+The cabin drops to thirty-eight degrees.
+But the cold won't kill them. So what will?
 Their own breath.
-Every breath puts out carbon dioxide, and the lander's filters can't keep up.
-There are spare filters in the command module. So why not use those?
+Every breath adds carbon dioxide.
+The other capsule has spare filters. So why not use those?
 Luckily, there are plenty.
-Unluckily, they're square.
-The lander's sockets are round.
-So how do you fit a square filter into a round hole, from Houston?
-Engineers tip out everything the crew has on board, and build an adapter from it.
+Unluckily, / they're square.
+The sockets are round.
+So how do you fit a square filter into a round hole, / from Houston?
+Engineers build an adapter from only what's on board.
 Plastic bags. Cardboard. A suit hose. Duct tape.
 And a sock.
-The crew builds it from instructions read over the radio, and the air clears.
-On April seventeenth, all three splash down in the Pacific.
-They never landed on the Moon.
-But for fifty-six years, nobody went farther from Earth than three men in a lander built for two, held together with a sock.
+The crew builds it, and the air clears.
+On April seventeenth, all three splash down safely.
+And for fifty-six years, nobody flew farther from Earth / than three men in a lander built for two, / held together with a sock.
+
+## Voice
+Kokoro bm_fable (en-gb), 36 phrases: hook 1.05-1.15, escalation 1.3-1.45, reveals 0.95-1.05, 0.6-0.75 s beats before
+each reveal/snap, gentle 3:1 compression. 68.1 s of narration; video 70.07 s (2102 frames @ 30 fps).
