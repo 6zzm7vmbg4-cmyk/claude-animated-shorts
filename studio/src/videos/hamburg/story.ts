@@ -285,7 +285,7 @@ export const helisAt = (id: number, t: number): Heli[] => {
   if (s.set === "angels") {
     const u = t - W(151);
     return [
-      { pos: [H0[0] + 5 - 6.5 * u, 11.0, H0[2] - 7.5], yaw: Math.PI, line: 0, bank: 0.08 },
+      { pos: [H0[0] + 7 - 8 * u, 14.5, H0[2] - 16], yaw: Math.PI, line: 0, bank: 0.08 },
       { pos: [-40 + 3 * u, 20, -20], yaw: 1.6, line: 0, bank: -0.05 },
     ];
   }

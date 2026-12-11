@@ -1,0 +1,55 @@
+# Hamburg short: sound cues
+
+Length 69.933 s (2098 frames). Integrated -15.6 LUFS, true peak -1.2 dBTP.
+
+-   0.00 s  hook: rain (4.8 s)
+-   0.00 s  hook: storm wind (4.8 s)
+-   0.00 s  hook: water lapping at the roofs (4.8 s)
+-   4.77 s  est: gale (4.8 s)
+-   4.77 s  est: rain (4.8 s)
+-   4.77 s  est: river surge (4.8 s)
+-   9.60 s  ops room murmur (6.0 s)
+-  11.74 s  table water (3.8 s)
+-  15.57 s  huts: drizzle (4.7 s)
+-  15.57 s  huts: wind (4.7 s)
+-  20.23 s  night: rain on tar paper (3.5 s)
+-  20.23 s  night: wind (3.5 s)
+-  23.73 s  spill: rain (2.7 s)
+-  24.65 s  spill: water pouring over the crest (1.8 s)
+-  26.43 s  break: rain (2.8 s)
+-  27.02 s  BREAK: dike gives way
+-  27.02 s  BREAK: earth tearing
+-  27.07 s  BREAK: rush
+-  27.12 s  BREAK: torrent (2.2 s)
+-  28.04 s  more breaches, distant
+-  28.44 s  more breaches, distant
+-  28.50 s  more breaches, distant
+-  29.27 s  morning: cold wind (5.2 s)
+-  29.27 s  morning: flood water (5.2 s)
+-  32.67 s  far helicopter
+-  33.45 s  shivering
+-  34.05 s  shivering
+-  34.50 s  police HQ murmur (13.3 s)
+-  34.65 s  shivering
+-  35.26 s  phones ringing
+-  37.59 s  receiver lifted
+-  39.96 s  book on desk
+-  43.38 s  dialling
+-  44.13 s  phone slammed down
+-  47.80 s  helicopter overhead (6.1 s)
+-  47.80 s  rotor wash (3.6 s)
+-  49.08 s  winch
+-  49.83 s  a cheer from the roofs
+-  51.63 s  helicopter passes
+-  52.72 s  kid cheers
+-  53.93 s  memorial: quiet wind (5.1 s)
+-  53.93 s  memorial: still water (5.1 s)
+-  59.03 s  law: breeze (3.4 s)
+-  59.43 s  sandbag thump
+-  59.98 s  sandbag thump
+-  60.53 s  sandbag thump
+-  61.08 s  sandbag thump
+-  61.63 s  sandbag thump
+-  62.18 s  sandbag thump
+-  62.43 s  1976 gale (7.5 s)
+-  62.43 s  1976 river at the crest (7.5 s)
