@@ -283,7 +283,7 @@ const gallery = (cam: CamInfo, t: number, out: Stage) => {
 /** hide (night): Peruggia peeking out of the storeroom */
 const hide = (cam: CamInfo, t: number, out: Stage) => {
   const k = smooth((t - T_PEEK - 0.2) / 0.6);
-  stand(cam, out, PERU, PERU_HIDE[0] - 0.45 * k, 0, PERU_HIDE[2] + 0.05, { expr: "nervous", look: -1, facing: -1 }, [], 1, false);
+  stand(cam, out, PERU, PERU_HIDE[0] - 0.2 * k, 0, PERU_HIDE[2] + 0.05, { expr: "nervous", look: -1, facing: -1 }, [], 1, false);
 };
 /** who (1910): the glazier fitting the glass case */
 const who = (cam: CamInfo, t: number, out: Stage) => {
@@ -298,7 +298,7 @@ const theft = (cam: CamInfo, t: number, out: Stage) => {
     return;
   }
   const k = smooth((t - T_LIFT) / 0.9);
-  stand(cam, out, PERU, PERU_LIFT[0], 0, PERU_LIFT[2], { expr: k > 0.5 ? "grin" : "nervous", hold: k > 0.6 ? 0.25 : undefined, up: k <= 0.6 ? 1 : undefined, wave: k <= 0.6 ? 1 : undefined, look: k > 0.6 ? 1 : 0 }, [T_LIFT + 0.5]);
+  stand(cam, out, PERU, PERU_LIFT[0], 0, PERU_LIFT[2], { expr: k > 0.5 ? "grin" : "nervous", point: k > 0.6 ? 0.6 : undefined, up: k <= 0.6 ? 1 : undefined, wave: k <= 0.6 ? 1 : undefined, look: 1 }, [T_LIFT + 0.5]);
 };
 /** frame: he leaves the frame and the glass case on the stairs */
 const frameShot = (cam: CamInfo, t: number, out: Stage) => {
@@ -311,6 +311,7 @@ const stairs = (cam: CamInfo, t: number, out: Stage) => {
   stand(cam, out, hid ? PERU_H : PERU, PERU_TOP[0], PERU_TOP[1], PERU_TOP[2], {
     expr: t < W(76) - 0.1 ? "nervous" : hid ? "grin" : "smile", hold: hid ? 0.55 : 0.25, look: hid ? 0 : 1,
   }, [T_SMOCK + 0.12]);
+  if (hid) out.fx.push({ key: "bulge", cw: 400, ch: 520, draw: bulge, x: PERU_TOP[0], y: PERU_TOP[1] + 0.98, z: PERU_TOP[2] + 0.12, w: 0.42, h: 0.55 });
   if (t >= W(64) && t < W(76) - 0.2) {
     const u = q(clamp01((t - W(64)) / 0.4), 10);
     out.fx.push({ key: `query${u}`, cw: 300, ch: 300, draw: fxQuery, x: PERU_TOP[0] + 0.3, y: 2.25 + 0.1 * u, z: PERU_TOP[2], w: 0.45 * u, h: 0.45 * u });
@@ -322,7 +323,7 @@ const door = (cam: CamInfo, t: number, out: Stage) => {
   stand(cam, out, PERU_H, PERU_DOOR[0], yb, PERU_DOOR[2], { expr: t < T_KNOB ? "nervous" : open ? "relief" : "shock", look: t > W(92) ? -1 : 0, point: undefined, hold: t < T_KNOB ? undefined : 0.5 }, [T_KNOB, T_DOOR_OPEN]);
   const tin = W(93) - 0.4;
   if (t >= tin) {
-    const k = smooth((t - tin) / 1.2), x = SX - 0.75, z = DOOR_Z + 3.2 - 1.9 * k;
+    const k = smooth((t - tin) / 1.2), x = SX - 0.4, z = DOOR_Z + 3.4 - 2.0 * k;
     if (k < 1) walker(cam, out, R(310, PLUMBER, "plumber"), x, z, 0, -1, 1.2, "whistle", {}, yb);
     else stand(cam, out, R(310, PLUMBER, "plumber"), x, yb, z, { expr: t > T_DOOR_OPEN + 0.3 ? "smile" : "neutral", point: t > T_DOOR_OPEN - 0.4 ? 1 : undefined, facing: 1 });
   }
@@ -330,11 +331,11 @@ const door = (cam: CamInfo, t: number, out: Stage) => {
 /** news: the quay; a newsboy and readers, front pages tumbling through the air */
 const news = (cam: CamInfo, t: number, out: Stage) => {
   const t0 = W(99);
-  stand(cam, out, R(320, visitor(4), "v4"), 6.5, 0, 1.0, { expr: "shock", up: 0.8, facing: -1 });
-  stand(cam, out, R(321, visitor(1), "v1"), 9.2, 0, 2.2, { expr: "shock", wave: 1 });
-  stand(cam, out, R(322, visitor(6), "v6"), 4.0, 0, 3.0, { expr: "nervous", hold: 0.2 });
+  stand(cam, out, R(320, visitor(4), "v4"), 7.3, 0, 2.2, { expr: "shock", up: 0.8, facing: -1 });
+  stand(cam, out, R(321, visitor(1), "v1"), 8.9, 0, 1.6, { expr: "shock", wave: 1 });
+  stand(cam, out, R(322, visitor(6), "v6"), 6.0, 0, 3.6, { expr: "nervous", hold: 0.2 });
   for (let k = 0; k < 6; k++) {
-    const u = (t - t0 + k * 0.37) * 0.55, x = 2 + 9 * hh(k, 1) + 1.5 * u, y = 4.6 - 2.2 * u + 0.4 * Math.sin(u * 5 + k), z = -1.5 + 4 * hh(k, 2) - 2.5 * u;
+    const u = (t - t0 + k * 0.37) * 0.55, x = 8.4 + 2.4 * (hh(k, 1) - 0.5) + 1.2 * u, y = 4.0 - 2.0 * u + 0.4 * Math.sin(u * 5 + k), z = 1.2 + 2.0 * (hh(k, 2) - 0.5) - 1.5 * u;
     if (y < 0.4) continue;
     out.fx.push({ key: `news${k % 3}`, cw: 600, ch: 800, draw: (p) => fxNews(p, k % 3), x, y, z, w: 0.75, h: 1.0, rot: 0.6 * Math.sin(u * 3 + k) });
   }
@@ -360,10 +361,18 @@ const florence = (cam: CamInfo, t: number, out: Stage) => {
   stand(cam, out, PERU_S, PERU_FLO[0], 0, PERU_FLO[2], { expr: "grin", look: 1, facing: 1, point: t >= T_LID_F ? 1 : undefined }, [T_LID_F]);
   stand(cam, out, R(340, DEALER_O, "dealer"), DEALER[0], 0, DEALER[2], { expr: t >= T_LID_F + 0.3 ? "shock" : "neutral", look: -1, facing: -1 }, [T_LID_F + 0.3]);
 };
+/** the panel's corners pressing through the smock */
+const bulge = (p: Pen) => {
+  p.stroke([[60, 120], [40, 40], [130, 60]], 9, "rgba(36,23,38,0.55)");
+  p.stroke([[340, 120], [360, 40], [270, 60]], 9, "rgba(36,23,38,0.55)");
+  p.stroke([[60, 400], [40, 480], [130, 460]], 9, "rgba(36,23,38,0.55)");
+  p.stroke([[340, 400], [360, 480], [270, 460]], 9, "rgba(36,23,38,0.55)");
+};
 /** wink: him at the open courtyard door, the panel under his smock */
 const wink = (cam: CamInfo, t: number, out: Stage) => {
   const w = t >= W(181) - 0.05 && t < W(181) + 0.5;
   stand(cam, out, PERU_H, PERU_DOOR[0], STAIR_Y, PERU_DOOR[2] - 0.1, { expr: w ? "laugh" : "smile", hold: 0.55, look: 0 });
+  out.fx.push({ key: "bulge", cw: 400, ch: 520, draw: bulge, x: PERU_DOOR[0], y: STAIR_Y + 0.98, z: PERU_DOOR[2] + 0.02, w: 0.42, h: 0.55 });
 };
 
 /** everything with a face in shot `id` at time t */

@@ -31,21 +31,21 @@ export const QUAY_N = -6, QUAY_S = -70; // quay walls (north bank = Louvre side)
 export const LOUVRE_Z = 8;
 // the Salon Carre: inner x in [G-9, G+9], z in [-7, 7], walls 9 m high, skylight above; the Mona Lisa hangs on the
 // north wall (z = -7, facing +z) at MONA, the storeroom door just right of her
-export const GX = 1000;
+export const GX = 2000;
 export const GAL = { x0: GX - 9, x1: GX + 9, z0: -7, z1: 7, h: 9 };
 export const MONA: V3 = [GX, 1.75, -6.86]; // centre of the painted panel (77 x 53 cm) in its frame on the wall
 export const PANEL_W = 0.53, PANEL_H = 0.77;
 export const DOOR_G: V3 = [GX + 2.6, 0, -7]; // storeroom door (hinge on its left edge)
 // the service stairwell: top landing at y = 0 (z 1..4), 25 steps down toward -z, bottom landing at y = STAIR_Y,
 // courtyard door in the wall at z = DOOR_Z
-export const SX = 1100, STAIR_Y = -4.5, STEP0_Z = 1.0, STEP_RUN = 0.3, NSTEP = 25, DOOR_Z = -10.2;
+export const SX = 2700, STAIR_Y = -4.5, STEP0_Z = 1.0, STEP_RUN = 0.3, NSTEP = 25, DOOR_Z = -10.2;
 export const stepTop = (z: number) => (z >= STEP0_Z ? 0 : z <= STEP0_Z - NSTEP * STEP_RUN ? STAIR_Y : -Math.ceil((STEP0_Z - z) / STEP_RUN) * (-STAIR_Y / NSTEP));
 export const FRAME_STEP: V3 = [SX + 0.45, stepTop(-1.1), -1.1]; // where the frame and glass case are left
-export const OX = 1200; // police office
+export const OX = 3400; // police office
 export const DESK: V3 = [OX, 0, -1.0];
-export const PX = 1300; // Peruggia's room, Paris
+export const PX = 4100; // Peruggia's room, Paris
 export const TRUNK_P: V3 = [PX + 0.4, 0, -1.25];
-export const FX = 1400; // hotel room, Florence
+export const FX = 4800; // hotel room, Florence
 export const TRUNK_F: V3 = [FX - 0.05, 0, -1.15];
 
 // ---------------- shots ----------------
@@ -154,19 +154,19 @@ const F = WF;
 const S0 = (sc: Scene) => SHOTS[SID[sc] - 1].a;
 const [MX, MY, MZ] = MONA;
 // where people stand
-export const PERU_HIDE: V3 = [GX + 2.95, 0, -7.25]; // behind the cupboard door, peeking
-export const PERU_WHO: V3 = [GX + 0.62, 0, -6.15];
-export const PERU_LIFT: V3 = [GX + 0.05, 0, -5.75];
+export const PERU_HIDE: V3 = [GX + 3.0, 0, -7.3]; // behind the cupboard door, peeking
+export const PERU_WHO: V3 = [GX + 0.5, 0, -6.1];
+export const PERU_LIFT: V3 = [GX + 0.5, 0, -6.2];
 export const PERU_TOP: V3 = [SX - 0.1, 0, 1.6]; // top of the stairs
-export const PERU_DOOR: V3 = [SX + 0.15, STAIR_Y, DOOR_Z + 0.75];
+export const PERU_DOOR: V3 = [SX + 0.35, STAIR_Y, DOOR_Z + 0.85];
 export const COP: V3 = [OX - 0.15, 0, -2.0];
 export const PICASSO: V3 = [OX + 0.85, 0, 0.35];
-export const PERU_ROOM: V3 = [PX - 0.55, 0, -0.9];
+export const PERU_ROOM: V3 = [PX - 0.25, 0, -0.75];
 export const PERU_FLO: V3 = [FX - 0.72, 0, -0.45];
 export const DEALER: V3 = [FX + 0.62, 0, -0.55];
 
 // shot 1 (hook, 1914): behind the crowd pressing toward the small portrait; creeping in over their heads
-const H1 = (f: number) => dolly([MX + 0.7, 2.75, 3.6], [MX, 1.8, MZ], pushK(f, 0, 0.0032), { fov: 40 });
+const H1 = (f: number) => dolly([MX + 0.6, 2.6, 2.2], [MX, 1.8, MZ], pushK(f, 0, 0.0032), { fov: 40 });
 // shot 2 (Paris, 1911): aerial from the east over the Seine, the Louvre's river wing on the right, the tower far ahead
 const E2 = (f: number) => zoom([95, 26, -48], [-40, 9, 4], 46, pushK(f, S0("est"), 0.002), { roll: 0.02 });
 // shot 3 (gallery): visitors stroll past; then closer on the small portrait on "portrait"
@@ -174,38 +174,38 @@ const G3a = (f: number) => dolly([MX + 4.2, 1.65, 2.6], [MX - 0.6, 2.4, MZ], pus
 const G3b = (f: number) => dolly([MX + 0.35, 1.7, MZ + 2.2], [MX, MY + 0.05, MZ], pushK(f, F(19) - 3, 0.0025, 0.006, 30), { fov: 36, roll: -0.02 });
 // shot 4 (hide, night): low by the cupboard door; on "next to her" the lens slides over to take her in too
 const D4a = (f: number) => dolly([GX + 0.9, 1.55, -3.3], [GX + 2.75, 1.6, -7.0], pushK(f, S0("hide"), 0.0025), { fov: 40 });
-const D4b = (f: number) => dolly([GX + 0.6, 1.5, -3.6], [GX + 1.35, 1.6, -7.0], pushK(f, F(34) - 3, 0.0022), { fov: 44, roll: 0.03 });
+const D4b = (f: number) => dolly([GX + 0.75, 1.55, -3.4], [GX + 0.05, 1.7, -7.0], pushK(f, F(34) - 3, 0.0022), { fov: 42, roll: 0.03 });
 // shot 5 (1910 flashback): Peruggia at the wall, fitting the glass case
-const V5 = (f: number) => dolly([MX + 0.9, 1.7, MZ + 3.9], [MX + 0.3, 1.5, MZ + 0.4], pushK(f, S0("who"), 0.0025, 0.005, 30), { fov: 42 });
+const V5 = (f: number) => dolly([MX + 0.75, 1.7, MZ + 3.9], [MX + 0.2, 1.5, MZ + 0.4], pushK(f, S0("who"), 0.0025, 0.005, 30), { fov: 42 });
 // shot 6 (Monday): the empty gallery in early light; cut in on "lifts" as he takes her off the wall
 const M6a = (f: number) => zoom([GX + 7.5, 2.6, 5.6], [GX + 0.5, 2.2, -6.2], 50, pushK(f, S0("theft"), 0.0018));
-const M6b = (f: number) => dolly([MX + 1.4, 1.55, MZ + 3.0], [MX + 0.05, 1.5, MZ + 0.8], pushK(f, F(51) - 3, 0.0025, 0.005, 30), { fov: 42, roll: -0.03 });
+const M6b = (f: number) => dolly([MX + 0.75, 1.6, MZ + 3.7], [MX + 0.3, 1.45, MZ + 0.5], pushK(f, F(51) - 3, 0.0025, 0.005, 30), { fov: 42, roll: -0.03 });
 // shot 7 (the frame left on the stairs)
 const R7 = (f: number) => dolly([SX - 0.2, FRAME_STEP[1] - 0.2, FRAME_STEP[2] - 3.4], [SX + 0.1, FRAME_STEP[1] + 0.85, FRAME_STEP[2] + 0.2], pushK(f, S0("frame"), 0.0025), { fov: 46 });
 // shot 8 (how do you walk out?): from below on the stairs, looking up at him with the panel; then the panel close;
 // then him with the panel hidden under the smock
 const U8a = (f: number) => dolly([SX + 0.45, -2.2, -4.2], [PERU_TOP[0], 1.0, PERU_TOP[2]], pushK(f, S0("stairs"), 0.0022), { fov: 42 });
-const U8b = (f: number) => dolly([PERU_TOP[0] + 0.25, 1.15, PERU_TOP[2] - 1.15], [PERU_TOP[0], 1.05, PERU_TOP[2] - 0.2], pushK(f, F(76) - 3, 0.0025, 0.005, 30), { fov: 38, roll: 0.03 });
+const U8b = (f: number) => dolly([PERU_TOP[0] + 0.3, 1.1, PERU_TOP[2] - 1.6], [PERU_TOP[0], 1.05, PERU_TOP[2] - 0.2], pushK(f, F(76) - 3, 0.0025, 0.005, 30), { fov: 38, roll: 0.03 });
 const U8c = (f: number) => dolly([PERU_TOP[0] + 0.6, 1.3, PERU_TOP[2] - 2.6], [PERU_TOP[0], 1.15, PERU_TOP[2]], pushK(f, F(80) - 3, 0.0025, 0.005, 30), { fov: 40 });
 // shot 9 (the locked door): bottom landing; push on the knob; wider when the plumber comes; light floods in
 const L9a = (f: number) => dolly([SX + 1.3, STAIR_Y + 1.55, DOOR_Z + 3.4], [SX + 0.05, STAIR_Y + 1.3, DOOR_Z], pushK(f, S0("door"), 0.0025, 0.005, 30), { fov: 42 });
-const L9b = (f: number) => dolly([SX + 1.55, STAIR_Y + 1.6, DOOR_Z + 4.1], [SX - 0.1, STAIR_Y + 1.35, DOOR_Z + 0.2], pushK(f, F(92) - 3, 0.002), { fov: 46, roll: 0.03 });
+const L9b = (f: number) => dolly([SX + 0.9, STAIR_Y + 1.6, DOOR_Z + 4.4], [SX + 0.0, STAIR_Y + 1.35, DOOR_Z + 0.4], pushK(f, F(92) - 3, 0.002), { fov: 46, roll: 0.03 });
 // shot 10 (newspapers): the quay in front of the Louvre
 const N10 = (f: number) => dolly([14, 1.6, -2.5], [2, 3.2, LOUVRE_Z], pushK(f, S0("news"), 0.0025), { fov: 46, roll: -0.03 });
 // shot 11 (police): the office wide; close on Picasso on "Pablo"; wider again for the stone heads on "Unluckily"
-const P11a = (f: number) => dolly([OX + 2.2, 1.6, 3.1], [OX + 0.2, 1.3, -1.4], pushK(f, S0("police"), 0.0022), { fov: 44 });
+const P11a = (f: number) => dolly([OX + 0.35, 1.6, 3.4], [OX + 0.3, 1.2, -1.4], pushK(f, S0("police"), 0.0022), { fov: 44 });
 const P11b = (f: number) => dolly([PICASSO[0] - 0.55, 1.55, PICASSO[2] + 1.75], [PICASSO[0], 1.45, PICASSO[2]], pushK(f, F(112) - 3, 0.002, 0.006, 26), { fov: 38, roll: -0.03 });
-const P11c = (f: number) => dolly([OX + 1.9, 1.45, 2.3], [OX + 0.35, 1.0, -0.8], pushK(f, F(119) - 3, 0.002, 0.005, 30), { fov: 42 });
+const P11c = (f: number) => dolly([OX - 1.1, 1.55, 2.4], [OX + 0.3, 1.0, -0.8], pushK(f, F(119) - 3, 0.002, 0.005, 30), { fov: 42 });
 // shot 12 (the trunk in his room): wide, then looking down into the open trunk on "trunk"
-const K12a = (f: number) => dolly([PX + 1.5, 1.7, 1.6], [PX - 0.1, 0.8, -1.2], pushK(f, S0("trunk"), 0.0025), { fov: 46 });
+const K12a = (f: number) => dolly([PX + 0.9, 1.6, 1.9], [PX + 0.1, 0.85, -1.0], pushK(f, S0("trunk"), 0.0025), { fov: 46 });
 const K12b = (f: number) => dolly([TRUNK_P[0] + 1.15, 1.95, TRUNK_P[2] + 0.35], [TRUNK_P[0], 0.2, TRUNK_P[2]], pushK(f, F(134) - 3, 0.0022, 0.005, 30), { fov: 44, roll: 0.03 });
 // shot 13 (Florence): Peruggia opens the trunk for the dealer
-const Q13 = (f: number) => dolly([FX + 0.15, 1.75, 3.0], [FX - 0.05, 1.0, -0.8], pushK(f, S0("florence"), 0.0025, 0.005, 30), { fov: 46 });
+const Q13 = (f: number) => dolly([FX - 0.05, 1.75, 3.1], [FX - 0.1, 1.0, -0.8], pushK(f, S0("florence"), 0.0025, 0.005, 30), { fov: 46 });
 // shot 14 (the reopening, 1911): the crowd staring at the empty wall; in on the four hooks on "stare"
 const O14a = (f: number) => dolly([MX - 0.6, 2.6, 3.6], [MX, 1.8, MZ], pushK(f, S0("hooks"), 0.0028), { fov: 40 });
-const O14b = (f: number) => dolly([MX + 0.15, 1.8, MZ + 1.9], [MX, MY, MZ], pushK(f, F(163) - 3, 0.003, 0.007, 36), { fov: 34, roll: 0.02 });
+const O14b = (f: number) => dolly([MX + 0.15, 1.85, MZ + 3.0], [MX, MY, MZ], pushK(f, F(163) - 3, 0.002, 0.006, 30), { fov: 36, roll: 0.02 });
 // shot 15 (1914): back to the hook's framing, slowly pulling out over the crowd
-const C15 = (f: number) => dolly([MX + 0.7, 2.7, 3.0], [MX, 1.8, MZ], pullK(f, S0("famous"), 0.0035), { fov: 40 });
+const C15 = (f: number) => dolly([MX + 0.6, 2.55, 1.6], [MX, 1.8, MZ], pullK(f, S0("famous"), 0.0035), { fov: 40 });
 // shot 16 (wink): him at the open courtyard door in the morning light
 const Z16 = (f: number) => dolly([SX + 0.55, STAIR_Y + 1.5, DOOR_Z + 2.4], [PERU_DOOR[0], STAIR_Y + 1.45, PERU_DOOR[2]], pushK(f, S0("wink"), 0.003, 0.006, 26), { fov: 40 });
 

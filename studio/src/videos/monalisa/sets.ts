@@ -295,7 +295,7 @@ export const buildInteriors = (root: THREE.Object3D): Interior => {
   for (let i = 0; i < NSTEP; i++) {
     const za = STEP0_Z - (i + 1) * STEP_RUN, zb = STEP0_Z - i * STEP_RUN, y = -(i + 1) * (-STAIR_Y / NSTEP), yp = -i * (-STAIR_Y / NSTEP);
     p.add(flat(xa, xb, za, zb, y, 1, 0.15), stepM);
-    p.add(wallZ(xa, xb, y, yp, zb, 1, 1, 0.1), stepFace);
+    p.add(wallZ(xa, xb, y, yp, zb, -1, 1, 0.1), stepFace);
   }
   const zl = STEP0_Z - NSTEP * STEP_RUN;
   b.add(flat(xa, xb, DOOR_Z, zl, STAIR_Y, 1, 1), stepM);

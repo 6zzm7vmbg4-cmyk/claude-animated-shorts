@@ -233,17 +233,18 @@ export class World {
     mw.position.set(...MONA); mw.rotation.set(0, 0, 0);
     if (s.mona === "lift") {
       const k = liftAt(t), [cx, cz] = toCam(PERU_LIFT[0], PERU_LIFT[2]);
-      const hold = V(PERU_LIFT[0] + cx * 0.32, 1.22, PERU_LIFT[2] + cz * 0.32);
+      const rt = V(0, 0, 0).setFromMatrixColumn(cam.matrixWorld, 0);
+      const hold = V(PERU_LIFT[0] + cx * 0.12 + rt.x * 0.62, 0.95, PERU_LIFT[2] + cz * 0.12 + rt.z * 0.62);
       const off = smooth(k / 0.3) * 0.12; // first straight off the hooks
       mw.position.set(MONA[0] + (hold.x - MONA[0]) * k, MONA[1] + off * 0.3 + (hold.y - MONA[1]) * smooth((k - 0.2) / 0.8), MONA[2] + off + (hold.z - MONA[2] - off) * k);
       mw.rotation.set(-0.12 * k, Math.atan2(cx, cz) * k, 0.05 * Math.sin(k * Math.PI));
     }
     // frame + glass case left on the stairs
     const fo = this.frameOnly;
-    fo.visible = s.set === "frame" || s.set === "stairs";
-    fo.position.set(FRAME_STEP[0] + 0.33, FRAME_STEP[1] + 0.56, FRAME_STEP[2]);
+    fo.visible = s.set === "frame";
+    fo.position.set(FRAME_STEP[0] + 0.15, FRAME_STEP[1] + 0.58, FRAME_STEP[2] + 0.05);
     fo.rotation.set(0, -Math.PI / 2, 0); fo.rotateX(0.0); fo.rotateZ(0.0);
-    fo.rotation.set(0, -Math.PI / 2 + 0.25, 0.18, "YXZ");
+    fo.rotation.set(-0.16, Math.PI + 0.55, 0, "YXZ");
     // the panel in his hands (frame shot, stairs shot until it goes under the smock)
     const ph = this.panelHeld;
     let who: readonly [number, number, number] | null = null;
@@ -252,9 +253,10 @@ export class World {
     ph.visible = !!who;
     if (who) {
       const [cx, cz] = toCam(who[0], who[2]);
-      let y = who[1] + 1.05, k = 0;
+      let y = who[1] + (s.set === "frame" ? 0.72 : 0.88), k = 0;
       if (s.set === "stairs") { k = smooth((t - T_SMOCK + 0.1) / 0.25); y -= 0.25 * k; }
-      ph.position.set(who[0] + cx * (0.26 - 0.12 * k), y, who[2] + cz * (0.26 - 0.12 * k));
+      const o2 = s.set === "frame" ? 0.12 : 0.26;
+      ph.position.set(who[0] + cx * (o2 - 0.12 * k), y, who[2] + cz * (o2 - 0.12 * k));
       ph.rotation.set(-0.1, Math.atan2(cx, cz), 0.06);
       ph.scale.setScalar(1);
     }
@@ -286,9 +288,9 @@ export class World {
 
 /** per-set sun (az from the lens axis, el): skylight from high up in the gallery, low window light in the rooms */
 const SUN_SHOT: Partial<Record<string, { az?: number; el?: number }>> = {
-  hook: { az: 150, el: 62 }, est: { az: 125, el: 36 }, gallery: { az: 140, el: 62 }, hide: { az: 160, el: 66 }, who: { az: 140, el: 30 },
-  theft: { az: 120, el: 26 }, frame: { az: 120, el: 40 }, stairs: { az: 150, el: 45 }, door: { az: 30, el: 20 }, news: { az: 130, el: 40 },
-  police: { az: 130, el: 40 }, trunk: { az: 120, el: 30 }, florence: { az: 130, el: 36 }, hooks: { az: 150, el: 62 }, famous: { az: 150, el: 62 },
+  hook: { az: 160, el: 58 }, est: { az: 125, el: 36 }, gallery: { az: 160, el: 58 }, hide: { az: 165, el: 60 }, who: { az: 160, el: 32 },
+  theft: { az: 165, el: 45 }, frame: { az: 165, el: 50 }, stairs: { az: 150, el: 45 }, door: { az: 30, el: 20 }, news: { az: 130, el: 40 },
+  police: { az: 130, el: 40 }, trunk: { az: 120, el: 30 }, florence: { az: 130, el: 36 }, hooks: { az: 160, el: 58 }, famous: { az: 160, el: 58 },
   wink: { az: 20, el: 18 },
 };
 

@@ -35,7 +35,7 @@ const NOTES: Note[] = [
   { scene: "gallery", a: on(19) + 2, b: end("gallery") - 1, title: "LA JOCONDE", sub: "Leonardo da Vinci · c. 1503-19", x: 540, y: 330, tilt: 2, anchor: [MX, MY + 0.45, MZ + 0.1] },
   // the night before
   { scene: "hide", a: on(26), b: on(33) - 1, title: "SUNDAY NIGHT", sub: "20 August 1911", x: 400, y: 300, tilt: -3, big: true },
-  { scene: "hide", a: on(33), b: end("hide") - 1, title: "storeroom", x: 360, y: 420, tilt: -3, anchor: [GX + 2.9, 1.7, -7.0] },
+  { scene: "hide", a: on(32), b: on(34) + 4, title: "storeroom", x: 360, y: 420, tilt: -3, anchor: [GX + 2.9, 1.7, -7.0] },
   // who he is
   { scene: "who", a: on(37), b: end("who") - 1, title: "VINCENZO PERUGGIA", sub: "29 · glazier, ex-Louvre worker", x: 540, y: 300, tilt: -2 },
   { scene: "who", a: on(43) - 4, b: end("who") - 1, title: "glass case", x: 300, y: 560, tilt: 3, anchor: [MX - 0.3, MY + 0.35, MZ + 0.2] },
@@ -61,7 +61,7 @@ const NOTES: Note[] = [
   { scene: "florence", a: on(147), b: end("florence") - 1, title: "dealer Alfredo Geri", sub: "called the police", x: 560, y: 330, tilt: 2, anchor: [DEALER[0], 2.0, DEALER[2]] },
   // the strangest part
   { scene: "hooks", a: on(155), b: on(163) - 3, title: "THE LOUVRE REOPENS", sub: "one week after the theft", x: 540, y: 300, tilt: -3, big: true },
-  { scene: "hooks", a: on(165), b: end("hooks") - 1, title: "4 IRON HOOKS", x: 540, y: 520, tilt: 3, anchor: [MX + 0.3, MY + 0.42, MZ + 0.12] },
+  { scene: "hooks", a: on(165), b: end("hooks") - 1, title: "4 IRON HOOKS", x: 540, y: 1250, tilt: 3, anchor: [MX + 0.3, MY + 0.42, MZ + 0.12] },
   { scene: "famous", a: on(169), b: end("famous") - 1, title: "JANUARY 1914", sub: "back on the wall", x: 540, y: 300, tilt: -3, big: true },
   { scene: "wink", a: WF(182) + 6, b: TOTAL, title: "The Mona Lisa theft", sub: "Paris · 21 August 1911", x: 540, y: 330, tilt: -2, big: true },
 ];

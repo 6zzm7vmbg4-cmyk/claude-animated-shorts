@@ -1,0 +1,95 @@
+# Mona Lisa short: sound cues
+
+Length 69.733 s (2092 frames). Integrated -16.1 LUFS, true peak -1.5 dBTP.
+
+-   0.00 s  hook: crowd murmur (3.9 s)
+-   0.45 s  hook: camera flash
+-   1.63 s  hook: camera flash
+-   2.63 s  hook: camera flash
+-   3.63 s  Paris: air (2.0 s)
+-   3.63 s  Paris: birds (2.0 s)
+-   3.63 s  Seine water (2.0 s)
+-   5.67 s  gallery room tone (2.9 s)
+-   5.67 s  gallery: murmur (2.9 s)
+-   5.77 s  gallery: footsteps
+-   6.39 s  gallery: footsteps
+-   7.02 s  gallery: footsteps
+-   7.64 s  gallery: footsteps
+-   8.27 s  gallery: footsteps
+-   8.57 s  night: clock tick
+-   9.07 s  night: clock tick
+-   9.57 s  night: clock tick
+-   9.61 s  storeroom door creak
+-  10.07 s  night: clock tick
+-  10.57 s  night: clock tick
+-  11.07 s  night: clock tick
+-  11.57 s  night: clock tick
+-  11.87 s  who: room tone (2.8 s)
+-  12.37 s  glass tap
+-  12.77 s  glass tap
+-  13.77 s  glass tap
+-  14.63 s  Monday: empty gallery (3.6 s)
+-  15.60 s  tiptoe steps
+-  16.06 s  tiptoe steps
+-  16.51 s  tiptoe steps
+-  17.15 s  lift: frame scrapes off the hooks
+-  17.20 s  lift: hook ring
+-  18.23 s  stairwell tone (16.1 s)
+-  18.97 s  frame set down on the step
+-  19.05 s  glass case rattle
+-  20.60 s  stairs: footsteps down
+-  20.91 s  stairs: footsteps down
+-  21.22 s  stairs: footsteps down
+-  21.54 s  stairs: footsteps down
+-  21.85 s  stairs: footsteps down
+-  22.16 s  stairs: footsteps down
+-  22.47 s  stairs: footsteps down
+-  22.79 s  stairs: footsteps down
+-  23.10 s  stairs: footsteps down
+-  23.41 s  stairs: footsteps down
+-  25.83 s  smock rustle
+-  28.52 s  locked door rattles
+-  29.00 s  knob unscrewed
+-  29.25 s  knob clink
+-  30.73 s  plumber steps
+-  31.13 s  plumber steps
+-  31.53 s  plumber steps
+-  31.93 s  plumber steps
+-  32.01 s  pliers on the latch
+-  32.21 s  courtyard birds (2.2 s)
+-  32.21 s  door swings open
+-  34.37 s  news: street crowd (2.0 s)
+-  34.52 s  paper flaps
+-  34.69 s  news: gasp
+-  34.85 s  paper flaps
+-  35.18 s  paper flaps
+-  35.51 s  paper flaps
+-  35.84 s  paper flaps
+-  36.37 s  office clock
+-  36.37 s  office room tone (9.6 s)
+-  37.37 s  office clock
+-  38.37 s  office clock
+-  38.83 s  Picasso gasps
+-  39.37 s  office clock
+-  40.37 s  office clock
+-  41.37 s  office clock
+-  42.37 s  office clock
+-  43.37 s  office clock
+-  43.48 s  stone heads THUD on the desk
+-  43.60 s  second head
+-  44.37 s  office clock
+-  45.37 s  office clock
+-  45.97 s  room tone (6.9 s)
+-  48.10 s  trunk lid creak (Paris)
+-  52.83 s  Florence birds (2.3 s)
+-  53.70 s  trunk lid creak (Florence)
+-  53.99 s  dealer gasps
+-  55.13 s  reopening: crowd murmur (7.7 s)
+-  60.53 s  hooks: a ring
+-  62.87 s  1914 crowd (3.7 s)
+-  63.15 s  1914: camera flash
+-  64.33 s  1914: camera flash
+-  65.33 s  1914: camera flash
+-  66.45 s  1914: camera flash
+-  66.57 s  wink: courtyard birds (3.2 s)
+-  67.02 s  wink: ding
