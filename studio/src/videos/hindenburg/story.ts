@@ -107,11 +107,12 @@ export const sAt = (id: number, t: number) => SHOTS[id - 1].tau(t);
 // ---------------- the ship's pose ----------------
 /** nose tip, heading (yaw about y: 0 = nose toward +x), pitch (nose up > 0), burned fraction, sag */
 export type ShipPose = { nose: V3; yaw: number; pitch: number; burn: number; sag: number; visible: boolean };
-const cruise = (set: Scene, t: number): ShipPose => {
+const cruise = (set: Scene, t0: number): ShipPose => {
+  const t = t0 - SHOTS[SID[set] - 1].a / FPS;
   // circling the field in the afternoon, waiting out the storms: a slow pass from left to right behind the crowd
   const base: Record<string, [V3, number]> = {
-    est: [[-40 + 7 * t, 150, -170], 0.12], balloon: [[-60 + 7 * t, 132, -150], 0.1], helium: [[-90 + 7 * t, 120, -110], 0.08],
-    depot: [[-90 + 7 * t, 120, -110], 0.08], hydrogen: [[-70 + 7 * t, 100, -30], 0.05],
+    est: [[60 + 6 * t, 120, -150], 0], balloon: [[80 + 6 * t, 125, -140], 0], helium: [[40 + 6 * t, 95, -90], 0],
+    depot: [[40 + 6 * t, 95, -90], 0], hydrogen: [[60 + 6 * t, 70, -10], 0],
   };
   const [p, yaw] = base[set] ?? [[0, 150, -150], 0];
   return { nose: [p[0] + 0 * yaw, p[1], p[2]], yaw, pitch: 0, burn: 0, sag: 0, visible: true };
@@ -178,38 +179,38 @@ const shipPt = (sc: Scene, f: number, u: number, a = 0, k = 1) => hullPoint(ship
 // the kid with the balloon in the crowd, the window passengers jump from, the gondola, etc.
 export const KID_AT: V3 = [12, 0, 76];
 // shot 1 (hook): from the sand beyond the fence, low, the burning ship filling the frame; slow zoom
-const H1a = (f: number) => zoom([150, 2.2, 150], [-70, 70, 0], 50, pushK(f, 0, 0.0022));
+const H1a = (f: number) => zoom([110, 2, 110], [-130, 72, 6], 50, pushK(f, 0, 0.0022));
 // shot 1b ("most of the people on board survived"): people running out of the smoke toward the lens
-const H1b = (f: number) => dolly([-40, 2.0, 70], [-70, 6, 18], pushK(f, sa("hook2"), 0.0025), { fov: 46, roll: 0.03 });
+const H1b = (f: number) => dolly([-58, 1.7, 52], [-72, 4.5, 20], pushK(f, sa("hook2"), 0.0025), { fov: 50, roll: 0.03 });
 // shot 2 (establishing): aerial over the pine barrens and the hangar, the ship passing; then low in the crowd
-const E2a = (f: number) => zoom([260, 120, 240], [-40, 60, -150], 48, pushK(f, sa("est"), 0.0016));
-const E2b = (f: number) => dolly([60, 1.7, 110], [-60, 90, -160], pushK(f, F(25) - 3, 0.0018, 0.005, 30), { fov: 56 });
+const E2a = (f: number) => zoom([250, 70, -60], [-40, 100, -150], 50, pushK(f, sa("est"), 0.0016));
+const E2b = (f: number) => dolly([190, 1.7, 40], [-10, 110, -150], pushK(f, F(25) - 3, 0.0018, 0.005, 30), { fov: 55 });
 // shot 3 (party balloon): the kid at the fence with a red balloon, the ship high behind
 const B3a = (f: number) => dolly([KID_AT[0] + 2.2, 1.0, KID_AT[2] + 3.4], [KID_AT[0] - 0.4, 1.9, KID_AT[2] - 2], pushK(f, sa("balloon"), 0.002), { fov: 50 });
 const B3b = (f: number) => dolly([KID_AT[0] + 1.4, 0.6, KID_AT[2] + 2.6], [KID_AT[0] - 0.3, 3.0, KID_AT[2] - 2.5], pushK(f, F(47) - 3, 0.0022, 0.005, 30), { fov: 54, roll: -0.03 });
 // shot 4 (designed for helium): looking up at the hull
-const He4a = (f: number) => dolly([30, 1.8, 60], [-60, 100, -110], pushK(f, sa("helium"), 0.002), { fov: 50 });
+const He4a = (f: number) => dolly([170, 1.8, 30], [-20, 90, -90], pushK(f, sa("helium"), 0.002), { fov: 52 });
 // shot 5 (America's helium): the Navy officer at the helium cylinders, shaking his head
 const D5a = (f: number) => dolly([DEPOT[0] + 4.5, 1.7, DEPOT[2] + 7.5], [DEPOT[0] - 0.5, 1.6, DEPOT[2] - 0.5], pushK(f, sa("depot"), 0.0022, 0.005, 30), { fov: 42 });
 // shot 6 (hydrogen): under the belly as it passes low, then wider on "it burns"
-const Y6a = (f: number) => dolly([-150, 2, 40], [-140, 70, -30], pushK(f, sa("hydrogen"), 0.0022), { fov: 54, roll: 0.03 });
-const Y6b = (f: number) => dolly([-230, 3, 120], [-120, 85, -30], pushK(f, F(87) - 3, 0.002, 0.006, 30), { fov: 50 });
+const Y6a = (f: number) => dolly([-40, 2, 6], [-60, 65, -10], pushK(f, sa("hydrogen"), 0.0022), { fov: 62, roll: 0.03 });
+const Y6b = (f: number) => dolly([190, 3, 60], [-20, 70, -10], pushK(f, F(87) - 3, 0.002, 0.006, 30), { fov: 52 });
 // shot 7 (smoking room): inside the room, the steward at the airlock; closer on the electric lighter
-const S7a = (f: number) => dolly([ROOM[0] + 2.6, 1.55, ROOM[2] + 2.4], [ROOM[0] - 0.4, 1.35, ROOM[2] - 1.4], pushK(f, sa("smoke"), 0.0022), { fov: 46 });
+const S7a = (f: number) => dolly([ROOM[0] + 0.1, 1.6, ROOM[2] + 5.2], [ROOM[0] - 0.3, 1.3, ROOM[2] - 2], pushK(f, sa("smoke"), 0.0022), { fov: 50 });
 const S7b = (f: number) => dolly([ROOM[0] + 1.6, 1.5, ROOM[2] + 0.2], [ROOM[0] - 0.9, 1.4, ROOM[2] - 2.05], pushK(f, F(102) - 3, 0.002, 0.006, 26), { fov: 40, roll: 0.03 });
 // shot 8 (landing ropes): the nose above the ground crew, ropes falling
-const R8a = (f: number) => dolly([30, 2.0, 46], [-40, 60, 6], pushK(f, sa("ropes"), 0.002, 0.005, 30), { fov: 50 });
+const R8a = (f: number) => dolly([5, 1.7, 55], [-42, 30, 6], pushK(f, sa("ropes"), 0.002, 0.005, 30), { fov: 62 });
 // shot 9 (near the tail, a flame): close on the top of the hull ahead of the upper fin
-const L9a = (f: number) => zoom([-150, 40, 120], [-215, 98, 6], 22, pushK(f, sa("flame"), 0.0025, 0.006, 30));
+const L9a = (f: number) => zoom([-180, 60, 120], [-258, 92, 6], 20, pushK(f, sa("flame"), 0.0025, 0.006, 30));
 // shot 10 (fireball, tail sinks, nose hits the ground): from the crowd, wide
-const X10a = (f: number) => zoom([90, 1.8, 150], [-100, 55, 0], 52, pushK(f, sa("fire"), 0.0018));
+const X10a = (f: number) => { const m = shipPt("fire", f, 0.6); return zoom([90, 1.8, 120], [-120, 12 + 0.62 * m[1], 6], 54, pushK(f, sa("fire"), 0.0018)); };
 // shot 11 (luckily it sinks; people jump; ground crew runs in)
-const P11a = (f: number) => dolly([60, 2.2, 70], [-60, 18, 8], pushK(f, sa("escape"), 0.0018), { fov: 50, roll: -0.03 });
-const P11b = (f: number) => dolly([20, 1.8, 50], [-55, 6, 10], pushK(f, F(155) - 3, 0.002, 0.005, 30), { fov: 48 });
+const P11a = (f: number) => { const m = shipPt("escape", f, 0.6); return dolly([60, 2.2, 85], [-100, 6 + 0.5 * m[1], 6], pushK(f, sa("escape"), 0.0018), { fov: 52, roll: -0.03 }); };
+const P11b = (f: number) => zoom([-100, 2.5, 100], [-150, 14, 14], 50, pushK(f, F(151) - 3, 0.002, 0.005, 30));
 // shot 12 (36 died): quiet high wide over the smoking wreck at dusk
-const M12a = (f: number) => zoom([140, 60, 160], [-90, 0, 0], 44, pushK(f, sa("memorial"), 0.0012));
+const M12a = (f: number) => zoom([110, 45, 100], [-130, 0, 6], 46, pushK(f, sa("memorial"), 0.0012));
 // shot 13 (newsreels): behind the cameramen on their platform, the burning ship beyond
-const N13a = (f: number) => dolly([CAMS_PLAT[0] + 3.2, 3.6, CAMS_PLAT[2] + 4.8], [CAMS_PLAT[0] - 8, 9, CAMS_PLAT[2] - 30], pushK(f, sa("newsreel"), 0.0022), { fov: 46 });
+const N13a = (f: number) => zoom([CAMS_PLAT[0] + 6, 3.4, CAMS_PLAT[2] + 8], [-100, 32, 6], 60, pushK(f, sa("newsreel"), 0.0022));
 // shot 14 (today: helium): a modern blimp over the field on a clear day; crane up to the end title
 export const BLIMP: V3 = [-30, 70, -40];
 const Z14a = (f: number) => dolly([60, 1.8, 80], [-10, 40, -40], pushK(f, sa("today"), 0.0018), { fov: 50 });
@@ -227,12 +228,11 @@ const CAMS: Record<number, Key[]> = {
   [SID.ropes]: [{ f: sa("ropes"), s: R8a }],
   [SID.flame]: [{ f: sa("flame"), s: L9a }],
   [SID.fire]: [{ f: sa("fire"), s: X10a }],
-  [SID.escape]: [{ f: sa("escape"), s: P11a }, { f: F(155) - 3, cut: true, s: P11b }],
+  [SID.escape]: [{ f: sa("escape"), s: P11a }, { f: F(151) - 3, cut: true, s: P11b }],
   [SID.memorial]: [{ f: sa("memorial"), s: M12a }],
   [SID.newsreel]: [{ f: sa("newsreel"), s: N13a }],
   [SID.today]: [{ f: sa("today"), s: Z14a }, { f: F(190) - 3, dur: 40, s: Z14b }],
 };
-void shipPt;
 
 // impact kicks (time, strength): the fireball, the tail hitting the sand, the nose hitting the ground
 const KICKS: [number, number][] = [[W(130) - 0.03, 1.5], [W(133), 0.7], [W(137), 1.1], [T_FLAME, 0.35]];
@@ -257,17 +257,17 @@ export const camAt = (id: number, f: number): Cam => {
 export type Dof = { f: number; dur?: number; cInf: number; focus?: (f: number) => V3 };
 export const DOF: Dof[] = [
   { f: 0, cInf: 0 }, // hook: the ship stays readable
-  { f: sa("hook2"), cInf: 8, focus: () => [-44, 1.6, 58] },
+  { f: sa("hook2"), cInf: 8, focus: () => [-70, 1.6, 36] },
   { f: sa("est"), cInf: 0 },
   { f: sa("balloon"), cInf: 11, focus: () => [KID_AT[0], 1.1, KID_AT[2]] },
   { f: sa("helium"), cInf: 0 },
   { f: sa("depot"), cInf: 11, focus: () => [DEPOT[0] + 0.6, 1.6, DEPOT[2] + 1.6] },
   { f: sa("hydrogen"), cInf: 0 },
-  { f: sa("smoke"), cInf: 10, focus: () => [ROOM[0] - 0.4, 1.5, ROOM[2] - 0.9] },
+  { f: sa("smoke"), cInf: 8, focus: () => [ROOM[0] + 0.9, 1.2, ROOM[2] - 2.0] },
   { f: F(102) - 3, cInf: 12, focus: () => [ROOM[0] - 0.9, 1.4, ROOM[2] - 2.05] },
   { f: sa("ropes"), cInf: 0 },
   { f: sa("escape"), cInf: 0 },
-  { f: F(155) - 3, cInf: 7, focus: () => [-20, 1.6, 22] },
+  { f: F(151) - 3, cInf: 0 },
   { f: sa("memorial"), cInf: 0 },
   { f: sa("newsreel"), cInf: 9, focus: () => [CAMS_PLAT[0] + 0.6, 3.6, CAMS_PLAT[2] + 0.3] },
   { f: sa("today"), cInf: 0 },
@@ -285,6 +285,6 @@ export const focusAt = (id: number, f: number): V3 => {
 
 export type Fg = { a: number; b: number; kit: string; pos: V3; s?: number; yaw?: number };
 export const FOREGROUND: Fg[] = [
-  { a: sa("hook2"), b: sa("est"), kit: "plant_bushDetailed", pos: [-41.2, 0, 66.8], s: 1.1, yaw: 0.4 },
+  { a: sa("hook2"), b: sa("est"), kit: "plant_bushDetailed", pos: [-61.5, 0, 48.6], s: 1.1, yaw: 0.4 },
   { a: sa("today"), b: F(190) - 3, kit: "plant_bushDetailed", pos: [57.5, 0, 76.4], s: 1.1, yaw: 1.2 },
 ];

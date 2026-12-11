@@ -689,7 +689,7 @@ export const buildLakehurst = (root: THREE.Object3D, room: THREE.Object3D, kit: 
   // parked cars behind the crowd (simple 1930s sedans: body, cabin, wheels)
   const carCols = ["#2a2f3e", "#5a2a2a", "#2f4a3a", "#3a3530", "#1f2a44"];
   for (let i = 0; i < 26; i++) {
-    const cx = -120 + i * 9.5 + r() * 2, cz = 96 + (i % 2) * 7, c = carCols[i % 5];
+    const cx = -190 + i * 8 + r() * 2, cz = 100 + (i % 2) * 7, c = carCols[i % 5];
     if (inTheWay(cx - 2.6, cx + 2.6, 0, 1.9, cz - 1.2, cz + 1.2, true)) continue;
     const cm = lam("car" + c, () => ({ color: c }));
     b.add(boxGeo(V(cx - 2.4, 0.45, cz - 0.9), V(cx + 2.4, 1.15, cz + 0.9)), cm);
@@ -737,10 +737,10 @@ export const buildLakehurst = (root: THREE.Object3D, room: THREE.Object3D, kit: 
   rb.add(quad(V(rx - RW / 2 + 0.03, 0, rz - 0.6), V(rx - RW / 2 + 0.03, 0, rz - 1.7), V(rx - RW / 2 + 0.03, 2.15, rz - 1.7), V(rx - RW / 2 + 0.03, 2.15, rz - 0.6)), dl);
   // bench seats and a small table
   const leather = lam("leather", () => ({ color: "#3f5f8a" })), tw = lam("tableWood", () => ({ color: "#8a5a3c" }));
-  rb.add(boxGeo(V(rx + 0.6, 0, rz - RD / 2 + 0.05), V(rx + 2.9, 0.45, rz - RD / 2 + 0.7)), leather);
-  rb.add(boxGeo(V(rx + 0.6, 0.45, rz - RD / 2 + 0.05), V(rx + 2.9, 1.0, rz - RD / 2 + 0.25)), leather);
-  rb.add(new THREE.CylinderGeometry(0.42, 0.42, 0.05, 24).translate(rx + 1.4, 0.72, rz - 1.3), tw);
-  rb.add(new THREE.CylinderGeometry(0.05, 0.08, 0.72, 8).translate(rx + 1.4, 0.36, rz - 1.3), tw);
+  rb.add(boxGeo(V(rx - 0.2, 0, rz - RD / 2 + 0.05), V(rx + 2.1, 0.45, rz - RD / 2 + 0.7)), leather);
+  rb.add(boxGeo(V(rx - 0.2, 0.45, rz - RD / 2 + 0.05), V(rx + 2.1, 1.0, rz - RD / 2 + 0.25)), leather);
+  rb.add(new THREE.CylinderGeometry(0.42, 0.42, 0.05, 24).translate(rx + 1.5, 0.72, rz - 1.4), tw);
+  rb.add(new THREE.CylinderGeometry(0.05, 0.08, 0.72, 8).translate(rx + 1.5, 0.36, rz - 1.4), tw);
   // slanted window strip with the evening sky (an unlit painted panel)
   rb.add(quad(V(rx + RW / 2 - 0.03, 1.2, rz - 1.8), V(rx + RW / 2 - 0.03, 1.2, rz + 1.2), V(rx + RW / 2 - 0.03, 2.3, rz + 1.2), V(rx + RW / 2 - 0.03, 2.3, rz - 1.8)), new THREE.MeshBasicMaterial({ color: "#9cc4e6", fog: false }));
   rb.build(room);

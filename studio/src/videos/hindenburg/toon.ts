@@ -953,7 +953,7 @@ export const fxBlob = (p: Pen, col: string) => {
   g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
 };
 
-// ---------------- 1919 Boston cast (molasses short) ----------------
+// ---------------- 1919 Boston cast (molasses short; the 1937 crowd reuses these coats) ----------------
 /** wharf workers: flat caps, work jackets */
 export const worker = (v = 0): Outfit => ({
   jacket: ["#3f5f8a", "#6b4f3a", "#4f6b4a", "#7a3f38"][v % 4], pants: ["#3b3f52", "#4a4038"][v % 2], boots: "#3a2a22",
@@ -1032,3 +1032,83 @@ export const fxPlan = (p: Pen, stamped: number, signed: number) => {
     p.poly([[600, 318], [680, 318], [680, 342], [600, 342]], "#d8343a", 0);
   }
 };
+
+// ---------------- Lakehurst 1937 cast (Hindenburg short) ----------------
+export const NAVY: Outfit = { jacket: "#24365e", pants: "#24365e", boots: "#1e1a1c", hat: "sailor", buttons: "#f4f3ee" };
+export const sailor = (v = 0): Outfit => ({ ...NAVY, skin: SKINS[v % 4], jacket: v % 3 === 2 ? "#f4f3ee" : "#24365e", pants: v % 3 === 2 ? "#f4f3ee" : "#24365e" });
+export const OFFICER_N: Outfit = { jacket: "#1f2a44", pants: "#1f2a44", boots: "#1e1a1c", hat: "cap", cap: "#f4f3ee", buttons: "#e2c15a", moustache: "#3a2a1e", build: "stout", skin: SKINS[0] };
+export const STEWARD: Outfit = { jacket: "#f4f1ea", pants: "#22202a", boots: "#1e1a1c", hat: "hair", hair: "#3a2a20", buttons: "#c9a35a", skin: SKINS[2] };
+export const PASSENGER: Outfit = { jacket: "#5a4a6a", pants: "#3a3e48", boots: "#1e1a1c", hat: "hair", hair: "#6a4a2e", moustache: "#4a3426", skin: SKINS[1] };
+export const CAMERAMAN: Outfit = { jacket: "#6b4f3a", pants: "#3b3f52", boots: "#3a2a22", hat: "cap", cap: "#4a4a52", skin: SKINS[3] };
+export const KID37: Outfit = { jacket: "#2f6a9a", pants: "#3b3f52", boots: "#5a3b2a", hat: "cap", cap: "#e2453c", build: "kid", skin: SKINS[0] };
+
+/** a cartoon flame tongue on a 400 x 600 canvas: ink-edged orange outer, yellow inner, pale core; k = flicker frame */
+export const fxFlame = (p: Pen, k: number, seed: number) => {
+  const lick = (cx: number, base: number, w: number, h: number, ph: number, col: string, ol: number) => {
+    const pts: P2[] = [];
+    for (let i = 0; i <= 28; i++) {
+      const u = i / 28, a = u * Math.PI * 2;
+      // teardrop: wide round base, wavy sides, pointed top that sways
+      const y = base - h * (0.5 - 0.5 * Math.cos(a)) ** 0.9;
+      const side = Math.sin(a);
+      const taper = Math.sin(Math.PI * (0.5 - 0.5 * Math.cos(a))) ** 0.6;
+      const sway = (base - y) / h * 26 * Math.sin(ph + (base - y) / 90);
+      pts.push([cx + side * w * taper * (1 + 0.08 * Math.sin(ph * 2 + i)) + sway, y]);
+    }
+    p.poly(pts, col, ol);
+  };
+  const ph = k * 1.9 + seed * 2.3;
+  lick(200, 590, 170, 560, ph, "#ff6a1c", 12);
+  lick(205, 585, 118, 400 + 40 * Math.sin(ph), ph + 0.7, "#ffb02e", 0);
+  lick(208, 580, 62, 230 + 30 * Math.sin(ph * 1.3), ph + 1.3, "#fff1a0", 0);
+};
+/** a puff of smoke (soft, no ink) on a 400 x 400 canvas */
+export const fxSmoke = (p: Pen, seed: number, dark = 0.5) => {
+  const c = Math.round(70 + 90 * (1 - dark)), col = `rgb(${c},${c - 4},${c + 6})`, hi = `rgb(${c + 40},${c + 36},${c + 44})`;
+  for (let i = 0; i < 7; i++) {
+    const a = seed * 1.7 + i * 0.9, r = 70 + 30 * rnd(seed, i);
+    p.ell(200 + 95 * Math.cos(a) * rnd(seed, i + 9), 210 + 70 * Math.sin(a) * rnd(seed, i + 3), r, r * 0.86, col, 0);
+  }
+  for (let i = 0; i < 3; i++) p.ell(170 + 40 * i, 165 + 10 * (i % 2), 46, 34, hi, 0);
+};
+/** a party balloon on a string on a 200 x 600 canvas: balloon top at y 20, string end (hand) at y 590 */
+export const fxBalloon = (p: Pen, col: string, sway = 0) => {
+  const pts: P2[] = [];
+  for (let i = 0; i <= 12; i++) pts.push([100 + 6 * Math.sin(i * 0.8 + sway) * (i / 12), 200 + i * 32.5]);
+  p.stroke(pts, 5, INK);
+  p.ell(100, 110, 78, 92, col, 10);
+  p.poly([[88, 198], [112, 198], [100, 214]], col, 7);
+  p.ell(74, 78, 16, 26, "rgba(255,255,255,0.75)", 0, 0, 360, -20);
+};
+/** a liner in side view (four funnels) as a dashed ghost outline, on a 1600 x 400 canvas: the Titanic for scale */
+export const fxLiner = (p: Pen) => {
+  const g = p.g;
+  g.setLineDash([26, 18]);
+  const hull: P2[] = [[20, 250], [1580, 230], [1540, 370], [90, 370]];
+  p.path(hull, true); g.fillStyle = "rgba(255,255,255,0.28)"; g.fill(); g.lineWidth = 12; g.strokeStyle = "#ffffff"; g.stroke();
+  p.path([[260, 250], [1300, 238], [1300, 196], [260, 206]], true); g.stroke();
+  for (let i = 0; i < 4; i++) { const x = 430 + i * 190; p.path([[x, 206], [x + 70, 204], [x + 82, 70], [x + 12, 72]], true); g.fillStyle = "rgba(255,255,255,0.22)"; g.fill(); g.stroke(); }
+  g.setLineDash([]);
+};
+/** the smoking room's single electric lighter: a brass box on the wall with a glowing coil and its cord (300 x 400) */
+export const fxLighter = (p: Pen, glow: number) => {
+  p.poly(rrect(70, 60, 230, 250, 18), "#c9a046", 9);
+  p.poly(rrect(100, 90, 200, 150, 10), "#5a3b2a", 6);
+  for (let i = 0; i < 4; i++) p.arc(150, 120, 10 + i * 10, 8 + i * 4, 0, 360, 4, glow > 0.5 ? "#ff7a2a" : "#8a4a2a");
+  p.line([[150, 250], [140, 300], [170, 340], [150, 390]], "#2a2228", 10, false);
+  p.ell(150, 200, 22, 22, "#e8e0d0", 6);
+};
+/** a 1930s newsreel camera on a tripod, side view (400 x 600): box body, two film reels on top, lens */
+export const fxNewsCam = (p: Pen, reel: number) => {
+  for (const x of [130, 200, 270]) p.line([[200, 330], [x, 590]], "#5a3b2a", 10);
+  p.poly(rrect(110, 220, 300, 340, 14), "#2a2a30", 10);
+  p.poly([[300, 250], [370, 240], [370, 320], [300, 310]], "#3a3a42", 9);
+  p.ell(372, 280, 14, 40, "#9ab0c8", 6);
+  for (const [cx, cy] of [[160, 150], [260, 150]] as const) {
+    p.ell(cx, cy, 62, 62, "#3a3a42", 9);
+    for (let i = 0; i < 3; i++) { const a = reel + (i * Math.PI * 2) / 3; p.dot(cx + 34 * Math.cos(a), cy + 34 * Math.sin(a), 11, "#9a9aa4"); }
+    p.dot(cx, cy, 9, "#9a9aa4");
+  }
+};
+/** a cigarette with its glowing tip (120 x 40) */
+export const fxCig = (p: Pen) => { p.poly(rrect(8, 14, 100, 28, 5), "#f4f1ea", 4); p.poly(rrect(92, 14, 112, 28, 5), "#ff7a2a", 4); };
