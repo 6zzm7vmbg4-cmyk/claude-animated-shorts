@@ -306,9 +306,10 @@ const gunner = (cam: CamInfo, out: Stage, who: Role, gp: V3, dir: [number, numbe
 /** hook: the gunner on his crate, the emus standing in the wheat, staring */
 const hook = (cam: CamInfo, t: number, out: Stage) => {
   gunner(cam, out, R(2, DIG[0], "d0"), GUN_HOOK, [0, -1], t > W(6) - 0.2 ? "nervous" : "stern", 0.2);
-  for (let k = 0; k < 16; k++) {
-    const x = -7 + 20 * hh(k, 1), z = -11 - 22 * hh(k, 2);
-    if (Math.hypot(x - HOOK_EMU[0], z - HOOK_EMU[2]) < 2.2) continue;
+  for (let k = 0; k < 16; k++) { // in the cone the opening lens looks along, north of the fence
+    const sd = 13 + 13 * hh(k, 1), l = (hh(k, 2) - 0.5) * 0.42 * sd;
+    const x = 5.5 - 0.717 * sd + 0.697 * l, z = 1.2 - 0.697 * sd - 0.717 * l;
+    if (z > -8 || Math.hypot(x - HOOK_EMU[0], z - HOOK_EMU[2]) < 2.2) continue;
     if (k % 3) emu(cam, out, k, x, z, cam.pos.x - x, cam.pos.z - z, "stand", { expr: "stare" });
     else emuPeck(cam, out, k, x, z, hh(k, 3) - 0.5, 1);
   }
@@ -328,8 +329,8 @@ const invade = (cam: CamInfo, t: number, out: Stage) => {
 /** fence: emus stepping through the flattened fence into the wheat */
 const fence = (cam: CamInfo, t: number, out: Stage) => {
   const t0 = SHOTS[SID.fence - 1].a / FPS;
-  for (let k = 0; k < 9; k++) {
-    const x = -12.4 + 5 * hh(k, 1), v = 1.1 + 0.4 * hh(k, 2), z = 2.5 + 3 * hh(k, 3) - v * (t - t0) - k * 1.3;
+  for (let k = 0; k < 9; k++) { // through both ends of the gap, leaving the falling post in the middle clear
+    const x = (k % 2 ? -12.6 : -7.6) + 0.6 * hh(k, 1), v = 1.1 + 0.4 * hh(k, 2), z = -5.2 + 1.5 * hh(k, 3) - v * (t - t0) - k * 1.1;
     emuGo(cam, out, 10 + k, x, z, (hh(k, 4) - 0.5) * 0.3, -1, v);
   }
   for (let k = 0; k < 14; k++) emuPeck(cam, out, 30 + k, -22 + 26 * hh(k, 7), -10 - 14 * hh(k, 8), hh(k, 9) - 0.5, 0.4);
@@ -348,7 +349,8 @@ const farmers = (cam: CamInfo, t: number, out: Stage) => {
 /** arrive: the truck pulls up; the major stands on the tray among the crates */
 const arrive = (cam: CamInfo, t: number, out: Stage, stop = false) => {
   const x = stop ? TRUCK_STOP_X : truckArriveX(t), yaw = Math.PI;
-  const [mx, , mz] = tpt(x, 1.3, yaw, -1.75, 0, -0.45);
+  const [mx, , mz] = tpt(x, 1.3, yaw, -1.75, 0, stop ? 0.62 : -0.45);
+  if (stop) return; // the crates and guns alone
   stand(cam, out, MER, mx, 1.14, mz, { expr: "stern", look: -1, facing: -1 }, [], 1, false);
   const [gx, , gz] = tpt(x, 1.3, yaw, -2.45, 0, 0.5);
   out.places.push(person(cam, R(3, DIG[1], "d1"), gx, 1.14, gz, { side: false, mirror: false }, { mode: "sit", expr: "neutral", blink: lidAt(T0, 3) }, {}));
@@ -394,7 +396,7 @@ const chase = (cam: CamInfo, t: number, out: Stage) => {
   muzzle(out, t, shots, mx, my, mz, 0.6);
   shots.forEach((s0, k) => dustAt(out, t, s0 + 0.15, x + 22 + 10 * hh(k, 41), 0, CHASE_Z - 9 + 18 * hh(k, 42), 1.2)); // all misses
   for (let k = 0; k < 24; k++) {
-    const v = 12.6 + 2.6 * hh(k, 3), ex = x + 5 + 30 * hh(k, 1) + (v - 9) * (t - t0), ez = CHASE_Z - 7 + 14 * hh(k, 2) + 1.5 * Math.sin(t * 0.8 + k);
+    const v = 12.6 + 2.6 * hh(k, 3), ex = x + 6 + 22 * hh(k, 1) + (v - 9) * (t - t0), ez = CHASE_Z - 6 + 12 * hh(k, 2) + 1.5 * Math.sin(t * 0.8 + k);
     emuGo(cam, out, 400 + k, ex, ez, 1, 0, v, { expr: hh(k, 4) < 0.5 ? "deadpan" : "smug" });
   }
 };
@@ -413,7 +415,7 @@ const lookout = (cam: CamInfo, t: number, out: Stage) => {
   if (!shot || ts < 0.2) emu(cam, out, 600, RISE[0], RISE[2], cam.pos.x - RISE[0], cam.pos.z - RISE[2], "alert", { expr: shot ? "alarm" : "stare", dark: true }, top, false, 1.08);
   else emuGo(cam, out, 600, RISE[0] + 12 * (ts - 0.2), RISE[2] - 2 * (ts - 0.2), 1, -0.15, 12, { expr: "alarm", dark: true }, Math.max(0, top - 4 * (ts - 0.2)));
   const groups = 7;
-  for (let k = 0; k < 48; k++) {
+  for (let k = 0; k < 72; k++) {
     const g = k % groups, ga = (g / groups) * 6.283 + 0.4, r0 = 8 + 14 * hh(k, 1), a0 = -2.6 + 4.0 * hh(k, 2); // none in front of the low lens
     const x0 = RISE[0] + Math.cos(a0) * r0, z0 = RISE[2] + Math.sin(a0) * r0;
     const tk = ts - 0.15 - 0.3 * hh(k, 3);
@@ -436,8 +438,8 @@ const count = (cam: CamInfo, t: number, out: Stage) => {
     prop: writing ? ["pen", q(0.5 + 0.5 * Math.sin(t * 11), 8)] : undefined, look: writing ? 0 : 0 }, [W(145) - 0.1, W(150) - 0.1]);
   const n = q(clamp01((t - SHOTS[SID.count - 1].a / FPS) / 6), 20);
   out.fx.push({ key: `ledger${n}`, cw: 600, ch: 420, draw: (p) => fxLedger(p, n), x: TABLE[0] + 0.15, y: 0.81, z: TABLE[2] + 0.05, w: 0.6, h: 0.42, flat: true });
-  const ts = t - (W(152) - 1.2);
-  if (ts > 0) emuGo(cam, out, 700, TABLE[0] - 6.5 + 1.2 * ts, TABLE[2] - 5.0, 1, 0, 1.2, { expr: "smug" });
+  const ts = t - (W(152) - 1.0); // crosses behind the major, on the line of sight, on "per bird"
+  if (ts > 0) emuGo(cam, out, 700, TABLE[0] - 3.5 + 1.4 * ts, TABLE[2] - 6.6, 1, 0, 1.4, { expr: "smug" });
 };
 /** again: the paddock full of emus again; three small soldiers on the road */
 const again = (cam: CamInfo, t: number, out: Stage) => {
@@ -455,7 +457,7 @@ const tank = (cam: CamInfo, t: number, out: Stage) => {
   const t0 = SHOTS[SID.tank - 1].a / FPS;
   for (let k = 0; k < 14; k++) {
     const s0 = t0 + 0.2 + k * 0.28 + 0.1 * hh(k, 1), a = hh(k, 2) * 6.283, r = 1.0 + 1.8 * hh(k, 3);
-    dustAt(out, t, s0, Math.cos(a) * r, 0, tankEmuZ(s0) + Math.sin(a) * r * 0.6 - 0.6, 0.8 + 0.4 * hh(k, 4));
+    dustAt(out, t, s0, Math.cos(a) * r, 0, tankEmuZ(s0) + Math.sin(a) * r * 0.6 - 0.6, 1.1 + 0.5 * hh(k, 4));
   }
   for (let k = 0; k < 10; k++) emuPeck(cam, out, 910 + k, -14 + 28 * hh(k, 1), -14 - 20 * hh(k, 2), hh(k, 3) - 0.5, 0.4);
 };

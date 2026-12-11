@@ -1117,7 +1117,7 @@ export const emuSide = (p: Pen, o: EmuOpts) => {
     return { x: -S / 2 + S * s - (S / Math.PI) * Math.sin(two * s), h: lift * Math.sin(Math.PI * s) };
   };
   const bob = run ? 22 * Math.abs(Math.sin(two * phase)) : mode === "walk" ? 10 * Math.cos(2 * two * phase) : 0;
-  const hipX = run ? 300 : 290, hipY = (run ? 560 : 540) + (run ? -bob : bob);
+  const hipX = run ? 225 : 232, hipY = (run ? 560 : 540) + (run ? -bob : bob);
   const lean = run ? -0.22 : mode === "peck" ? -0.12 : 0;
   const legs = [foot(0.5), foot(0)];
   legs.forEach((L, i) => {
@@ -1148,8 +1148,8 @@ export const emuSide = (p: Pen, o: EmuOpts) => {
   // neck: S-curve from the chest to the head (head down to the ground when pecking, forward when running)
   const nb: P2 = [bx + 150, by - 50];
   const pk = mode === "peck" ? 1 : 0;
-  const head: P2 = pk ? [bx + 310, ground - 70] : run ? [bx + 320, by - 240] : mode === "alert" ? [bx + 205, by - 390] : [bx + 250, by - 320];
-  const ctrl: P2 = pk ? [bx + 300, by - 20] : run ? [bx + 270, by - 100] : mode === "alert" ? [bx + 150, by - 200] : [bx + 200, by - 150];
+  const head: P2 = pk ? [bx + 310, ground - 70] : run ? [bx + 285, by - 240] : mode === "alert" ? [bx + 205, by - 390] : [bx + 250, by - 320];
+  const ctrl: P2 = pk ? [bx + 300, by - 20] : run ? [bx + 245, by - 100] : mode === "alert" ? [bx + 150, by - 200] : [bx + 200, by - 150];
   const neck = curve(nb, ctrl, head, 14);
   p.line(neck, EMU_NECK, 40);
   p.clip(bp, () => p.line(neck.slice(0, 4), shade(EMU_NECK, 0.8), 40, false));
@@ -1232,9 +1232,13 @@ export const fxSmoke = (p: Pen, t: number) => {
 export const fxCase = (p: Pen) => { p.poly([[30, 50], [86, 50], [92, 70], [30, 70]], "#d9a63a", 6); p.ell(30, 60, 6, 10, "#b8862a", 4); };
 /** a little puff of red dust where a bullet lands, on a 300 x 300 canvas */
 export const fxDust = (p: Pen, t: number) => {
-  for (let i = 0; i < 4; i++) {
-    const a = rad(200 + i * 45), d = 20 + 70 * t, r = (26 + 12 * (i % 2)) * (1 - 0.5 * t);
-    p.ell(150 + d * Math.cos(a), 220 + d * 0.8 * Math.sin(a) - 40 * t, r, r * 0.85, `rgba(196,128,86,${(0.95 * (1 - t)).toFixed(3)})`, 0);
+  for (let i = 0; i < 7; i++) { // soft beige cloud lobes billowing up and out
+    const a = rad(190 + i * 26), d = 24 + 80 * t, r = (30 + 12 * (i % 3)) * (0.6 + 0.6 * t);
+    p.ell(150 + d * Math.cos(a), 230 + d * 0.9 * Math.sin(a) - 50 * t, r, r * 0.8, `rgba(226,196,152,${(0.92 * (1 - t) ** 1.3).toFixed(3)})`, 0);
+  }
+  if (t < 0.6) for (let i = 0; i < 7; i++) { // dirt specks thrown up
+    const a = rad(230 + i * 13), d = 40 + 200 * t;
+    p.dot(150 + d * Math.cos(a) * 0.8, 240 + d * Math.sin(a) + 160 * t * t, 7 * (1 - t), "#7a4a2c");
   }
 };
 /** a loose feather on a 200 x 200 canvas */

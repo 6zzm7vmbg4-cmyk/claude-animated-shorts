@@ -270,7 +270,7 @@ export class World {
     // ---- dust clouds behind the truck ----
     const dt = dustTex();
     for (let k = 0; k < 10; k++) {
-      const mat = new THREE.MeshLambertMaterial({ map: dt, transparent: true, depthWrite: false });
+      const mat = new THREE.MeshLambertMaterial({ map: dt, transparent: true, depthWrite: false, color: "#e9cfb0" });
       const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), mat); m.layers.set(NOINK); m.visible = false;
       this.dust.push({ m, mat, k: k / 10 }); R.add(m);
     }
@@ -303,7 +303,7 @@ export class World {
   private fx(i: number) { while (this.fxs.length <= i) this.fxs.push(new Fx(this.root)); return this.fxs[i]; }
 
   /** truck pose for the shot: position, heading (rad, 0 = +x), wheel speed (m/s), bounce amount, cargo / mounted gun */
-  private poseTruck(s: ShotDef, t: number) {
+  private poseTruck(s: ShotDef, t: number) { // (dust clouds only by day: against the low sun they read as glowing panels)
     const T = this.truck;
     let vis = true, x = 0, z = 0, yaw = 0, v = 0, bk = 0, cargo = false, mounted = false;
     switch (s.set) {
@@ -323,12 +323,12 @@ export class World {
     T.cargo.visible = cargo; T.gun.visible = mounted;
     // dust behind a moving truck
     for (const d of this.dust) {
-      d.m.visible = v > 1;
+      d.m.visible = v > 1 && s.set !== "home";
       if (!d.m.visible) continue;
       const u = (t * 1.6 + d.k) % 1, back = -Math.cos(yaw), side = Math.sin(yaw);
       d.m.position.set(x + back * (3.2 + u * 7), 0.5 + u * 1.4, z + side * (3.2 + u * 7) + (d.k - 0.5) * 1.5);
       const sz = 1.2 + u * 3.2; d.m.scale.set(sz, sz, 1);
-      d.mat.opacity = 0.7 * (1 - u) * Math.min(1, v / 6);
+      d.mat.opacity = 0.5 * (1 - u) * Math.min(1, v / 6);
     }
   }
 

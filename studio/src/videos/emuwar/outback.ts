@@ -4,6 +4,7 @@
 import * as THREE from "three";
 import { Batch, V, lam, boxGeo, quad, tri, house, Ray, setSight, inTheWay, corrugated } from "./build";
 import { ctex, rng, rep } from "./paint";
+import { NOINK as NOINK_LAYER } from "./ink";
 import { FENCE_Z, GAP_X0, GAP_X1, WHEAT, YARD, HOUSE, TANKSTAND, WINDPUMP, DAM, DAM_R, RISE, RISE_H, RISE_R, CAMP, TABLE } from "./story";
 
 const TAU = Math.PI * 2;
@@ -201,7 +202,10 @@ export const buildOutback = (root: THREE.Object3D, rays: Ray[]) => {
   b.add(bank, lam("bankT", () => ({ map: rep(paddockHD(), 2, 2), color: "#f0c8a0" })), new THREE.Matrix4().compose(V(DAM[0], -0.2, DAM[2]), new THREE.Quaternion(), V(DAM_R[0] + 2.2, 3, DAM_R[1] + 2.2)));
   b.add(new THREE.CircleGeometry(1, 48).rotateX(-Math.PI / 2), lam("damMud", () => ({ color: "#8a6a4a" })), new THREE.Matrix4().compose(V(DAM[0], 0.015, DAM[2]), new THREE.Quaternion(), V(DAM_R[0] + 1.5, 1, DAM_R[1] + 1.5)));
   // ---- the lookout rise, termite mounds ----
-  b.add(new THREE.SphereGeometry(1, 28, 12, 0, TAU, 0, Math.PI / 2), lam("rise", () => ({ map: rep(paddockHD(), 1.4, 1.4) })), new THREE.Matrix4().compose(V(RISE[0], 0, RISE[2]), new THREE.Quaternion(), V(RISE_R, RISE_H, RISE_R)));
+  { // the rise: no world ink (from above its rim reads as a drawn circle)
+    const rise = new THREE.Mesh(new THREE.SphereGeometry(1, 28, 12, 0, TAU, 0, Math.PI / 2), lam("rise", () => ({ map: rep(paddockHD(), 1.4, 1.4) })));
+    rise.position.set(RISE[0], 0, RISE[2]); rise.scale.set(RISE_R, RISE_H, RISE_R); rise.receiveShadow = true; rise.layers.set(NOINK_LAYER); root.add(rise);
+  }
   const mound = lam("mound", () => ({ color: "#b8693e" }));
   for (const [mx, mz, mh] of [[-24, 34, 1.4], [30, 48, 1.1], [-8, 86, 1.6], [44, 74, 1.2], [-70, 52, 1.3], [96, 70, 1.0], [12, 30, 0.9]] as const) {
     if (inTheWay(mx - 0.6, mx + 0.6, 0, mh, mz - 0.6, mz + 0.6, true)) continue;

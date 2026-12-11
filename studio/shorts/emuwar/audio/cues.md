@@ -1,0 +1,138 @@
+# Emu war short: sound cues
+
+Length 69.067 s (2072 frames). Integrated -16.1 LUFS, true peak -1.4 dBTP.
+
+-   0.00 s  dry wind (17.4 s)
+-   0.00 s  hook: insects (3.6 s)
+-   0.15 s  hook: gun bolt cocked
+-   0.35 s  hook: bolt back
+-   1.79 s  hook: emu thrum on 'against birds'
+-   3.57 s  invade: hundreds of feet (3.9 s)
+-   4.07 s  invade: emu thrums
+-   4.97 s  invade: emu thrums
+-   5.87 s  invade: emu thrums
+-   6.77 s  invade: emu thrums
+-   7.47 s  fence: feet (2.2 s)
+-   7.68 s  fence: pecking
+-   8.06 s  fence: pecking
+-   8.20 s  fence: post creaks
+-   8.36 s  fence: pecking
+-   8.74 s  fence: pecking
+-   8.90 s  fence: post hits the ground
+-   8.92 s  fence: wire twang
+-   9.04 s  fence: pecking
+-   9.39 s  fence: pecking
+-   9.63 s  farmers: birds (7.8 s)
+-  16.83 s  arrive: truck engine (3.5 s)
+-  18.17 s  arrive: brakes squeal
+-  18.87 s  arrive: truck settles
+-  20.37 s  bullets: idling (3.2 s)
+-  20.87 s  bullets: crate set down
+-  21.80 s  bullets: rounds rattle
+-  23.60 s  ambush: a thousand birds walking in (3.6 s)
+-  23.60 s  ambush: dam water (6.2 s)
+-  26.70 s  ambush: Lewis gun rounds
+-  26.81 s  ambush: Lewis gun rounds
+-  26.92 s  ambush: Lewis gun rounds
+-  26.95 s  cases tinkle
+-  27.03 s  ambush: Lewis gun rounds
+-  27.06 s  cases tinkle
+-  27.14 s  ambush: Lewis gun rounds
+-  27.17 s  cases tinkle
+-  27.20 s  ambush: emus scatter
+-  27.25 s  ambush: Lewis gun rounds
+-  27.28 s  cases tinkle
+-  27.36 s  ambush: Lewis gun rounds
+-  27.39 s  cases tinkle
+-  27.47 s  ambush: Lewis gun rounds
+-  27.50 s  cases tinkle
+-  27.58 s  ambush: Lewis gun rounds
+-  27.61 s  cases tinkle
+-  27.70 s  ambush: Lewis gun rounds
+-  27.72 s  cases tinkle
+-  27.81 s  ambush: Lewis gun rounds
+-  27.83 s  cases tinkle
+-  27.92 s  ambush: Lewis gun rounds
+-  27.95 s  cases tinkle
+-  28.03 s  ambush: Lewis gun rounds
+-  28.06 s  cases tinkle
+-  28.14 s  ambush: Lewis gun rounds
+-  28.17 s  cases tinkle
+-  28.25 s  ambush: Lewis gun rounds
+-  28.28 s  cases tinkle
+-  28.36 s  ambush: Lewis gun rounds
+-  28.39 s  cases tinkle
+-  28.48 s  ambush: JAM clack
+-  28.50 s  cases tinkle
+-  28.61 s  cases tinkle
+-  29.80 s  chase: emus running (5.5 s)
+-  29.80 s  chase: engine flat out, rattling (5.5 s)
+-  30.04 s  chase: truck bangs on ruts
+-  30.42 s  chase: shots
+-  30.49 s  chase: truck bangs on ruts
+-  30.54 s  chase: shots
+-  30.57 s  chase: misses
+-  30.69 s  chase: misses
+-  30.84 s  chase: truck bangs on ruts
+-  31.22 s  chase: truck bangs on ruts
+-  31.73 s  chase: truck bangs on ruts
+-  32.03 s  chase: truck bangs on ruts
+-  32.37 s  chase: shots
+-  32.45 s  chase: truck bangs on ruts
+-  32.47 s  chase: shots
+-  32.52 s  chase: misses
+-  32.57 s  chase: shots
+-  32.62 s  chase: misses
+-  32.72 s  chase: misses
+-  32.92 s  chase: truck bangs on ruts
+-  33.24 s  chase: truck bangs on ruts
+-  33.69 s  chase: shots
+-  33.72 s  chase: truck bangs on ruts
+-  33.79 s  chase: shots
+-  33.84 s  chase: misses
+-  33.94 s  chase: misses
+-  34.04 s  chase: truck bangs on ruts
+-  34.45 s  chase: truck bangs on ruts
+-  34.93 s  chase: truck bangs on ruts
+-  35.27 s  aim: wind (3.1 s)
+-  35.67 s  aim: bolt
+-  37.17 s  aim: emu thrum
+-  38.37 s  lookout: birds (stop at the shot) (2.1 s)
+-  38.37 s  lookout: wind (5.0 s)
+-  40.47 s  lookout: the first shot, far off
+-  40.62 s  lookout: the flock scatters
+-  40.72 s  lookout: echo
+-  43.40 s  count: evening crickets (12.2 s)
+-  43.70 s  count: pencil scratching
+-  52.84 s  count: one emu strolls past
+-  55.57 s  again/tank: wind (7.5 s)
+-  55.57 s  again: feet everywhere (2.7 s)
+-  58.40 s  tank: heavy calm emu steps
+-  58.46 s  tank: bullets kick up dirt
+-  58.67 s  tank: bullets kick up dirt
+-  58.85 s  tank: heavy calm emu steps
+-  59.02 s  tank: bullets kick up dirt
+-  59.28 s  tank: bullets kick up dirt
+-  59.30 s  tank: heavy calm emu steps
+-  59.58 s  tank: bullets kick up dirt
+-  59.75 s  tank: heavy calm emu steps
+-  59.84 s  tank: bullets kick up dirt
+-  60.16 s  tank: bullets kick up dirt
+-  60.20 s  tank: heavy calm emu steps
+-  60.43 s  tank: bullets kick up dirt
+-  60.65 s  tank: heavy calm emu steps
+-  60.70 s  tank: bullets kick up dirt
+-  60.99 s  tank: bullets kick up dirt
+-  61.10 s  tank: heavy calm emu steps
+-  61.25 s  tank: bullets kick up dirt
+-  61.52 s  tank: bullets kick up dirt
+-  61.55 s  tank: heavy calm emu steps
+-  61.76 s  tank: bullets kick up dirt
+-  62.00 s  tank: heavy calm emu steps
+-  62.11 s  tank: bullets kick up dirt
+-  62.45 s  tank: heavy calm emu steps
+-  62.90 s  tank: heavy calm emu steps
+-  63.03 s  home: dusk crickets (6.0 s)
+-  63.03 s  home: truck drives away (6.0 s)
+-  65.59 s  home: emu steps in
+-  66.56 s  home: final emu thrum

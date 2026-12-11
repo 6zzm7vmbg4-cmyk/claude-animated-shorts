@@ -39,12 +39,12 @@ const NOTES: Note[] = [
   // the army arrives
   { scene: "arrive", a: on(52), b: on(56) - 1, title: "Maj. G. P. W. Meredith", sub: "Royal Australian Artillery", x: 560, y: 330, tilt: -2,
     anchor: (t) => [truckArriveX(t) + 1.75, 2.9, 1.75] },
-  { scene: "arrive", a: on(56), b: end("arrive") - 1, title: "2 Lewis guns", sub: "+ 10,000 rounds", x: 560, y: 330, tilt: 3, anchor: [TRUCK_STOP_X + 1.0, 2.1, 1.3] },
+  { scene: "arrive", a: on(56), b: end("arrive") - 1, title: "2 Lewis guns", sub: "+ 10,000 rounds", x: 560, y: 330, tilt: 3 },
   { scene: "bullets", a: on(62), b: end("bullets") - 1, title: "10,000 bullets", sub: "vs ≈ 20,000 emus", x: 540, y: 340, tilt: -3, big: true },
   // the ambush
   { scene: "ambush", a: on(70), b: on(76) - 1, title: "4 NOV 1932", sub: "day 3: ambush at a dam", x: 540, y: 300, tilt: -3, big: true },
   { scene: "ambush", a: on(76), b: on(80) - 1, title: "1,000+ emus", x: 700, y: 520, tilt: 3, anchor: [86, 1.3, 8] },
-  { scene: "ambush", a: on(84), b: end("ambush") - 1, title: "JAMMED", sub: "after ≈ 12 birds", x: 700, y: 640, tilt: 4, big: true, anchor: [GUN_DAM[0] + 0.4, GUN_DAM[1] + 1.05, GUN_DAM[2] - 0.1] },
+  { scene: "ambush", a: on(84), b: end("ambush") - 1, title: "JAMMED", sub: "after ≈ 12 birds", x: 680, y: 330, tilt: 4, big: true, anchor: [GUN_DAM[0] + 0.4, GUN_DAM[1] + 1.05, GUN_DAM[2] - 0.1] },
   // the chase
   { scene: "chase", a: on(86), b: on(92) - 1, title: "gun on a truck", x: 330, y: 330, tilt: -3 },
   { scene: "chase", a: on(93), b: end("chase") - 1, title: "emus: up to 50 km/h", sub: "(31 mph)", x: 540, y: 320, tilt: 2, big: true },

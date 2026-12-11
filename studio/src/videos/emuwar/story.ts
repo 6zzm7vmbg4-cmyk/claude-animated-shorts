@@ -40,7 +40,7 @@ export const CAMP: V3 = [-46, 0, 20];
 export const TABLE: V3 = [-46, 0, 19.2];
 export const GUN_HOOK: V3 = [2.2, 0, -2.2]; // the Lewis gun of the opening, on the road edge, pointing north
 export const GUN_DAM: V3 = [63, 0.55, 36.2]; // the ambush gun on the dam bank, pointing east-north-east
-export const HOOK_EMU: V3 = [-3.2, 0, -11.5];
+export const HOOK_EMU: V3 = [-3.6, 0, -10.6];
 
 // ---------------- shots ----------------
 export type Light = "day" | "golden";
@@ -125,15 +125,15 @@ const A = (s: Scene) => SHOTS[SID[s] - 1].a;
 const F = WF;
 
 // 1 hook: low behind the gunner on the road edge, the emus standing in the wheat; then the emu's deadpan face
-const H1a = (f: number) => dolly([5.9, 1.2, 1.3], [2.5, 1.15, -2.7], pushK(f, 0, 0.0025), { fov: 46, roll: 0.03 });
+const H1a = (f: number) => dolly([5.5, 1.3, 1.2], [2.0, 1.05, -2.2], pushK(f, 0, 0.0025), { fov: 46, roll: 0.03 });
 const H1b = (f: number) => dolly([HOOK_EMU[0] + 0.35, 1.72, HOOK_EMU[2] + 2.5], [HOOK_EMU[0], 1.68, HOOK_EMU[2]], pushK(f, F(6) - 3, 0.003, 0.008, 30), { fov: 32 });
 // 2 invade: high over the scrub, the flocks streaming north across the road into the wheat
 const I2a = (f: number) => zoom([-14, 24, 50], [6, 0, -6], 44, pushK(f, A("invade"), 0.0016));
 // 3 fence: low at the broken fence; the post goes down on "flatten"
 const N3a = (f: number) => dolly([-5.2, 1.2, 3.8], [-10, 0.9, -8.5], pushK(f, A("fence"), 0.0025, 0.006, 30), { fov: 44, roll: -0.03 });
 // 4 farmers: three farmers in the fence gap looking at the ruined wheat (seen from the field); then the veteran close
-export const FARMERS: V3[] = [[-10, 0, -4.4], [-11.7, 0, -3.8], [-8.3, 0, -4.0]];
-const R4a = (f: number) => dolly([-7.8, 2.3, -11.5], [-10, 1.35, -4.4], pushK(f, A("farmers"), 0.0022), { fov: 40 });
+export const FARMERS: V3[] = [[-10, 0, -4.4], [-11.15, 0, -3.9], [-8.85, 0, -4.0]];
+const R4a = (f: number) => dolly([-9.4, 3.0, -11.6], [-10, 1.2, -4.1], pushK(f, A("farmers"), 0.0022), { fov: 40 });
 const R4b = (f: number) => dolly([-9.3, 1.62, -8.0], [-10, 1.55, -4.4], pushK(f, F(39) - 3, 0.0022, 0.006, 28), { fov: 34, roll: 0.03 });
 const R4c = (f: number) => dolly([-9.4, 1.6, -7.6], [-10, 1.55, -4.4], pushK(f, F(49) - 3, 0.002, 0.007, 26), { fov: 32, roll: 0.035 });
 // 5 arrive: the army truck comes along the road and stops by the farmers
@@ -141,18 +141,18 @@ const V5a = (f: number) => dolly([-13.5, 1.55, 7.2], [-3, 1.5, 0], pushK(f, A("a
 // 6 bullets: the crates and the two guns on the tray
 const B6a = (f: number) => dolly([-0.8, 2.7, 4.6], [-2.6, 1.7, 1.3], pushK(f, A("bullets"), 0.0025, 0.005, 30), { fov: 40, roll: -0.03 });
 // 7 ambush: behind the gunners on the dam bank; the emus walk in; closer on "fires"
-const M7a = (f: number) => dolly([58.5, 2.4, 45.5], [67, 0.9, 33], pushK(f, A("ambush"), 0.0018), { fov: 44 });
-const M7b = (f: number) => dolly([63.9, 1.35, 41.2], [62.9, 1.05, 36.3], pushK(f, F(80) - 3, 0.002, 0.006, 30), { fov: 44, roll: 0.035 });
+const M7a = (f: number) => dolly([58.0, 2.3, 44.0], [66.0, 0.9, 32.5], pushK(f, A("ambush"), 0.0018), { fov: 44 });
+const M7b = (f: number) => dolly([64.3, 1.35, 41.1], [63.15, 1.05, 36.15], pushK(f, F(80) - 3, 0.002, 0.006, 30), { fov: 50, roll: 0.035 });
 // 8 chase: tracking beside the truck across the paddock; then from ahead, the truck falling behind
-const C8a = (f: number) => { const x = chaseTruckX(T(f)); return { pos: [x + 1, 2.0, CHASE_Z + 9.5] as V3, look: [x + 3, 1.3, CHASE_Z] as V3, fov: 46, roll: 0.03 }; };
-const C8b = (f: number) => { const x = chaseTruckX(T(F(91) - 3)) + 26 + 11 * (T(f) - W(91)); return { pos: [x, 1.4, CHASE_Z + 5.5] as V3, look: [x - 12, 1.3, CHASE_Z - 0.5] as V3, fov: 44, roll: -0.03 }; };
+const C8a = (f: number) => { const x = chaseTruckX(T(f)); return { pos: [x - 9, 3.0, CHASE_Z + 5.5] as V3, look: [x + 4.5, 1.2, CHASE_Z - 1] as V3, fov: 46, roll: 0.03 }; };
+const C8b = (f: number) => { const x = chaseTruckX(T(F(91) - 3)) + 58 + 13 * (T(f) - W(91)); return { pos: [x, 1.4, CHASE_Z + 5.5] as V3, look: [x - 12, 1.3, CHASE_Z - 0.5] as V3, fov: 44, roll: -0.03 }; };
 // 9 aim: the gunner on the stopped truck, a six-foot emu staring back
 export const AIM_TRUCK: V3 = [20, 0, 18];
 export const AIM_EMU: V3 = [27, 0, 9.5];
-const G9a = (f: number) => dolly([29.8, 1.5, 7.7], [AIM_TRUCK[0], 1.7, AIM_TRUCK[2]], pushK(f, A("aim"), 0.002, 0.005, 30), { fov: 40 });
+const G9a = (f: number) => dolly([29.1, 1.5, 2.2], [23.5, 1.6, 13.8], pushK(f, A("aim"), 0.002, 0.005, 30), { fov: 40 });
 // 10 lookout: low under the rise, the lookout against the sky; then high, the flock splitting up
 const L10a = (f: number) => dolly([RISE[0] - 6, 0.5, RISE[2] + 16], [RISE[0], RISE_H + 1.4, RISE[2]], pushK(f, A("lookout"), 0.0022), { fov: 34, roll: 0.03 });
-const L10b = (f: number) => zoom([RISE[0] - 8, 24, RISE[2] + 34], [RISE[0], 0, RISE[2] - 2], 46, pushK(f, F(120) - 3, 0.0012));
+const L10b = (f: number) => zoom([RISE[0] - 6, 32, RISE[2] + 30], [RISE[0], 0, RISE[2] - 3], 46, pushK(f, F(120) - 3, 0.0012));
 // 11 count (golden): Meredith at his camp table; the heap of spent cases; back on him for "per bird"
 const K11a = (f: number) => dolly([TABLE[0] + 2.3, 1.55, TABLE[2] + 3.1], [TABLE[0], 1.15, TABLE[2]], pushK(f, A("count"), 0.0022), { fov: 40 });
 const K11b = (f: number) => dolly([TABLE[0] - 1.9, 0.9, TABLE[2] + 1.6], [TABLE[0] - 2.7, 0.25, TABLE[2] - 0.1], pushK(f, F(138) - 3, 0.0022, 0.006, 26), { fov: 38, roll: -0.03 });
