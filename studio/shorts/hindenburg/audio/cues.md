@@ -1,0 +1,75 @@
+# Hindenburg short: sound cues
+
+Length 69.167 s (2075 frames). Integrated -16.3 LUFS, true peak -1.3 dBTP.
+
+-   0.00 s  hook: fire roar (7.7 s)
+-   0.05 s  hook: whoomp
+-   0.68 s  hook: crowd gasps
+-   1.59 s  hook: crowd gasps
+-   2.28 s  hook: crowd gasps
+-   3.27 s  hook: crowd gasps
+-   5.10 s  hook2: running feet
+-   5.37 s  hook2: running feet
+-   5.64 s  hook2: running feet
+-   5.91 s  hook2: running feet
+-   6.18 s  hook2: running feet
+-   6.45 s  hook2: running feet
+-   6.72 s  hook2: running feet
+-   6.99 s  hook2: running feet
+-   7.26 s  hook2: running feet
+-   7.53 s  hook2: running feet
+-   7.70 s  airship engines overhead (22.1 s)
+-   7.70 s  breeze over the field (22.1 s)
+-   7.70 s  crowd murmur (13.9 s)
+-  18.09 s  balloon rubber squeak (tug up)
+-  23.90 s  head shake
+-  28.97 s  it burns: whoomp
+-  29.83 s  smoke: engines through the hull (4.3 s)
+-  31.99 s  airlock door
+-  32.95 s  lighter click
+-  33.03 s  lighter coil hiss
+-  34.17 s  drizzle (5.2 s)
+-  34.17 s  engines idling (5.2 s)
+-  34.47 s  distant thunder
+-  36.63 s  rope hits the sand
+-  36.73 s  second rope
+-  38.36 s  the first flame (small whump)
+-  39.32 s  fire roar (14.3 s)
+-  41.99 s  FIREBALL whoomp
+-  41.99 s  fireball rush
+-  42.36 s  crowd screams
+-  42.73 s  crowd screams
+-  43.10 s  frame groans as the tail sinks
+-  43.31 s  crowd screams
+-  43.40 s  tail hits the sand
+-  43.57 s  crowd screams
+-  44.11 s  crowd screams
+-  44.14 s  NOSE HITS THE GROUND
+-  44.22 s  frame crumples
+-  44.57 s  crowd screams
+-  50.91 s  jumper lands
+-  51.29 s  jumper lands
+-  51.54 s  crew running in
+-  51.54 s  crew shout
+-  51.67 s  jumper lands
+-  51.74 s  crew running in
+-  51.94 s  crew running in
+-  52.05 s  jumper lands
+-  52.14 s  crew running in
+-  52.34 s  crew running in
+-  52.43 s  jumper lands
+-  52.54 s  crew running in
+-  52.74 s  crew running in
+-  52.81 s  jumper lands
+-  52.94 s  crew running in
+-  53.14 s  crew running in
+-  53.34 s  crew running in
+-  53.54 s  crew running in
+-  53.67 s  dusk wind (5.1 s)
+-  53.67 s  embers (5.1 s)
+-  53.74 s  crew running in
+-  58.77 s  fire beyond (3.7 s)
+-  58.77 s  newsreel cameras cranking (3.7 s)
+-  62.43 s  birds today (6.7 s)
+-  62.43 s  blimp engine hum (6.7 s)
+-  62.43 s  breeze (6.7 s)
