@@ -285,6 +285,5 @@ export const focusAt = (id: number, f: number): V3 => {
 
 export type Fg = { a: number; b: number; kit: string; pos: V3; s?: number; yaw?: number };
 export const FOREGROUND: Fg[] = [
-  { a: sa("hook2"), b: sa("est"), kit: "plant_bushDetailed", pos: [-61.5, 0, 48.6], s: 1.1, yaw: 0.4 },
-  { a: sa("today"), b: F(190) - 3, kit: "plant_bushDetailed", pos: [57.5, 0, 76.4], s: 1.1, yaw: 1.2 },
+  // none: a bush cut by the frame edge read as a green ball (readability trap)
 ];
