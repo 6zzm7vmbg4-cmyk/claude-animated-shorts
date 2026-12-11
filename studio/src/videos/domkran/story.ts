@@ -238,8 +238,8 @@ const CAMS: Record<number, Key[]> = {
 };
 
 // impact kicks (time, strength): the crane's last stone, the poke at the rotten wood, the jib landing, the halves meeting
-export const JIB_LAND = W(85) + 0.25;
-const KICKS: [number, number][] = [[W(47), 0.4], [W(81), 0.6], [W(85) - 0.04, 0.9], [W(95), 0.5], [W(136), 0.4]];
+export const JIB_LAND = W(82) + 1.2;
+const KICKS: [number, number][] = [[W(47), 0.4], [W(81) - 2 / FPS, 0.6], [JIB_LAND, 0.9], [W(95), 0.5], [W(137) - 2 / FPS, 0.4]];
 export const kickAt = (t: number) => {
   let a = 0;
   for (const [t0, g] of KICKS) {

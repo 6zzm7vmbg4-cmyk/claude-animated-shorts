@@ -1,0 +1,173 @@
+# Domkran short: sound cues
+
+Length 67.500 s (2025 frames). Integrated -16.1 LUFS, true peak -1.2 dBTP.
+
+-   0.00 s  hook: far birds (5.6 s)
+-   0.00 s  hook: high wind (5.6 s)
+-   1.20 s  hook: crane creak
+-   3.10 s  hook: crane creak
+-   4.60 s  hook: crane creak
+-   5.57 s  found: air (4.5 s)
+-   5.57 s  found: murmur (4.5 s)
+-   5.57 s  found: chisel / mallet
+-   5.65 s  found: chisel / mallet
+-   5.77 s  found: priests' steps
+-   5.84 s  found: chisel / mallet
+-   6.02 s  found: chisel / mallet
+-   6.10 s  found: chisel / mallet
+-   6.29 s  found: chisel / mallet
+-   6.39 s  found: priests' steps
+-   6.48 s  found: chisel / mallet
+-   6.56 s  found: chisel / mallet
+-   6.69 s  found: bell
+-   6.75 s  found: chisel / mallet
+-   6.93 s  found: chisel / mallet
+-   7.01 s  found: priests' steps
+-   7.01 s  found: chisel / mallet
+-   7.20 s  found: chisel / mallet
+-   7.39 s  found: chisel / mallet
+-   7.47 s  found: chisel / mallet
+-   7.63 s  found: priests' steps
+-   7.65 s  found: chisel / mallet
+-   7.84 s  found: chisel / mallet
+-   7.92 s  found: chisel / mallet
+-   8.11 s  found: chisel / mallet
+-   8.25 s  found: priests' steps
+-   8.30 s  found: chisel / mallet
+-   8.38 s  found: chisel / mallet
+-   8.56 s  found: chisel / mallet
+-   8.75 s  found: chisel / mallet
+-   8.83 s  found: chisel / mallet
+-   8.87 s  found: priests' steps
+-   9.02 s  found: chisel / mallet
+-   9.20 s  found: chisel / mallet
+-   9.29 s  found: chisel / mallet
+-   9.47 s  found: chisel / mallet
+-   9.49 s  found: priests' steps
+-   9.66 s  found: chisel / mallet
+-   9.74 s  found: chisel / mallet
+-   9.93 s  found: chisel / mallet
+-  10.03 s  climb: tower wind (4.0 s)
+-  10.13 s  climb: treadwheel creak
+-  10.33 s  climb: ratchet
+-  10.58 s  climb: treadwheel creak
+-  11.03 s  climb: treadwheel creak
+-  11.23 s  climb: ratchet
+-  11.48 s  climb: treadwheel creak
+-  11.93 s  climb: treadwheel creak
+-  12.13 s  climb: ratchet
+-  12.38 s  climb: treadwheel creak
+-  12.83 s  climb: rope + jib strain
+-  12.83 s  climb: treadwheel creak
+-  13.03 s  climb: ratchet
+-  13.28 s  climb: treadwheel creak
+-  13.67 s  climb: stone arrives
+-  13.73 s  climb: treadwheel creak
+-  13.93 s  climb: ratchet
+-  14.04 s  stop: hammering
+-  14.20 s  stop: hammering
+-  14.32 s  stop: hammering
+-  14.49 s  stop: hammering
+-  14.66 s  stop: hammering
+-  14.78 s  stop: hammering
+-  14.95 s  stop: hammering
+-  15.11 s  stop: hammering
+-  15.23 s  stop: hammering
+-  15.40 s  stop: hammering
+-  15.55 s  stop: wind takes over (1.2 s)
+-  15.70 s  stop: tools dropped
+-  15.83 s  stop: tools dropped
+-  15.96 s  stop: tools dropped
+-  16.77 s  centuries: wind (7.6 s)
+-  19.68 s  crane creaks
+-  20.72 s  crane creaks
+-  21.13 s  years: birds (3.3 s)
+-  21.24 s  years: bell 1573
+-  22.85 s  years: bell 1773
+-  24.40 s  inspect: wind (4.2 s)
+-  24.60 s  inspect: knock on the post
+-  25.50 s  inspect: knock on the post
+-  26.40 s  inspect: knock on the post
+-  27.30 s  inspect: knock on the post
+-  27.87 s  ROTTEN: crack
+-  27.90 s  rotten: crumbles
+-  28.12 s  inspector: oh
+-  28.57 s  square murmur (3.6 s)
+-  28.62 s  jib lowered: creak
+-  29.07 s  jib: whoosh
+-  29.87 s  JIB LANDS
+-  29.87 s  jib: wood knock
+-  30.74 s  lucky: phew
+-  32.17 s  furious crowd (2.6 s)
+-  32.37 s  furious: shouts
+-  32.82 s  furious: shouts
+-  33.27 s  furious: shouts
+-  33.72 s  furious: shouts
+-  34.17 s  furious: shouts
+-  34.83 s  new jib: creak
+-  35.49 s  new jib: knock into place
+-  36.34 s  empty site: wind (2.8 s)
+-  37.88 s  empty: a bird
+-  39.10 s  bookmark: evening birds (3.6 s)
+-  39.40 s  page turn
+-  42.80 s  attic: floorboard
+-  43.00 s  attic: parchment rustle
+-  44.50 s  attic: parchment rustle
+-  46.61 s  plan half flies in
+-  47.11 s  halves join
+-  47.83 s  1842: applause (2.7 s)
+-  47.93 s  1842: hammers
+-  47.93 s  1842: hurrah
+-  48.06 s  1842: hammers
+-  48.19 s  1842: hammers
+-  48.32 s  1842: hammers
+-  48.45 s  1842: hammers
+-  48.46 s  1842: hammers
+-  48.56 s  1842: hammers
+-  48.76 s  1842: hammers
+-  48.82 s  1842: hammers
+-  48.90 s  1842: hammers
+-  48.91 s  1842: hammers
+-  48.99 s  1842: hammers
+-  49.18 s  1842: hammers
+-  49.26 s  1842: hammers
+-  49.33 s  1842: hammers
+-  49.47 s  1842: hammers
+-  49.52 s  1842: hammers
+-  49.64 s  1842: hammers
+-  49.77 s  1842: hammers
+-  49.84 s  1842: hammers
+-  49.92 s  1842: hammers
+-  50.09 s  1842: hammers
+-  50.23 s  1842: hammers
+-  50.26 s  1842: hammers
+-  50.36 s  1842: hammers
+-  50.49 s  1842: hammers
+-  50.67 s  1868: mallets
+-  51.17 s  1868: mallets
+-  51.67 s  1868: mallets
+-  52.00 s  1868: timber lowered
+-  52.17 s  1868: mallets
+-  52.51 s  1868: timber lowered
+-  52.67 s  1868: mallets
+-  53.00 s  1868: timber lowered
+-  53.03 s  souvenir: square (2.2 s)
+-  53.23 s  souvenir: box tap
+-  55.23 s  1880: applause (6.5 s)
+-  55.33 s  1880: bells
+-  55.63 s  1880: hurrah
+-  56.08 s  1880: bells
+-  56.83 s  1880: bells
+-  56.83 s  1880: hurrah
+-  57.58 s  1880: bells
+-  58.33 s  1880: bells
+-  59.08 s  1880: bells
+-  59.57 s  spire: high wind (3.7 s)
+-  59.83 s  1880: bells
+-  60.58 s  1880: bells
+-  61.33 s  1880: bells
+-  62.08 s  1880: bells
+-  62.83 s  1880: bells
+-  63.23 s  end: birds (4.3 s)
+-  63.58 s  1880: bells
+-  64.68 s  bookmark pulled out
