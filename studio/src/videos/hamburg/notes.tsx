@@ -30,9 +30,10 @@ const NOTES: Note[] = [
   { scene: "est", a: on(13) + 4, b: on(18) - 4, title: "WILHELMSBURG", sub: "behind the Elbe dike", x: 560, y: 330, tilt: -3 },
   { scene: "est", a: on(20), b: end("est") - 1, title: "RIVER ELBE", sub: "storm surge", x: 600, y: 330, tilt: 2, anchor: [14, 3.8, -26] },
   // funnel
-  { scene: "funnel", a: on(34), b: on(38) - 4, title: "NORTH SEA", sub: "wide", x: 300, y: 380, tilt: -3, anchor: [T[0] - 1.8, T[1] + 0.1, T[2]] },
-  { scene: "funnel", a: on(38) + 2, b: end("funnel") - 1, title: "HAMBURG", sub: "narrow", x: 720, y: 360, tilt: 3, anchor: [T[0] + 1.95, T[1] + 0.2, T[2]] },
-  { scene: "funnel", a: on(46), b: end("funnel") - 1, title: "water piles up", x: 400, y: 1560, tilt: -2 },
+  { scene: "funnel", a: on(29), b: on(38) - 4, title: "ELBE", sub: "model on the sand table", x: 330, y: 300, tilt: -3 },
+  { scene: "funnel", a: on(34), b: on(38) - 4, title: "NORTH SEA", sub: "wide", x: 300, y: 1560, tilt: -3, anchor: [T[0] - 1.5, T[1] + 0.1, T[2] + 0.3] },
+  { scene: "funnel", a: on(38) + 2, b: end("funnel") - 1, title: "HAMBURG", sub: "narrow", x: 540, y: 330, tilt: 3, anchor: [T[0] + 2.0, T[1] + 0.25, T[2]] },
+  { scene: "funnel", a: on(46), b: end("funnel") - 1, title: "water piles up", x: 520, y: 1600, tilt: -2 },
   // huts
   { scene: "huts", a: on(52), b: on(60) - 4, title: "garden hut", sub: "post-war home", x: 330, y: 330, tilt: -3, anchor: [H0[0] - 1, 2.0, H0[2] + 1.7] },
   { scene: "huts", a: on(61), b: end("huts") - 1, title: "DIKE", sub: "≈ 5.7 m high", x: 700, y: 330, tilt: 3, anchor: [-2, DIKE_H + 0.3, -6.5] },

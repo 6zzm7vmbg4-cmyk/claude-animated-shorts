@@ -186,7 +186,8 @@ export class World {
           .replace("#include <begin_vertex>", `#include <begin_vertex>
             vec3 wq = (modelMatrix * vec4(transformed, 1.0)).xyz;
             transformed.y += ${chopK.toFixed(2)} * wChop * (0.55 * sin(wq.x * 0.35 + wq.z * 0.2 + wTime * 2.1) + 0.35 * sin(wq.z * 0.6 - wq.x * 0.15 - wTime * 2.9) + 0.2 * sin(wq.x * 1.3 + wTime * 4.0));`)
-          .replace("#include <project_vertex>", "#include <project_vertex>\nvWP = (modelMatrix * vec4(transformed, 1.0)).xyz;");
+          .replace("#include <project_vertex>", "#include <project_vertex>\nvWP = (modelMatrix * vec4(transformed, 1.0)).xyz;\nvWN = normalize(mat3(modelMatrix) * objectNormal);")
+          .replace("varying vec3 vWP;", "varying vec3 vWP;\nvarying vec3 vWN;");
         sh.fragmentShader = sh.fragmentShader.replace("#include <common>", WATER_DECL).replace("#include <map_fragment>", WATER_COL)
           .replace("#include <lights_fragment_begin>", "float sunVis = 1.0;\n" + LFB)
           .replace("#include <lights_fragment_end>", "#include <lights_fragment_end>\n  reflectedLight.directDiffuse = diffuseColor.rgb * mix(wShade, vec3(1.0), sunVis);\n  reflectedLight.indirectDiffuse = vec3(0.0);");
@@ -259,8 +260,8 @@ export class World {
       R.add(land);
       // a little model city block at the narrow end
       for (let i = 0; i < 6; i++) {
-        const bx = x1 - 0.25 - (i % 3) * 0.22, bz = T[2] + (i < 3 ? 1 : -1) * (0.38 + (i % 2) * 0.2), h = 0.1 + (i % 3) * 0.05;
-        const blk = new THREE.Mesh(new THREE.BoxGeometry(0.16, h, 0.16).translate(bx, top + h / 2, bz), lam("modelHouse", () => ({ color: "#c47a5c" })));
+        const bx = x1 - 0.18 - (i % 3) * 0.14, bz = T[2] + (i < 3 ? 1 : -1) * (0.3 + (i % 2) * 0.14), h = 0.06 + (i % 3) * 0.03;
+        const blk = new THREE.Mesh(new THREE.BoxGeometry(0.1, h, 0.1).translate(bx, top + h / 2, bz), lam("modelHouse", () => ({ color: "#c47a5c" })));
         blk.castShadow = true; R.add(blk);
       }
       this.tGeo = new THREE.BufferGeometry();
@@ -502,6 +503,7 @@ const SUN_SHOT: Partial<Record<string, { az?: number; el?: number }>> = {
 
 const WATER_DECL = `#include <common>
 varying vec3 vWP;
+varying vec3 vWN;
 uniform vec3 wNearC, wMidC, wFarC, wCrest, wTrough, wGlint, wShade;
 uniform sampler2D wNearTex, wFarTex;
 uniform float wTime;`;
@@ -516,5 +518,7 @@ const WATER_COL = `
   wc = mix(wc, wTrough, mk.g * 0.6);
   wc = mix(wc, wCrest, mk.r * 0.8);
   wc = mix(wc, wGlint, mk.b * (0.3 + 0.5 * wf));
+  float stp = smoothstep(0.93, 0.6, normalize(vWN).y);
+  wc = mix(wc, mix(wCrest, vec3(1.0), 0.3) * (0.85 + 0.3 * mk.r), stp * 0.85);
   diffuseColor.rgb = wc;`;
 export { SID };

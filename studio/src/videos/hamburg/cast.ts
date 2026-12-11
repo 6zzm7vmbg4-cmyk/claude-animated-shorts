@@ -12,6 +12,7 @@ import {
   FPS, SHOTS, SID, V3, W, TBR, HUT0, HUT_RIDGE, DIKE_H, BREACHES, TABLE_C, DESK, sAt, smooth, clamp01, breachK, riverAt, helisAt,
 } from "./story";
 import { LIGHTS } from "./lights";
+import { HUT_LIST } from "./build";
 import { NOINK } from "./ink";
 import { cardShade, blobMaterial, CARD_K } from "./cardshade";
 
@@ -275,9 +276,9 @@ const H0 = HUT0, RIDGE = HUT_RIDGE - 0.08;
 
 // ---- the scenes ----
 /** hook / morning: the family on the ridge of their drowned hut */
-const roofFamily = (cam: CamInfo, t: number, out: Stage, mood: "night" | "cold" | "rescue") => {
+const roofFamily = (cam: CamInfo, t: number, out: Stage, mood: "night" | "cold" | "rescue", father = true) => {
   const shiver = mood === "cold" ? 0.012 * Math.sin(t * 55) : 0;
-  stand(cam, out, R(1, FOLK[0], "f0"), H0[0] - 1.1 + shiver, RIDGE, H0[2], { expr: mood === "rescue" ? "relief_open" : "nervous", wave: mood === "rescue" ? q(0.5 + 0.5 * Math.sin(t * 7), 10) : undefined, look: mood === "night" ? 1 : 0 }, [], 1, false);
+  if (father) stand(cam, out, R(1, FOLK[0], "f0"), H0[0] - 1.1 + shiver, RIDGE, H0[2], { expr: mood === "rescue" ? "relief_open" : "nervous", wave: mood === "rescue" ? q(0.5 + 0.5 * Math.sin(t * 7), 10) : undefined, look: mood === "night" ? 1 : 0 }, [], 1, false);
   stand(cam, out, R(2, { ...FOLK[1], dress: "#5a6a8a" }, "f1b"), H0[0] + 0.1 - shiver, RIDGE, H0[2], { expr: mood === "rescue" ? "smile" : "pained", headTilt: -4 }, [], 1, false);
   stand(cam, out, R(3, KID62, "kid"), H0[0] + 0.95, RIDGE, H0[2], { expr: mood === "rescue" ? "grin" : "nervous", up: mood === "rescue" ? q(0.6 + 0.4 * Math.sin(t * 9), 10) : undefined, facing: -1 }, [], 0.72, false);
   if (mood === "night") out.fx.push({ key: "beam", cw: 1000, ch: 400, draw: fxBeam, x: H0[0] - 3.6, y: RIDGE + 1.3, z: H0[2] + 0.3, w: 5, h: 2, soft: true, rot: -0.12 });
@@ -285,12 +286,13 @@ const roofFamily = (cam: CamInfo, t: number, out: Stage, mood: "night" | "cold" 
 };
 /** neighbours on other roofs (far, tiny) */
 const NEIGH: [number, number][] = [[-14.5, 23.5], [21, 22], [-3, 35], [30, 9.5], [-26, 10.5], [42, 34]];
+let NEIGH_ON: [number, number][] | null = null;
 const neighbours = (cam: CamInfo, t: number, out: Stage, wave: boolean) =>
-  NEIGH.forEach(([x, z], k) => stand(cam, out, R(10 + k, FOLK[(k + 2) % 6], `f${(k + 2) % 6}`), x, RIDGE, z, { expr: "nervous", wave: wave && k % 2 ? q(0.5 + 0.5 * Math.sin(t * 6 + k), 8) : undefined }, [], 1, false));
+  (NEIGH_ON ??= NEIGH.map(([x, z]) => { let best = HUT_LIST[0], d = 1e9; for (const h of HUT_LIST) { const e = Math.hypot(h.x - x, h.z - z); if (e < d && Math.hypot(h.x - HUT0[0], h.z - HUT0[2]) > 6) { d = e; best = h; } } return [best.x, best.z] as [number, number]; })).forEach(([x, z], k) => stand(cam, out, R(10 + k, FOLK[(k + 2) % 6], `f${(k + 2) % 6}`), x, RIDGE, z, { expr: "nervous", wave: wave && k % 2 ? q(0.5 + 0.5 * Math.sin(t * 6 + k), 8) : undefined }, [], 1, false));
 /** est: two dike watchers on the crest in the wind */
 const watchers = (cam: CamInfo, t: number, out: Stage) => {
-  stand(cam, out, R(20, FOLK[2], "f2"), -4, DIKE_H, -6.4, { expr: "nervous", tilt: -4, facing: 1 }, [], 1);
-  stand(cam, out, R(21, FOLK[3], "f3"), -2.3, DIKE_H, -6.9, { expr: "stern", tilt: -5 }, [], 1);
+  stand(cam, out, R(20, FOLK[2], "f2"), -7.2, DIKE_H, -7.9, { expr: "nervous", tilt: -4, facing: 1 }, [], 1);
+  stand(cam, out, R(21, FOLK[3], "f3"), -5.4, DIKE_H, -7.7, { expr: "stern", tilt: -5 }, [], 1);
   for (let k = 0; k < 4; k++) wind(out, t, 2 + k * 5, DIKE_H + 2 + k * 0.6, -12 - k * 3, 4, k);
 };
 /** funnel: a police officer at the sand table points down the estuary toward the city */
@@ -351,8 +353,8 @@ const office = (cam: CamInfo, t: number, out: Stage, beat: "intro" | "lucky" | "
 const rescue = (cam: CamInfo, t: number, out: Stage, id: number) => {
   helisAt(id, t).forEach((h, i) => {
     if (h.line <= 0.1) return;
-    const x = h.pos[0] + 0.6, z = h.pos[2] + 0.9, y = h.pos[1] - 1.2 - h.line - 1.95;
-    stand(cam, out, R(50 + i, FOLK[(i + 4) % 6], `f${(i + 4) % 6}`), x, y, z, { expr: i === 0 ? "relief_open" : "nervous", up: 0.9, wave: 0.2 }, [], 1, false);
+    const x = h.pos[0] + 0.6, z = h.pos[2] + 0.9, y = Math.max(RIDGE, h.pos[1] - 1.2 - h.line - 1.95);
+    stand(cam, out, R(50 + i, i === 0 ? FOLK[0] : FOLK[(i + 4) % 6], i === 0 ? "f0" : `f${(i + 4) % 6}`), x, y, z, { expr: i === 0 ? "relief_open" : "nervous", up: 0.9, wave: 0.2 }, [], 1, false);
   });
 };
 /** law (1968 on): soldiers and volunteers sandbagging the crest */
@@ -390,7 +392,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
     case "lucky": office(cam, t, out, "lucky"); break;
     case "unlucky": office(cam, t, out, "unlucky"); break;
     case "calls": office(cam, t, out, "calls"); break;
-    case "heli": rescue(cam, t, out, id); roofFamily(cam, t, out, "rescue"); neighbours(cam, t, out, true); break;
+    case "heli": rescue(cam, t, out, id); roofFamily(cam, t, out, "rescue", false); neighbours(cam, t, out, true); break;
     case "angels": roofFamily(cam, t, out, "rescue"); neighbours(cam, t, out, true); break;
     case "law": sandbag(cam, t, out); break;
     case "end": watchers76(cam, t, out); break;

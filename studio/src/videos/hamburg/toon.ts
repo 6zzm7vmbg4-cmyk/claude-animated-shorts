@@ -1083,10 +1083,10 @@ export const fxZzz = (p: Pen, t: number) => {
 };
 /** falling rain streaks (soft card), phase 0..1 */
 export const fxRain = (p: Pen, ph: number, seed = 1) => {
-  for (let i = 0; i < 70; i++) {
+  for (let i = 0; i < 34; i++) {
     const r1 = Math.sin(i * 12.9898 + seed * 78.233) * 43758.5453, r2 = Math.sin(i * 39.346 + seed * 11.135) * 24634.6345;
     const x = (r1 - Math.floor(r1)) * 1024, y0 = (r2 - Math.floor(r2)) * 1024, y = (y0 + ph * 1024) % 1024;
-    p.g.save(); p.g.globalAlpha = 0.5; p.stroke([[x, y], [x - 14, y + 70]], 3, "#dfe8ff"); p.g.restore();
+    p.g.save(); p.g.globalAlpha = 0.3; p.stroke([[x, y], [x - 10, y + 56]], 2.2, "#dfe8ff"); p.g.restore();
   }
 };
 /** torch beam (soft) */

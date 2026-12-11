@@ -850,9 +850,12 @@ const tarTex = () => ctex("tarpaper", 256, 256, (g, r) => {
 });
 /** window glow positions of every hut (world space, on the front face), filled by hut() */
 export const HUT_WINDOWS: { p: THREE.Vector3; yaw: number }[] = [];
+/** every hut that was built (centre, yaw) */
+export const HUT_LIST: { x: number; z: number; yaw: number }[] = [];
 /** a garden hut / post-war emergency home: plank walls, tar-paper gable roof; front door faces local +z */
-export const hut = (b: Batch, x: number, z: number, yaw: number, ci: number, w = HUT_W, d = HUT_D) => {
-  if (inTheWay(x - 3.2, x + 3.2, 0, HUT_RIDGE + 0.3, z - 3.2, z + 3.2)) return false;
+export const hut = (b: Batch, x: number, z: number, yaw: number, ci: number, w = HUT_W, d = HUT_D, force = false) => {
+  if (!force && inTheWay(x - 3.2, x + 3.2, 0, HUT_RIDGE + 0.3, z - 3.2, z + 3.2)) return false;
+  HUT_LIST.push({ x, z, yaw });
   const m = new THREE.Matrix4().makeRotationY(yaw).setPosition(x, 0, z), hw = w / 2, hd = d / 2, h = HUT_EAVE, rh = HUT_RIDGE - HUT_EAVE, o = 0.3;
   const fr = lam(`hutf${ci}`, () => ({ map: hutTex(ci, true) })), sd = lam(`huts${ci}`, () => ({ map: hutTex(ci, false) }));
   const gab = lam(`hutg${ci}`, () => ({ color: HUT_COLS[ci % HUT_COLS.length] }));
@@ -895,7 +898,8 @@ export const buildWilhelmsburg = (root: THREE.Object3D, kit: Kit, rays: Ray[]) =
   sight = rays;
   HUT_WINDOWS.length = 0;
   // the hero hut, then the colony: rows of huts with gardens, fences, paths and fruit trees
-  hut(b, HUT0[0], HUT0[2], 0, 0);
+  HUT_LIST.length = 0;
+  hut(b, HUT0[0], HUT0[2], 0, 0, HUT_W, HUT_D, true);
   const path = lam("gravel", () => ({ color: "#c9b89a" }));
   for (const zr of [8, 21, 34, 47, 60, 73]) {
     b.add(new THREE.PlaneGeometry(260, 1.6).rotateX(-Math.PI / 2).translate(0, 0.02, zr + 5.6), path);

@@ -44,10 +44,10 @@ export const BREACH_W = 12;
 export const HUT0: V3 = [8, 0, 13];
 export const HUT_W = 4.2, HUT_D = 3.4, HUT_EAVE = 2.3, HUT_RIDGE = 3.35;
 /** operations room (police HQ) far from the colony: sand table and Schmidt's desk */
-export const ROOM: V3 = [400, 0, 0];
-export const TABLE_C: V3 = [400, 0.95, 0.6]; // sand table top centre
-export const DESK: V3 = [402.6, 0, -2.4]; // Schmidt stands behind it, facing +z
-export const MAP_C: V3 = [402.6, 2.15, -3.9]; // wall map centre on the back wall
+export const ROOM: V3 = [400, 0, 300];
+export const TABLE_C: V3 = [400, 0.95, 300.6]; // sand table top centre
+export const DESK: V3 = [402.6, 0, 297.6]; // Schmidt stands behind it, facing +z
+export const MAP_C: V3 = [402.6, 2.15, 296.1]; // wall map centre on the back wall
 
 // ---------------- water ----------------
 /** seconds after the hero breach (story time) */
@@ -182,18 +182,18 @@ const H0 = HUT0;
 const Ka = (f: number) => dolly([H0[0] + 9, 3.3, H0[2] + 16], [H0[0] - 1, 3.2, H0[2] - 2], pushK(f, 0, 0.0028, 0.006, 30), { fov: 44, roll: -0.03 });
 // 2 est (dusk): the colony from the land side, the dike and the high river behind; then on the crest looking upstream
 const Ea = (f: number) => zoom([30, 14, 62], [-2, 3.5, -6], 44, pushK(f, A("est"), 0.0018));
-const Eb = (f: number) => dolly([-14, DIKE_H + 1.7, -4.8], [12, DIKE_H + 0.4, -22], pushK(f, F(18) - 3, 0.0024, 0.006, 30), { fov: 48, roll: 0.035 });
+const Eb = (f: number) => dolly([-14, DIKE_H + 1.9, -5.0], [10, DIKE_H - 0.6, -20], pushK(f, F(18) - 3, 0.0024, 0.006, 30), { fov: 48, roll: 0.035 });
 // 3 funnel: above the sand table, sea end at -x, city end at +x; closer on the narrow end on "narrow"
 const TC = TABLE_C;
-const Fa = (f: number) => dolly([TC[0] - 0.4, TC[1] + 3.1, TC[2] + 3.0], [TC[0] + 0.1, TC[1], TC[2] - 0.1], pushK(f, A("funnel"), 0.0022), { fov: 42 });
-const Fb = (f: number) => dolly([TC[0] + 2.6, TC[1] + 1.15, TC[2] + 1.35], [TC[0] + 1.55, TC[1] + 0.05, TC[2]], pushK(f, F(38) - 3, 0.0022, 0.006, 30), { fov: 40, roll: -0.035 });
+const Fa = (f: number) => dolly([TC[0] - 3.4, TC[1] + 3.3, TC[2]], [TC[0] + 0.5, TC[1], TC[2]], pushK(f, A("funnel"), 0.0022), { fov: 46 });
+const Fb = (f: number) => dolly([TC[0] + 0.3, TC[1] + 1.0, TC[2] + 0.25], [TC[0] + 1.9, TC[1] + 0.12, TC[2]], pushK(f, F(38) - 3, 0.0022, 0.006, 30), { fov: 44, roll: -0.03 });
 // 4 huts (dusk): the hero hut in its garden, the dike looming behind it
 const Ha = (f: number) => dolly([H0[0] + 5.5, 1.6, H0[2] + 10.5], [H0[0] - 0.5, 2.6, H0[2] - 4], pushK(f, A("huts"), 0.0022), { fov: 46 });
-const Hb = (f: number) => dolly([H0[0] - 2, 1.3, H0[2] + 7.0], [H0[0] - 3.5, 3.6, -9], pushK(f, F(60) - 3, 0.002, 0.006, 26), { fov: 52, roll: 0.03 });
+const Hb = (f: number) => dolly([H0[0] - 8, 1.4, H0[2] + 4], [-5, 4.0, -7], pushK(f, F(60) - 3, 0.002, 0.006, 26), { fov: 52, roll: 0.03 });
 // 5 night: the hut with its lit window; the push-in as the light goes out
 const Na = (f: number) => dolly([H0[0] + 3.4, 1.7, H0[2] + 9.0], [H0[0] + 0.4, 1.6, H0[2] + 1.0], pushK(f, A("night"), 0.0028), { fov: 42 });
 // 6 spill: at the dike toe looking up at the crest; the water sheets over it
-const Sa = (f: number) => dolly([7, 1.4, 9], [-1, 5.2, -6.5], pushK(f, A("spill"), 0.0024, 0.005, 30), { fov: 50, roll: -0.03 });
+const Sa = (f: number) => dolly([12, 2.0, 15], [-2, 4.0, -6], pushK(f, A("spill"), 0.0024, 0.005, 30), { fov: 46, roll: -0.03 });
 // 7 break: wide on the hero breach from the colony; then a high wide along the dike: breaches down the line
 const Ba = (f: number) => dolly([16, 6.5, 30], [-1, 2.2, -5], pushK(f, A("break"), 0.002, 0.006, 30), { fov: 46 });
 const Bb = (f: number) => zoom([60, 46, 70], [-12, 0, -10], 50, pushK(f, F(85) - 3, 0.0018));
@@ -204,11 +204,11 @@ const Mb = (f: number) => dolly([H0[0] + 5.2, 4.0, H0[2] + 7.0], [H0[0] - 0.2, 3
 const D = DESK;
 const Ra = (f: number) => dolly([D[0] - 1.2, 1.75, D[2] + 5.6], [D[0] - 0.1, 1.75, D[2] - 0.6], pushK(f, A("schmidt"), 0.0022, 0.005, 30), { fov: 42 });
 const Rb = (f: number) => dolly([D[0] + 1.3, 1.65, D[2] + 3.2], [D[0] + 0.05, 1.55, D[2] - 0.1], pushK(f, A("lucky"), 0.0026, 0.006, 26), { fov: 40, roll: -0.03 });
-const Rc = (f: number) => dolly([D[0] - 0.35, 1.75, D[2] + 1.7], [D[0] - 0.2, 0.95, D[2] + 0.45], pushK(f, A("unlucky"), 0.0024, 0.006, 30), { fov: 38 });
+const Rc = (f: number) => dolly([D[0] - 0.45, 1.85, D[2] + 1.55], [D[0] - 0.35, 0.82, D[2] + 0.45], pushK(f, A("unlucky"), 0.0024, 0.006, 30), { fov: 38 });
 const Rd = (f: number) => dolly([D[0] - 1.6, 1.6, D[2] + 3.6], [D[0], 1.4, D[2] - 0.2], pushK(f, A("calls"), 0.0022), { fov: 42, roll: 0.03 });
-const Re = (f: number) => dolly([D[0] + 0.5, 1.5, D[2] + 2.3], [D[0] + 0.05, 1.2, D[2] + 0.2], pushK(f, F(130) - 3, 0.0024, 0.006, 30), { fov: 38, roll: -0.025 });
+const Re = (f: number) => dolly([D[0] + 0.45, 1.55, D[2] + 2.7], [D[0] - 0.1, 1.15, D[2] + 0.3], pushK(f, F(130) - 3, 0.0024, 0.006, 30), { fov: 38, roll: -0.025 });
 // 13 heli: a helicopter over the hero hut winching a man up; more helicopters over the colony
-const Ca = (f: number) => dolly([H0[0] + 14, 6.5, H0[2] + 16], [H0[0] - 1, 7.0, H0[2] - 1], pushK(f, A("heli"), 0.0022, 0.005, 30), { fov: 46 });
+const Ca = (f: number) => dolly([H0[0] + 15, 6.0, H0[2] + 22], [H0[0] - 1.5, 6.6, H0[2] - 0.5], pushK(f, A("heli"), 0.0022, 0.005, 30), { fov: 46 });
 // 14 angels: from the roof up at a helicopter passing over, the kid waving
 const Ga = (f: number) => dolly([H0[0] + 3.4, 3.8, H0[2] + 4.2], [H0[0] - 1, 8.5, H0[2] - 4], pushK(f, A("angels"), 0.0024), { fov: 52, roll: 0.04 });
 // 15 memorial: quiet high wide at dusk over the still water
@@ -216,7 +216,7 @@ const Oa = (f: number) => zoom([34, 12, 70], [0, 1, 4], 44, pushK(f, A("memorial
 // 16 law (1968): soldiers and volunteers sandbagging a dike crest by day
 const La = (f: number) => dolly([30, DIKE_H + 1.6, -2.6], [22, DIKE_H + 0.9, -6.8], pushK(f, A("law"), 0.0024, 0.005, 30), { fov: 44, roll: -0.03 });
 // 17 end (1976): the new higher dike, the river right up to it; crane up over the dry colony at "held"
-const Za = (f: number) => dolly([-20, 3.2, 22], [-6, 6.6, -9], pushK(f, A("end"), 0.002), { fov: 48 });
+const Za = (f: number) => dolly([-22, 10.5, 16], [-6, 6.0, -14], pushK(f, A("end"), 0.002), { fov: 48 });
 const CRANE: V3[] = [[-10, 22, 40], [-4, 34, 70], [4, 2, 4]];
 const Zb = (f: number): Shot => {
   const f0 = F(187) - 3, a = Za(f0), s = glide((f - f0) / Math.max(30, TOTAL - f0 - 6)), r = 1 - s, [C, B, L] = CRANE;
@@ -276,7 +276,7 @@ export const helisAt = (id: number, t: number): Heli[] => {
   if (s.set === "heli") {
     const u = t - W(140);
     return [
-      { pos: [H0[0] - 0.6, 11.2 + 0.15 * Math.sin(t * 1.3), H0[2] - 0.6], yaw: 0.6, line: 7.6 - 2.6 * smooth(u / 3.2), bank: 0.03 * Math.sin(t) },
+      { pos: [H0[0] - 1.7, 11.2 + 0.15 * Math.sin(t * 1.3), H0[2] - 0.9], yaw: 0.6, line: 4.6 - 3.0 * smooth((u - 0.3) / 2.6), bank: 0.03 * Math.sin(t) },
       { pos: [-30 + 4 * u, 17, -14], yaw: -1.4, line: 0, bank: 0.08 },
       { pos: [50 - 3 * u, 22, 36], yaw: 1.9, line: 0, bank: -0.06 },
       { pos: [-70, 15, 40 + 2 * u], yaw: 0.2, line: 4.5, bank: 0 },
@@ -285,7 +285,7 @@ export const helisAt = (id: number, t: number): Heli[] => {
   if (s.set === "angels") {
     const u = t - W(151);
     return [
-      { pos: [H0[0] + 18 - 6.2 * u, 12.5, H0[2] - 9 + 1.4 * u], yaw: -1.35, line: 0, bank: 0.1 },
+      { pos: [H0[0] + 5 - 6.5 * u, 11.0, H0[2] - 7.5], yaw: Math.PI, line: 0, bank: 0.08 },
       { pos: [-40 + 3 * u, 20, -20], yaw: 1.6, line: 0, bank: -0.05 },
     ];
   }
@@ -298,7 +298,7 @@ export type Dof = { f: number; dur?: number; cInf: number; focus?: (f: number) =
 export const DOF: Dof[] = [
   { f: 0, cInf: 9, focus: () => [H0[0] - 0.5, 3.6, H0[2]] }, // hook: the family on the roof
   { f: A("est"), cInf: 0 },
-  { f: F(18) - 3, cInf: 6, focus: () => [-4, DIKE_H + 1.4, -6.2] },
+  { f: F(18) - 3, cInf: 6, focus: () => [-8.5, DIKE_H + 1.4, -7.3] },
   { f: A("funnel"), cInf: 10 },
   { f: F(38) - 3, cInf: 14 },
   { f: A("huts"), cInf: 10, focus: () => [H0[0] + 0.8, 1.5, H0[2] + 2.4] },
