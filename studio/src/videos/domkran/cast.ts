@@ -277,7 +277,7 @@ const climb = (cam: CamInfo, t: number, out: Stage, crane?: Crane) => {
 /** c. 1473: the masons stop work and leave the tower top */
 const stop = (cam: CamInfo, t: number, out: Stage) => {
   const t0 = W(52) - LEAD;
-  const sp: [number, number][] = [[15.2, 25.4], [10.4, 26.2], [7.0, 23.8]];
+  const sp: [number, number][] = [[13.4, 25.6], [10.6, 26.6], [8.4, 24.8]];
   sp.forEach(([x, z], k) => {
     const who = R(30 + k, MASON[k], `m${k}`);
     if (t < t0) {
@@ -300,7 +300,7 @@ const inspect = (cam: CamInfo, t: number, out: Stage, crane?: Crane) => {
   const tr = W(81) - LEAD, n = (t - tr) * FPS;
   const k = n < -10 ? 0.6 + 0.4 * Math.sin(t * 7) : n < 0 ? 1 - smooth((n + 10) / 10) : n < 6 ? 1 : 0.3;
   stand(cam, out, R(40, PRUSSIAN, "pru"), 8.0, TOP, 25.0, { expr: t >= tr ? "shock" : "stern", prop: ["hammer", q(clamp01(k), 20)], facing: -1 }, [tr], 1, false);
-  stand(cam, out, R(41, CARP[1], "c1"), 5.0, TOP, 23.6, { expr: t >= tr ? "nervous" : "neutral", look: 1, facing: 1 }, [tr], 1, false);
+  stand(cam, out, R(41, CARP[1], "c1"), 6.3, TOP, 24.4, { expr: t >= tr ? "nervous" : "neutral", look: 1, facing: 1 }, [tr], 1, false);
   T3.set(9.2, TOP + 1.5, 22.6);
   if (t >= tr && t < tr + 0.8) {
     const u = q((t - tr) / 0.8, 24);

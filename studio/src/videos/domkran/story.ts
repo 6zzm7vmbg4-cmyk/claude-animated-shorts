@@ -168,7 +168,7 @@ const B2b = (f: number) => dolly([96.5, 1.6, 33.5], [101.5, 1.55, 27.6], pushK(f
 const C3a = (f: number) => dolly([-58, 16, 74], [12, 42, 16], pushK(f, A("climb"), 0.0015), { fov: 46 });
 const C3b = (f: number) => dolly([38, 60, 46], [CR[0] - 4, TOP + 3, CR[2] + 5], pushK(f, F(42) - 3, 0.002, 0.005, 30), { fov: 44, roll: -0.035 });
 // 4 the work stops (golden): on the stump's top, the masons down tools and leave
-const S4a = (f: number) => dolly([11.5, TOP + 2.3, 34.5], [11, TOP + 1.5, 24.5], pushK(f, A("stop"), 0.0022, 0.005, 30), { fov: 44 });
+const S4a = (f: number) => dolly([11, TOP + 5.5, 38], [11, TOP + 1.2, 25], pushK(f, A("stop"), 0.0022, 0.005, 30), { fov: 50 });
 // 5 stuck at 56 m: low by the tower foot, tilting up the whole stump; then the crane holding still
 const U5a = (f: number) => ({ pos: [-34, 1.7, 62] as V3, look: [10, 6 + (TOP - 2) * glide((f - A("stuck") - 4) / 40), 18] as V3, fov: 50 });
 const U5b = (f: number) => dolly([-14, 50, 52], CRANE_LOOK, pushK(f, F(61) - 3, 0.002), { fov: 36, roll: 0.03 });
@@ -178,7 +178,7 @@ const Y6 = (f0: number, roll: number) => (f: number) => dolly([-70, 30, 96], [12
 const I8a = (f: number) => dolly([2.4, TOP + 2.0, 32], [8, TOP + 1.6, 24.4], pushK(f, A("inspect"), 0.002), { fov: 44 });
 const I8b = (f: number) => dolly([4.6, TOP + 2.0, 29.8], [8.8, TOP + 1.7, 22.4], pushK(f, F(79) - 3, 0.002, 0.006, 28), { fov: 40, roll: 0.04 });
 // 9 down comes the jib: wide from the square
-const J9a = (f: number) => dolly([-42, 32, 64], [-3, 32, 25], pushK(f, A("jibdown"), 0.002, 0.004, 30), { fov: 62 });
+const J9a = (f: number) => dolly([-70, 30, 90], [-2, 30, 26], pushK(f, A("jibdown"), 0.002, 0.004, 30), { fov: 62 });
 // 10 luckily: the jib lying in the square, the workers next to it
 const L10a = (f: number) => dolly([-27, 1.8, 42], [-12, 1.2, 31], pushK(f, A("lucky"), 0.0025), { fov: 40 });
 // 11 furious: the townspeople in the square, the stump behind them
@@ -291,7 +291,7 @@ export const DOF: Dof[] = [
   { f: A("souvenir"), cInf: 14, focus: () => [-16, 1.45, 41.2] },
   { f: A("done"), cInf: 0 },
   { f: A("end"), cInf: 12, focus: () => [BENCH[0], 1.1, BENCH[2]] },
-  { f: A("end") + 30, dur: 40, cInf: 3 },
+  { f: A("end") + 24, dur: 30, cInf: 0 },
 ];
 export const dofAt = (f: number) => {
   let i = 0; while (i + 1 < DOF.length && f >= DOF[i + 1].f) i++;

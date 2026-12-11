@@ -42,7 +42,7 @@ const NOTES: Note[] = [
   // 1816
   { scene: "inspect", a: on(71), b: on(79) - 4, title: "1816", sub: "Cologne is now Prussian", x: 330, y: 300, tilt: -3, big: true },
   { scene: "inspect", a: on(80), b: end("inspect") - 1, title: "ROTTEN", sub: "and shifted out of place", x: 560, y: 380, tilt: 3, anchor: [9.4, TOP + 2.2, 21.8] },
-  { scene: "jibdown", a: on(83), b: end("jibdown") - 1, title: "the jib", sub: "German: Schnabel, \"beak\"", x: 560, y: 1320, tilt: -2 },
+  { scene: "jibdown", a: on(83), b: end("jibdown") - 1, title: "the jib", sub: "German: Schnabel, \"beak\"", x: 340, y: 300, tilt: -2 },
   { scene: "furious", a: on(92), b: end("furious") - 1, title: "protests", sub: "\"our crane!\"", x: 560, y: 330, tilt: 2 },
   { scene: "newjib", a: on(98), b: on(103) - 4, title: "NEW JIB", sub: "paid from an old mayor's will", x: 540, y: 330, tilt: -3, anchor: [CR[0] - 8, TOP + 9.5, CR[2] + 6] },
   { scene: "newjib", a: on(105), b: end("newjib") - 1, title: "builders on site: 0", x: 560, y: 330, tilt: 2 },
