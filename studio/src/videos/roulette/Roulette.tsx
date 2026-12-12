@@ -78,7 +78,7 @@ const Wheel: React.FC<{ cx: number; cy: number; r: number; angle: number; lit: n
 );
 
 /** Kalle: a city pigeon in a flat cap and a red bow tie, one wing on the wheel rim */
-const Kalle: React.FC<{ x: number; y: number; push: number; eyes: "lid" | "wide" }> = ({ x, y, push, eyes }) => (
+export const Kalle: React.FC<{ x: number; y: number; push: number; eyes: "lid" | "wide" }> = ({ x, y, push, eyes }) => (
   <g transform={`translate(${x} ${y})`}>
     {/* legs */}
     <path d="M -30 150 L -36 230 M 30 150 L 36 230" stroke="#e07a86" strokeWidth={14} strokeLinecap="round" />
