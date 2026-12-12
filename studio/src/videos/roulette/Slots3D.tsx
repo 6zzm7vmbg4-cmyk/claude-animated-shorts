@@ -97,10 +97,10 @@ const floorTex = () => ctex("slotFloor", 1024, 1024, (g, r) => {
   for (let k = 0; k < 8; k++) { g.fillStyle = k % 2 ? "#352a22" : "#40332a"; g.fillRect(0, k * 128, 1024, 124); g.fillStyle = "#1e1814"; g.fillRect(0, k * 128 + 124, 1024, 4); }
   for (let i = 0; i < 200; i++) { g.fillStyle = `rgba(0,0,0,${r() * 0.15})`; g.fillRect(r() * 1024, r() * 1024, 40 + r() * 140, 3); }
 });
-const signTex = () => ctex("slotSignDE", 1024, 256, (g) => {
+const signTex = () => ctex("slotSignR", 1024, 256, (g) => {
   g.fillStyle = "#2a2124"; g.fillRect(0, 0, 1024, 256);
-  g.font = "bold 80px sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.lineWidth = 14; g.strokeStyle = "#120c14"; g.strokeText("GESCHICHTS-ROULETTE", 512, 136);
-  g.fillStyle = "#e8c46a"; g.fillText("GESCHICHTS-ROULETTE", 512, 136);
+  g.font = "bold 150px sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.lineWidth = 16; g.strokeStyle = "#120c14"; g.strokeText("ROULETTE", 512, 136);
+  g.fillStyle = "#e8c46a"; g.fillText("ROULETTE", 512, 136);
 });
 const ticketTex = () => ctex("slotTicketDE", 512, 320, (g) => {
   g.fillStyle = "#efe4c8"; g.fillRect(0, 0, 512, 320); g.strokeStyle = "#120c14"; g.lineWidth = 12; g.strokeRect(6, 6, 500, 308);

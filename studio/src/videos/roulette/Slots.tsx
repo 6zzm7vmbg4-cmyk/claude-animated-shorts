@@ -164,7 +164,7 @@ export const SlotsIntro: React.FC<{ land?: number }> = ({ land = 1 }) => {
         <path d={`M ${MX0 - 10} 430 L ${MX0 + 40} 250 L ${MX1 - 40} 250 L ${MX1 + 10} 430 Z`} fill="#2a2124" stroke={INK} strokeWidth={12} strokeLinejoin="round" />
         {Array.from({ length: 14 }, (_, i) => { const t = i / 13, x = MX0 + 40 + t * (MX1 - MX0 - 80); const on = done ? (Math.floor(f / 3) + i) % 2 === 0 : flick(i) > 0.5 && i % 4 !== 1;
           return <circle key={i} cx={x} cy={272} r={12} fill={on ? "#ffd27a" : "#4a3a2a"} stroke={INK} strokeWidth={4} />; })}
-        <text x={(MX0 + MX1) / 2} y={385} textAnchor="middle" fontFamily={FONT} fontWeight={700} fontSize={76} fill="#e8c46a" stroke={INK} strokeWidth={8} paintOrder="stroke">GESCHICHTS-ROULETTE</text>
+        <text x={(MX0 + MX1) / 2} y={385} textAnchor="middle" fontFamily={FONT} fontWeight={700} fontSize={76} fill="#e8c46a" stroke={INK} strokeWidth={8} paintOrder="stroke">ROULETTE</text>
         {/* reels */}
         {R.map((r, k) => <Reel key={k} id={k} x={rx[k]} y={ry} w={rw} h={rh} p={r.p} v={r.v} lit={done} />)}
         {/* payline + side arrows */}
