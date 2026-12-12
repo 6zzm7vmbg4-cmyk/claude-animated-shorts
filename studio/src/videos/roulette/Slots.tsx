@@ -25,7 +25,7 @@ const useFont = () => {
 };
 
 /** reel position in cells at frame f (start after the lever pull), its speed, and whether it has locked */
-const reel = (f: number, k: number, land: number) => {
+export const reel = (f: number, k: number, land: number) => {
   const f0 = 10, stop = REEL_STOP[k], turns = NS * (3 + k);
   const target = turns + land;
   if (f <= f0) return { p: 0, v: 0 };
