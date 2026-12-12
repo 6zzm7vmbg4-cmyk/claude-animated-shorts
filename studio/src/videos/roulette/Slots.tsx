@@ -7,7 +7,7 @@ import { AbsoluteFill, continueRender, delayRender, staticFile, useCurrentFrame 
 import { Kalle } from "./Roulette";
 
 const INK = "#120c14", FONT = "SlotsHand";
-export const SYMBOLS = ["ANIMALS", "FAIL", "CON ARTIST", "MYSTERY", "DISASTER", "RECORD"] as const;
+export const SYMBOLS = ["TIERE", "PANNE", "HOCHSTAPLER", "RÄTSEL", "KATASTROPHE", "REKORD"] as const;
 const NS = SYMBOLS.length;
 const CELL = 210; // reel cell height
 export const REEL_STOP = [44, 60, 84]; // frames the three reels lock
@@ -164,7 +164,7 @@ export const SlotsIntro: React.FC<{ land?: number }> = ({ land = 1 }) => {
         <path d={`M ${MX0 - 10} 430 L ${MX0 + 40} 250 L ${MX1 - 40} 250 L ${MX1 + 10} 430 Z`} fill="#2a2124" stroke={INK} strokeWidth={12} strokeLinejoin="round" />
         {Array.from({ length: 14 }, (_, i) => { const t = i / 13, x = MX0 + 40 + t * (MX1 - MX0 - 80); const on = done ? (Math.floor(f / 3) + i) % 2 === 0 : flick(i) > 0.5 && i % 4 !== 1;
           return <circle key={i} cx={x} cy={272} r={12} fill={on ? "#ffd27a" : "#4a3a2a"} stroke={INK} strokeWidth={4} />; })}
-        <text x={(MX0 + MX1) / 2} y={385} textAnchor="middle" fontFamily={FONT} fontWeight={700} fontSize={76} fill="#e8c46a" stroke={INK} strokeWidth={8} paintOrder="stroke">HISTORY ROULETTE</text>
+        <text x={(MX0 + MX1) / 2} y={385} textAnchor="middle" fontFamily={FONT} fontWeight={700} fontSize={76} fill="#e8c46a" stroke={INK} strokeWidth={8} paintOrder="stroke">GESCHICHTS-ROULETTE</text>
         {/* reels */}
         {R.map((r, k) => <Reel key={k} id={k} x={rx[k]} y={ry} w={rw} h={rh} p={r.p} v={r.v} lit={done} />)}
         {/* payline + side arrows */}
@@ -186,7 +186,7 @@ export const SlotsIntro: React.FC<{ land?: number }> = ({ land = 1 }) => {
                   <rect x={268} y={y - 200} width={294} height={200} rx={6} fill="#efe4c8" stroke={INK} strokeWidth={7} />
                   <line x1={285} x2={545} y1={y - 165} y2={y - 165} stroke="#a89878" strokeWidth={3} strokeDasharray="10 8" />
                   <text x={415} y={y - 70} textAnchor="middle" fontFamily={FONT} fontWeight={700} fontSize={76} fill="#8a1f1f">{SYMBOLS[land]}</text>
-                  <text x={415} y={y - 25} textAnchor="middle" fontFamily={FONT} fontWeight={700} fontSize={24} fill="#5a4a3a">EPISODE 1</text>
+                  <text x={415} y={y - 25} textAnchor="middle" fontFamily={FONT} fontWeight={700} fontSize={24} fill="#5a4a3a">FOLGE 1</text>
                 </g>
               </g>
             </g>
